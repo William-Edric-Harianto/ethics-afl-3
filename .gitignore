@@ -1,0 +1,5 @@
+# JetBrains / Android Studio IDE files
+.idea/
+*.iml
+*.ipr
+*.iws

@@ -1,0 +1,563 @@
+package com.edric.sakugizi.viewmodels
+
+import android.content.Context
+import com.edric.sakugizi.models.AddFridgeItemRequestDto
+import com.edric.sakugizi.models.AuthResponseDto
+import com.edric.sakugizi.models.BodyCalibrationDto
+import com.edric.sakugizi.models.CalculateCustomRequestDto
+import com.edric.sakugizi.models.CalculateRecipeRequestDto
+import com.edric.sakugizi.models.CalculatorItemDto
+import com.edric.sakugizi.models.CalculatorResultDto
+import com.edric.sakugizi.models.CreateBodyCalibrationRequestDto
+import com.edric.sakugizi.models.CreateCustomMealRequestDto
+import com.edric.sakugizi.models.CreateMealHistoryRequestDto
+import com.edric.sakugizi.models.CreateMealPlanRequestDto
+import com.edric.sakugizi.models.CredentialsDto
+import com.edric.sakugizi.models.CustomMealDto
+import com.edric.sakugizi.models.EatPlannedMealRequestDto
+import com.edric.sakugizi.models.EatPlannedMealResponseDto
+import com.edric.sakugizi.models.FridgeEntryDto
+import com.edric.sakugizi.models.FridgeListDto
+import com.edric.sakugizi.models.GenerateMealPlanRequestDto
+import com.edric.sakugizi.models.IngredientDto
+import com.edric.sakugizi.models.MacroEnergyShareDto
+import com.edric.sakugizi.models.MacroTargetsDto
+import com.edric.sakugizi.models.MealHistoryDto
+import com.edric.sakugizi.models.MealHistorySummaryDto
+import com.edric.sakugizi.models.MealPlanDto
+import com.edric.sakugizi.models.MealSlotDto
+import com.edric.sakugizi.models.NutritionSummaryDto
+import com.edric.sakugizi.models.PlannedMealDto
+import com.edric.sakugizi.models.RecipeDto
+import com.edric.sakugizi.models.RecipeIngredientDto
+import com.edric.sakugizi.models.RegisterRequestDto
+import com.edric.sakugizi.models.SakuDateUtils
+import com.edric.sakugizi.models.SubtractFridgeItemRequestDto
+import com.edric.sakugizi.models.UnitDto
+import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
+import com.edric.sakugizi.models.UpdateFridgeItemRequestDto
+import com.edric.sakugizi.models.UpdateMealHistoryRequestDto
+import com.edric.sakugizi.models.UpdatePlannedMealRequestDto
+import com.edric.sakugizi.models.UpdateUserRequestDto
+import com.edric.sakugizi.models.UserProfileDto
+import com.edric.sakugizi.repositories.AuthRepository
+import com.edric.sakugizi.repositories.CalculatorRepository
+import com.edric.sakugizi.repositories.FridgeRepository
+import com.edric.sakugizi.repositories.MealRepository
+import com.edric.sakugizi.repositories.PlannerRepository
+import com.edric.sakugizi.repositories.ProfileRepository
+import com.edric.sakugizi.repositories.ReferenceRepository
+import com.edric.sakugizi.services.AuthService
+import com.edric.sakugizi.services.CalculatorService
+import com.edric.sakugizi.services.FridgeService
+import com.edric.sakugizi.services.MealService
+import com.edric.sakugizi.services.PlannerService
+import com.edric.sakugizi.services.ProfileService
+import com.edric.sakugizi.services.ReferenceService
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import retrofit2.HttpException
+import retrofit2.Response
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], manifest = Config.NONE)
+class ScreenViewModelsTest {
+    private val api = FakeSakuApi()
+    private val preferences = RuntimeEnvironment.getApplication()
+        .getSharedPreferences("test_auth_session", Context.MODE_PRIVATE)
+    private lateinit var app: AppViewModel
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        preferences.edit().clear().commit()
+        app = createApp()
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    private fun createApp() = AppViewModel(
+        authRepository = AuthRepository(api),
+        referenceRepository = ReferenceRepository(api),
+        calculatorRepository = CalculatorRepository(api),
+        profileRepository = ProfileRepository(api),
+        fridgeRepository = FridgeRepository(api),
+        mealRepository = MealRepository(api),
+        plannerRepository = PlannerRepository(api),
+        preferences = preferences
+    )
+
+    @Test
+    fun `authentication validates inputs and persists session and display name`() {
+        val model = AuthViewModel(app)
+        var completed = false
+
+        model.setUsername("ab")
+        model.setPassword("123456")
+        model.login { completed = true }
+        assertNotNull(model.requestState.value.error)
+        assertFalse(completed)
+        assertNull(app.uiState.value.token)
+
+        model.setNickname("Rani")
+        model.setUsername("rani_sehat")
+        model.setPassword("12345")
+        model.register { completed = true }
+        assertEquals("Kata sandi pendaftaran minimal 6 karakter.", model.requestState.value.error)
+        assertFalse(completed)
+
+        model.setPassword("secret123")
+        model.register { completed = true }
+        assertTrue(completed)
+        assertEquals("register-token", app.uiState.value.token)
+        assertEquals("Rani", app.uiState.value.displayName)
+        assertEquals(1, app.uiState.value.sessionVersion)
+
+        val restored = createApp()
+        assertEquals("register-token", restored.uiState.value.token)
+        assertEquals("Rani", restored.uiState.value.displayName)
+        assertEquals(1, restored.uiState.value.sessionVersion)
+    }
+
+    @Test
+    fun `logout and 401 expiry clear persisted credentials and feature state`() {
+        val auth = AuthViewModel(app)
+        app.setSession("valid-token", "Rani")
+        val fridge = FridgeViewModel(app.fridgeRepository) { auth.logout(expired = true) }
+
+        fridge.load("valid-token", 1)
+        assertEquals(1, fridge.uiState.value.items.size)
+
+        api.unauthorized = true
+        fridge.load("expired-token", 2)
+        assertTrue(fridge.uiState.value.items.isEmpty())
+        assertNull(app.uiState.value.token)
+        assertNull(app.uiState.value.displayName)
+        assertEquals("Sesi kamu sudah berakhir. Silakan masuk kembali.", auth.uiState.value.loginMessage)
+        assertNull(fridge.requestState.value.error)
+
+        val reopened = createApp()
+        assertNull(reopened.uiState.value.token)
+        assertEquals(1, reopened.uiState.value.sessionVersion)
+    }
+
+    @Test
+    fun `new session replaces pending fridge load without exposing stale data`() {
+        val firstGate = CompletableDeferred<Unit>()
+        val secondGate = CompletableDeferred<Unit>()
+        api.fridgeGates["Bearer first"] = firstGate
+        api.fridgeGates["Bearer second"] = secondGate
+        val model = FridgeViewModel(app.fridgeRepository) { throw AssertionError("Unexpected expiry") }
+
+        model.load("first", 1)
+        assertTrue(model.requestState.value.loading)
+
+        model.load("second", 2)
+        assertTrue(api.cancelledTokens.contains("Bearer first"))
+        assertEquals(2, model.uiState.value.loadedSession)
+        assertTrue(model.uiState.value.items.isEmpty())
+
+        firstGate.complete(Unit)
+        assertTrue(model.uiState.value.items.isEmpty())
+        secondGate.complete(Unit)
+        assertEquals(1, model.uiState.value.items.size)
+        assertFalse(model.requestState.value.loading)
+    }
+
+    @Test
+    fun `calculator works in guest mode and builds recipe or custom meal history requests`() {
+        val calc = CalculatorViewModel(app.referenceRepository, app.calculatorRepository)
+        calc.loadCatalog()
+        assertTrue(calc.uiState.value.catalogLoaded)
+        assertEquals(2, calc.uiState.value.recipes.size)
+
+        val recipe = calc.uiState.value.recipes.first()
+        calc.selectRecipe(recipe)
+        var ready = false
+        calc.calculateSelectedRecipe(recipe) { ready = true }
+        assertTrue(ready)
+        val exactReq = calc.buildMealHistoryRequest("Sarapan")
+        assertNotNull(exactReq)
+        assertEquals(recipe.id, exactReq?.recipeId)
+        assertNull(exactReq?.customMeal)
+
+        calc.setQuantityText("2")
+        calc.calculateSelectedRecipe(recipe) {}
+        val scaledReq = calc.buildMealHistoryRequest("Makan Siang")
+        assertNotNull(scaledReq?.customMeal)
+        assertNull(scaledReq?.recipeId)
+
+        calc.selectIngredient(calc.uiState.value.ingredients.first())
+        calc.setWeightText("150")
+        calc.addBasketItem()
+        assertEquals(1, calc.uiState.value.basket.size)
+        calc.setMixName("Racikan Pagi")
+        calc.calculateCustomBasket {}
+        assertEquals("Racikan Pagi", calc.uiState.value.result?.name)
+    }
+
+    @Test
+    fun `fridge subtract handles partial remaining and full depletion`() {
+        val fridge = FridgeViewModel(app.fridgeRepository) {}
+        fridge.load("tok", 1)
+        assertEquals(1, fridge.uiState.value.items.size)
+
+        fridge.subtractItem("tok", "f1", 100.0)
+        assertEquals(1, fridge.uiState.value.items.size)
+        assertEquals(400.0, fridge.uiState.value.items.first().quantity, 0.01)
+
+        fridge.subtractItem("tok", "f1", 400.0)
+        assertTrue(fridge.uiState.value.items.isEmpty())
+        assertEquals(0, fridge.uiState.value.totalItems)
+    }
+
+    @Test
+    fun `profile, home tracker, and planner update state across mutations`() {
+        val profile = ProfileViewModel(app.profileRepository, app.mealRepository) {}
+        profile.load("tok", 1)
+        assertEquals("rani_sehat", profile.uiState.value.user?.username)
+
+        profile.saveBudget("tok", 45000.0, "Harian")
+        assertEquals(45000.0, profile.uiState.value.dailyBudget, 0.01)
+
+        profile.saveBodyBmr("tok", "Perempuan", 22, 55.0, 160.0)
+        assertEquals(1380, profile.uiState.value.bmr)
+
+        profile.saveActivityTdee("tok", 1.725, 100)
+        assertNotNull(profile.uiState.value.user?.latestCalibration)
+
+        profile.deleteBodyData("tok")
+        assertNull(profile.uiState.value.user?.latestCalibration)
+
+        val home = HomeTrackerViewModel(app.mealRepository) {}
+        home.load("tok", 1)
+        assertEquals(1, home.uiState.value.dailyMeals.size)
+        home.deleteMeal("tok", "mh1")
+        assertTrue(home.uiState.value.dailyMeals.isEmpty())
+
+        val planner = PlannerViewModel(app.plannerRepository) {}
+        planner.generatePlan("tok", "1 Hari", 1, null, true, true, 1800) {}
+        assertEquals(1, planner.uiState.value.plans.size)
+        val plan = planner.uiState.value.plans.first()
+        planner.eatPlannedMeal("tok", plan.id, plan.plannedMeals.first(), false) {}
+        assertTrue(planner.uiState.value.plans.first().plannedMeals.first().isEaten)
+    }
+
+    private class FakeSakuApi :
+        AuthService, ReferenceService, CalculatorService,
+        ProfileService, FridgeService, MealService, PlannerService {
+
+        var unauthorized = false
+        val fridgeGates = mutableMapOf<String, CompletableDeferred<Unit>>()
+        val cancelledTokens = mutableSetOf<String>()
+
+        private val gramUnit = UnitDto("u1", "gram")
+        private val sarapanSlot = MealSlotDto("s1", "Sarapan")
+        private val siangSlot = MealSlotDto("s2", "Makan Siang")
+        private val rice = IngredientDto("i1", "Beras putih", 1645.0, 7.0, 360.0, 1.0, 79.0, 100.0, 0.0, "/images/ingredient/rice.png")
+        private val chicken = IngredientDto("i2", "Dada ayam", 5500.0, 31.0, 165.0, 4.0, 0.0, 100.0, 0.0, "/images/ingredient/chicken.png")
+        private val nutrition = NutritionSummaryDto(525, 38.0, 79.0, 5.0, 7145.0, MacroEnergyShareDto(61, 30, 9))
+        private val recipe1 = RecipeDto(
+            id = "r1",
+            name = "Nasi Ayam",
+            imagePath = "/images/recipe/chicken.png",
+            ingredients = listOf(
+                RecipeIngredientDto("ri1", 100.0, "u1", "i1", gramUnit, rice),
+                RecipeIngredientDto("ri2", 100.0, "u1", "i2", gramUnit, chicken)
+            ),
+            nutrition = nutrition
+        )
+        private val recipe2 = recipe1.copy(id = "r2", name = "Nasi Ayam Pelangi")
+        private var currentUser = UserProfileDto("usr1", "rani_sehat", 50000.0, null)
+        private val fridgeEntries = mutableListOf(
+            FridgeEntryDto("f1", "fi1", "usr1", 500.0, "u1", "i1", gramUnit, rice, 8225.0)
+        )
+        private val historyEntries = mutableListOf(
+            MealHistoryDto("mh1", "usr1", "${SakuDateUtils.todayDateKey()}T07:30:00.000Z", "s1", sarapanSlot, "r1", null, recipe1, null, nutrition)
+        )
+        private val planEntries = mutableListOf<MealPlanDto>()
+
+        private fun checkAuth() {
+            if (unauthorized) {
+                throw HttpException(
+                    Response.error<Any>(
+                        401,
+                        """{"error":"Unauthorized"}""".toResponseBody("application/json".toMediaType())
+                    )
+                )
+            }
+        }
+
+        override suspend fun login(credentials: CredentialsDto): AuthResponseDto {
+            checkAuth()
+            return AuthResponseDto("login-token")
+        }
+
+        override suspend fun register(request: RegisterRequestDto): AuthResponseDto {
+            checkAuth()
+            return AuthResponseDto("register-token")
+        }
+
+        override suspend fun units() = listOf(gramUnit)
+        override suspend fun mealSlots() = listOf(sarapanSlot, siangSlot)
+        override suspend fun ingredients(search: String?) = listOf(rice, chicken)
+        override suspend fun ingredient(id: String) = rice
+        override suspend fun recipes(search: String?) = listOf(recipe1, recipe2)
+        override suspend fun recipe(id: String) = recipe1
+
+        override suspend fun calculateRecipe(request: CalculateRecipeRequestDto): CalculatorResultDto {
+            val scale = request.portionScaling ?: 1.0
+            return CalculatorResultDto(
+                name = recipe1.name,
+                portionScaling = scale,
+                items = listOf(CalculatorItemDto("i1", rice.name, "u1", "gram", 100.0 * scale, 360.0 * scale, 7.0 * scale, 79.0 * scale, 1.0 * scale, 1645.0 * scale)),
+                nutrition = nutrition
+            )
+        }
+
+        override suspend fun calculateCustom(request: CalculateCustomRequestDto) = CalculatorResultDto(
+            name = request.name ?: "Racikan",
+            portionScaling = 1.0,
+            items = request.items.map {
+                CalculatorItemDto(it.ingredientId, rice.name, it.unitId, "gram", it.quantity, 360.0, 7.0, 79.0, 1.0, 1645.0)
+            },
+            nutrition = nutrition
+        )
+
+        override suspend fun me(authorization: String): UserProfileDto {
+            checkAuth()
+            return currentUser
+        }
+
+        override suspend fun updateMe(authorization: String, request: UpdateUserRequestDto): UserProfileDto {
+            checkAuth()
+            currentUser = currentUser.copy(
+                username = request.username ?: currentUser.username,
+                budget = request.budget ?: currentUser.budget
+            )
+            return currentUser
+        }
+
+        override suspend fun bodyCalibrations(authorization: String): List<BodyCalibrationDto> {
+            checkAuth()
+            return listOfNotNull(currentUser.latestCalibration)
+        }
+
+        override suspend fun latestBodyCalibration(authorization: String): BodyCalibrationDto {
+            checkAuth()
+            return requireNotNull(currentUser.latestCalibration)
+        }
+
+        override suspend fun createBodyCalibration(
+            authorization: String,
+            request: CreateBodyCalibrationRequestDto
+        ): BodyCalibrationDto {
+            checkAuth()
+            val cal = BodyCalibrationDto(
+                id = "bc1",
+                age = request.age,
+                height = request.height,
+                weight = request.weight,
+                sex = request.sex,
+                activityLevel = request.activityLevel,
+                tdeeEstimate = 2139.0,
+                tdeeActual = 2139.0,
+                bmrEstimate = 1380.0,
+                targetGoal = request.targetGoal,
+                suggestedGoalKcal = 2139,
+                macroTargets = MacroTargetsDto(2139, 267, 134, 59)
+            )
+            currentUser = currentUser.copy(latestCalibration = cal)
+            return cal
+        }
+
+        override suspend fun updateBodyCalibration(
+            authorization: String,
+            id: String,
+            request: UpdateBodyCalibrationRequestDto
+        ): BodyCalibrationDto {
+            checkAuth()
+            val base = requireNotNull(currentUser.latestCalibration)
+            val updated = base.copy(
+                activityLevel = request.activityLevel ?: base.activityLevel,
+                tdeeActual = base.tdeeEstimate + (request.tdeeCalibration ?: 0),
+                targetGoal = request.targetGoal ?: base.targetGoal
+            )
+            currentUser = currentUser.copy(latestCalibration = updated)
+            return updated
+        }
+
+        override suspend fun deleteBodyCalibration(authorization: String, id: String) {
+            checkAuth()
+            currentUser = currentUser.copy(latestCalibration = null)
+        }
+
+        override suspend fun clearBodyCalibrations(authorization: String) {
+            checkAuth()
+            currentUser = currentUser.copy(latestCalibration = null)
+        }
+
+        override suspend fun listFridge(authorization: String, search: String?): FridgeListDto {
+            checkAuth()
+            fridgeGates[authorization]?.let { gate ->
+                try {
+                    gate.await()
+                } catch (e: CancellationException) {
+                    cancelledTokens.add(authorization)
+                    throw e
+                }
+            }
+            return FridgeListDto(fridgeEntries.toList(), fridgeEntries.size, fridgeEntries.sumOf { it.estimatedPrice })
+        }
+
+        override suspend fun getFridgeItem(authorization: String, id: String) = fridgeEntries.first { it.id == id }
+
+        override suspend fun add(authorization: String, request: AddFridgeItemRequestDto): FridgeEntryDto {
+            checkAuth()
+            val added = FridgeEntryDto("f-new", "fi-new", "usr1", request.quantity, request.unitId, request.ingredientId, gramUnit, rice, 1645.0)
+            fridgeEntries.add(added)
+            return added
+        }
+
+        override suspend fun update(authorization: String, id: String, request: UpdateFridgeItemRequestDto) =
+            fridgeEntries.first { it.id == id }
+
+        override suspend fun subtract(
+            authorization: String,
+            id: String,
+            request: SubtractFridgeItemRequestDto
+        ): Response<FridgeEntryDto> {
+            checkAuth()
+            val idx = fridgeEntries.indexOfFirst { it.id == id }
+            val current = fridgeEntries[idx]
+            val remaining = current.quantity - request.amount
+            return if (remaining <= 0.0) {
+                fridgeEntries.removeAt(idx)
+                Response.success<FridgeEntryDto>(204, null)
+            } else {
+                val updated = current.copy(quantity = remaining)
+                fridgeEntries[idx] = updated
+                Response.success(updated)
+            }
+        }
+
+        override suspend fun deleteFridgeItem(authorization: String, id: String) {
+            checkAuth()
+            fridgeEntries.removeAll { it.id == id }
+        }
+
+        override suspend fun clearAll(authorization: String) {
+            checkAuth()
+            fridgeEntries.clear()
+        }
+
+        override suspend fun listHistory(
+            authorization: String,
+            date: String?,
+            startDate: String?,
+            endDate: String?,
+            mealSlotId: String?
+        ): List<MealHistoryDto> {
+            checkAuth()
+            return historyEntries.toList()
+        }
+
+        override suspend fun summary(authorization: String, date: String?, period: String): MealHistorySummaryDto {
+            checkAuth()
+            return MealHistorySummaryDto(period = period, totalCalories = historyEntries.sumOf { it.nutrition.calories })
+        }
+
+        override suspend fun getHistory(authorization: String, id: String) = historyEntries.first { it.id == id }
+
+        override suspend fun createHistory(authorization: String, request: CreateMealHistoryRequestDto): MealHistoryDto {
+            checkAuth()
+            val created = MealHistoryDto("mh-new", "usr1", request.eatenAt ?: "${SakuDateUtils.todayDateKey()}T12:00:00.000Z", request.mealSlotId, sarapanSlot, request.recipeId, null, recipe1, null, nutrition)
+            historyEntries.add(created)
+            return created
+        }
+
+        override suspend fun updateHistory(authorization: String, id: String, request: UpdateMealHistoryRequestDto) =
+            historyEntries.first { it.id == id }
+
+        override suspend fun deleteHistory(authorization: String, id: String) {
+            checkAuth()
+            historyEntries.removeAll { it.id == id }
+        }
+
+        override suspend fun listCustomMeals(authorization: String) = emptyList<CustomMealDto>()
+        override suspend fun createCustomMeal(authorization: String, request: CreateCustomMealRequestDto) =
+            CustomMealDto("cm1", request.name)
+        override suspend fun deleteCustomMeal(authorization: String, id: String) {}
+
+        override suspend fun listMealPlans(authorization: String): List<MealPlanDto> {
+            checkAuth()
+            return planEntries.toList()
+        }
+
+        override suspend fun getMealPlan(authorization: String, id: String) = planEntries.first { it.id == id }
+
+        override suspend fun create(authorization: String, request: CreateMealPlanRequestDto) = planEntries.first()
+
+        override suspend fun deleteMealPlan(authorization: String, id: String) {
+            checkAuth()
+            planEntries.removeAll { it.id == id }
+        }
+
+        override suspend fun generate(authorization: String, request: GenerateMealPlanRequestDto): MealPlanDto {
+            checkAuth()
+            val today = request.startDate ?: SakuDateUtils.todayDateKey()
+            val pm1 = PlannedMealDto("pm1", "mp1", recipe1.id, sarapanSlot.id, today, 1.0, false, sarapanSlot, recipe1, nutrition)
+            val pm2 = PlannedMealDto("pm2", "mp1", recipe2.id, siangSlot.id, today, 1.0, false, siangSlot, recipe2, nutrition)
+            val plan = MealPlanDto("mp1", "usr1", listOf(pm1, pm2), 1050, 14290.0)
+            planEntries.add(0, plan)
+            return plan
+        }
+
+        override suspend fun updatePlannedMeal(
+            authorization: String,
+            planId: String,
+            plannedMealId: String,
+            request: UpdatePlannedMealRequestDto
+        ): PlannedMealDto {
+            checkAuth()
+            val plan = planEntries.first { it.id == planId }
+            return plan.plannedMeals.first { it.id == plannedMealId }.copy(recipeId = request.recipeId ?: recipe1.id)
+        }
+
+        override suspend fun eatPlannedMeal(
+            authorization: String,
+            planId: String,
+            plannedMealId: String,
+            request: EatPlannedMealRequestDto
+        ): EatPlannedMealResponseDto {
+            checkAuth()
+            val plan = planEntries.first { it.id == planId }
+            val eaten = plan.plannedMeals.first { it.id == plannedMealId }.copy(isEaten = true)
+            val history = MealHistoryDto("mh-eaten", "usr1", "${eaten.date}T12:00:00.000Z", eaten.mealSlotId, eaten.mealSlot, eaten.recipeId, null, eaten.recipe, null, eaten.nutrition)
+            return EatPlannedMealResponseDto(eaten, history)
+        }
+    }
+}

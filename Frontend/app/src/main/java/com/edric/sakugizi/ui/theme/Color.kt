@@ -1,0 +1,103 @@
+package com.edric.sakugizi.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Brand & Primary Actions
+val SakuPrimaryGreen = Color(0xFF4CAF7D)
+val SakuPrimaryGreenPressed = Color(0xFF87CFAA)
+val SakuPrimaryTextOnGreen = Color(0xFF123A26)
+val SakuBrandGreen = Color(0xFF358A5E)
+val SakuActiveNavText = Color(0xFF317A50)
+val SakuActivePillText = Color(0xFF34734C)
+val SakuMintTint = Color(0xFFE8F6EE)
+val SakuSecondaryBg = Color(0xFFEDF6EF)
+val SakuSecondaryBorder = Color(0xFFDCE8DB)
+val SakuActivePillBorder = Color(0xFFB6D8BE)
+val SakuSelectedBorder = Color(0xFF87B995)
+val SakuSelectedSurface = Color(0xFFF5FAF3)
+
+// Surfaces & Neutrals
+val SakuCanvasBg = Color(0xFFFAF9F5)
+val SakuOuterBackdrop = Color(0xFFEDF1E9)
+val SakuCardSurface = Color(0xFFFFFFFF)
+val SakuCardBorder = Color(0xFFEFECE4)
+val SakuDivider = Color(0xFFF0EEE7)
+val SakuInputBorder = Color(0xFFE4E5DC)
+val SakuSegmentedTrack = Color(0xFFEEEEE7)
+val SakuPillNeutralBg = Color(0xFFF2F3EC)
+val SakuFoodTileBg = Color(0xFFF5F3E9)
+val SakuSageWeightBg = Color(0xFFF0F4EB)
+val SakuSageWeightText = Color(0xFF576E59)
+val SakuDragHandle = Color(0xFFDFE5DA)
+val SakuDisabledBg = Color(0xFFE5E9E2)
+val SakuDisabledText = Color(0xFF626D63)
+val SakuSwitchOff = Color(0xFFB6C0B0)
+val SakuScrim = Color(0x6625362C)
+
+// Text Hierarchy
+val SakuPrimaryText = Color(0xFF2D3436)
+val SakuSecondaryText = Color(0xFF657168)
+val SakuInactiveNavText = Color(0xFF727A73)
+
+// Semantic Pastels — Nutrition & Finance
+val SakuCaloriePeachBg = Color(0xFFFFF0EB)
+val SakuCaloriePeachText = Color(0xFF945339)
+val SakuCaloriePeachDarkText = Color(0xFF7D3F27)
+val SakuCaloriePeachBorder = Color(0xFFF5D9CF)
+val SakuCalorieRingArc = Color(0xFFFF9B79)
+val SakuBellDot = Color(0xFFFF8A65)
+val SakuWordmarkDot = Color(0xFFED9C65)
+
+val SakuCarbsBg = Color(0xFFFEF6E4)
+val SakuCarbsBar = Color(0xFFEDC365)
+val SakuCarbsBarDaily = Color(0xFFEFC15C)
+val SakuCarbsText = Color(0xFF8A651D)
+val SakuCarbsBorder = Color(0xFFE5C171)
+val SakuCarbsBadgeBg = Color(0xFFFAEBC8)
+
+val SakuProteinBg = Color(0xFFEAF4FC)
+val SakuProteinBar = Color(0xFF83B7E4)
+val SakuProteinBarDaily = Color(0xFF79B2E0)
+val SakuProteinText = Color(0xFF47799E)
+
+val SakuFatBg = Color(0xFFF4EEFC)
+val SakuFatBar = Color(0xFFBAA0DF)
+val SakuFatText = Color(0xFF715087)
+val SakuFatTileText = Color(0xFF68517D)
+
+val SakuTealBg = Color(0xFFE6F7F2)
+val SakuTealTileBg = Color(0xFFE6F7F0)
+val SakuTealHeroStart = Color(0xFFE7F6EE)
+val SakuTealHeroEnd = Color(0xFFDDF1EB)
+val SakuTealHeroBorder = Color(0xFFD6EBE1)
+val SakuTealText = Color(0xFF326E58)
+val SakuTealDarkText = Color(0xFF2D6E58)
+val SakuTealSubText = Color(0xFF496D5B)
+val SakuTealTrack = Color(0xFFCCE5D9)
+
+val SakuSageCardBg = Color(0xFFEDF4E7)
+val SakuSagePlannerBg = Color(0xFFEDF4E9)
+val SakuSageCardBorder = Color(0xFFDCE8D5)
+val SakuSageDivider = Color(0xFFD4DFCC)
+val SakuSageHeadingText = Color(0xFF41674A)
+val SakuSageSubText = Color(0xFF56705A)
+val SakuSageBarColor = Color(0xFFA4CDB0)
+val SakuSageTargetLine = Color(0xFF69876D)
+
+val SakuWarningBg = Color(0xFFFFF3DF)
+val SakuWarningAltBg = Color(0xFFFFF5E5)
+val SakuWarningText = Color(0xFF806238)
+val SakuWarningDarkText = Color(0xFF7A602F)
+
+val SakuDestructiveCoralBg = Color(0xFFF7C4BD)
+val SakuDestructiveCoralText = Color(0xFF713C36)
+val SakuDestructiveSoftBg = Color(0xFFFDECEC)
+val SakuDestructiveSoftAltBg = Color(0xFFFDF0EC)
+val SakuDestructiveText = Color(0xFFA34E4E)
+val SakuDestructiveOutlineBorder = Color(0xFFE6DFD6)
+val SakuDestructiveOutlineText = Color(0xFF985050)
+
+val SakuOnboardingLavender = Color(0xFFF1EDFA)
+val SakuDotActive = Color(0xFF4CAF7D)
+val SakuDotInactive = Color(0xFFDCE4D9)
+val SakuSplashDot = Color(0xFF77B88D)

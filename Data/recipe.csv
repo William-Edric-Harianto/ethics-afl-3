@@ -1,0 +1,1051 @@
+recipe_id,name,image_path,created_at,updated_at
+9311a627-b49d-4fad-b397-a971023611cb,"Nasi, bayam & telur lembut",/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8aa5623f-c3d9-4387-9e53-75608028adc4,Nasi ayam pelangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+23e462ef-3986-46d6-9571-34336a78fc3d,Nasi tim ayam & keju,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0152fb9a-e114-4d63-a8c8-c5f87ab78cf1,Nasi telur keju,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1051a963-4df7-4d6e-a4d0-0831bb1649fe,Ayam Bakar Madu,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e0eba332-dee8-40f5-8a43-fbc23864780b,Nasi Goreng Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dd2ca927-5cd8-44b8-a5ff-39a71579a598,Soto Ayam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5a18217f-9899-4157-afd6-4b4dd78980a3,Telur Dadar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a68128a0-6516-416b-b606-1c6b9d26232f,Tumis Bayam,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+346c5bd8-017c-4b42-bebb-91612096d9ff,Susu Rendah Lemak,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+80324bab-f77b-4ce1-a0c0-ccc14ac8c1b0,Tumis Jagung Muda Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a6c2dc69-ff1b-4156-9bb2-cc2d34cee9f9,Tumis Sawi Putih Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f78ba356-a096-4c46-b271-bad902c37569,Sayur Lodeh Nangka Muda,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ac31614d-e0e9-45bb-a8c9-66a3182a3e53,Iga Sapi Ungkep Kuning Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fdc60692-a055-469e-9515-fc42f1f98a37,Bihun Kuah Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4fa255c8-7803-4cb7-8c21-ffbe83bdc7ab,Bento Nasi Hitam Daging Sapi Bulgogi & Brokoli Kukus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e2da523f-ad7e-48bf-b244-ea10b080f6b8,Smoothie Stroberi Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4c4144a5-0b96-470c-9137-f06bf9ee19e3,Sayur Bobor Kangkung,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2810a140-157c-4aff-8fcd-5c0f8ff21211,Tumis Sawi Putih Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e57a3ac7-9bed-45b0-b450-03c1f6fa5cef,Nasi Goreng Ikan Tongkol Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b51eb9a9-5f2b-4e0d-816f-d1c7411968b1,Bihun Goreng Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6079f51f-b1ac-4cde-914f-6d52c3a241ce,Semur Sayap Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+72dbf668-af82-4af2-b179-d58b1a5de0f7,Wrap Tortilla Telur Orak-Arik Alpukat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3b709e8c-6f67-4ee6-9552-5ce9354d5c4d,Smoothie Pepaya Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cdb40869-8b6a-416b-b6a4-aa57d4ee8fdd,Omelet Dada Ayam Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7aac3281-9247-4989-8dae-5e189c769b45,Mie Goreng Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+49619227-5e59-43d9-8a3c-76ea5b75ed4e,Tahu Kuning Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ba0c6cd7-0cd4-4791-9734-02650d6b2d50,Kwetiau Siram Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f4e06b9e-3051-4a70-ab99-ba625bbd002c,Nasi Goreng Kambing Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+aa882ea0-ae43-4075-91cb-6124197c6f46,Soto Iga Sapi Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+637bffd6-cd33-4f21-9642-91f2e724c0f5,Daging Bebek Rica-Rica Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+75672a3d-e26f-411e-a86b-b15f817d3ef7,Nasi Goreng Ikan Tongkol Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76e35dfb-f519-4905-8a18-6504e031be84,Krengsengan Daging Sapi Has Dalam Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c01aa381-f632-4430-bf93-aea663eafb1c,Oseng Kailan Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+58a7882a-2928-4859-932f-20c5b8f89a6b,Overnight Oat Melon & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+be5ec544-a413-494d-b22c-783ffedddc77,Nasi Goreng Udang Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+95cd1f87-688c-4315-9a9d-bd6ae8681fba,Tahu Pong Sambal Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0e7bfaa3-8d0a-4820-8d50-14e6ed163050,Salad Buah Pisang & Pepaya Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26e718e7-405e-4d92-8edf-e55a614a4375,Oseng Jamur Tiram Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f8a2743f-79c3-4a2c-9583-7cab0d0197b1,Mie Goreng Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+648c8fd8-a2bd-47e7-b3cf-1deb03396651,Tahu Sutra Semur Kecap,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26830e38-21bb-4a2c-97b6-3e75cfb7fd52,Overnight Oat Jambu Merah & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+80e7a28e-d404-4b59-b83d-ce5d5a7acc15,Oseng Sawi Putih Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3c0d323b-b35e-43ac-9c0c-63cc03763427,Mie Tek-Tek Bakso Sapi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+34193b6b-e92e-4330-bfef-326caa593661,Mangut Ikan Bandeng Santan Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1bc8f010-77de-4698-8227-c76ab9f3c5ae,Wrap Tortilla Pisang Kacang Almond,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e04b75d6-104a-42f7-a563-187083073a76,Telur Puyuh Balado,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c8e83c1d-986e-415c-9426-d72307d7f87d,Daging Domba Panggang Rempah,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4e07f3d-8a81-4650-ad53-30a5aa1858b8,Salad Buah Pisang & Apel Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+17a29d36-05a3-4d18-8644-19d01a4c18d2,Kwetiau Siram Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+33b44c50-22fb-4433-86df-2cf73ead5d1c,Nasi Tim Ayam Suwir,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8c6ad187-5a1a-4565-8de9-cf06197dfc40,Nasi Goreng Dada Ayam Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1c9da248-9a62-4eae-b1cb-8be61cd33bf6,Nasi Goreng Bakso Sapi Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f3f18d15-0319-4ded-93f6-29bfce0610e6,Mie Aceh Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ff29939d-10c7-48ae-8710-675b1c02b9b8,Gulai Daging Domba Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3b956df8-4c90-407a-bd92-f4723d559ff3,Nasi Goreng Dada Ayam Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ec6e531f-c53a-4cd6-a329-755d86e83b8f,Gulai Ayam Kampung,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bf6697e0-adad-4f16-a3d7-f1dad5ec8d6a,Nasi Goreng Telur Asin Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3ab1ae10-2c4b-4fc9-b176-818d1bfe1cbf,Smoothie Jambu Merah Yoghurt Yunani,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b57c1f79-53ea-405a-841d-898bdb6d950e,Tumis Labu Siam Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fe93ea4e-4404-4fef-a8c1-3a25fefffb42,Krengsengan Dada Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0cbd53fe-00c7-46a8-a38b-bdab84722acc,Iga Sapi Lada Hitam Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e15eeca4-e0c3-4770-977f-d6c0acc47546,Salad Buah Alpukat & Apel Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ab9a0798-44c7-4441-b92e-3eba39a7f127,Mie Kuah Ikan Tuna,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+25810ca6-05ac-4bbb-8e01-4a26c215e0f2,Soto Udang Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3e958e6d-5ea2-4617-a4dc-fe6325db3932,Sup Oyong Soun Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+51d9a396-a287-4f6a-af88-cf8a32becfbe,Sup Labu Kuning Susu Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dee48829-d2dc-4073-86c0-3b0701629641,Tumis Jagung Muda Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e907b106-2dc3-4e15-80d4-1444c342d6c1,Bento Nasi Merah Tahu Sutra Teriyaki & Brokoli Kukus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ea87b5ea-4893-4e81-a4a4-f6228af8968a,Nasi Goreng Daging Sapi Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0d33e0bd-4df7-4752-800d-791fc0208630,Oseng Buncis Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6475635e-995e-4270-8b84-66b0b38d81a2,Mie Aceh Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e2122b06-45fe-4b0d-8e26-573dada564f7,Oseng Brokoli Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+53d401c8-42cf-4561-82cf-46e756b79233,Mie Tek-Tek Telur Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e651f5e8-a0b6-4c02-b0be-f05870f99d44,Soto Daging Sapi Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6c6e25bf-567d-4980-95c9-1bd20d83deae,Omelet Bayam Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8864073a-2d10-45f9-b32f-325012bd4860,Sayap Ayam Bacem Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+65da32bb-055d-4106-a364-ded55d61ebb1,Opor Hati Ampela Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c3f50a17-91f5-420d-8bb1-526dd30eab0b,Roti Gandum Dada Ayam Selada,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9210433e-df7b-4073-bc0f-050d95f1468d,Oseng Kangkung Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+34bcee65-9c78-4c25-bffa-6672bc095968,Nasi Goreng Udang Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ae88eeea-0e2a-4e20-abb2-04dd459e15c3,Soto Iga Sapi Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4f824fd8-0e67-43cd-8592-fa8205bc7079,Sandwich Pisang Kacang Almond,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1e3dddca-af24-4418-9b9f-585f5594b38a,Bihun Kuah Telur Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+50d603f6-92ae-4a6f-877e-535c4d64b592,Soto Iga Sapi Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e5834983-36a1-4955-85f3-c2045891c82c,Nasi Goreng Cumi Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2f9077eb-642a-4a13-9654-28d07a2d67ca,Soto Buntut Sapi Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d5e76d88-201c-4020-b991-6e15f6924140,Nasi Goreng Ayam Kampung Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2be16dce-2034-4d74-a1d1-dfb022f40cb7,Iga Sapi Geprek Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0967c2b4-e4e9-4336-925f-623b97a3fa16,Tumis Kacang Panjang Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7d9f858b-a4f7-475b-8fe2-d4849ebf3616,Oseng Sawi Hijau Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+42b35e6f-c1dd-4fbb-9800-a4e4dd47cc54,Oseng Jagung Muda Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b49d2953-b8b7-46e5-bf4e-d8cc2d68aa30,Soto Iga Sapi Bandung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+efc276a5-4218-4274-82ad-439e4a6cf039,Daging Domba Woku,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+52cad978-ee1d-49ac-a212-b733748b06dc,Udang Vaname Woku Manado,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2aa0e16d-1b23-4a5a-9137-605fa1faa5e1,Tumis Jamur Kancing Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2419c934-703d-49e9-9b5a-f6544538e376,Tumis Buncis Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+53ec9a51-0a81-4930-a7d1-10b98cdeeed5,Soto Daging Kambing Betawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4a28f1ef-9ed7-4c64-8ec1-c856c1ec067f,Soto Jamur Tiram Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+361dec47-75fd-4cd9-b8db-7e78f4e71cce,Gado-Gado Lontong Telur,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fbed84e1-d310-4723-9969-120d5ab01494,Smoothie Apel Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0732f2f6-7ee7-4d54-9550-98c72c3a8f6b,Nasi Liwet Tempe Orek,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+16db9019-e455-4097-ad47-d41ebd77925e,Tumis Kangkung Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+319dc97c-20c9-488f-ac18-c1dfcd19fe01,Nasi Goreng Ikan Teri Medan Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f1909c64-cfbc-453d-a129-5821ad8df34d,Sayap Ayam Bakar Madu Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f0138fea-f9b4-4a4e-ad3a-e3d158d3c658,Nasi Bakar Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+08dcb2ae-e149-4745-8ec4-7a870150540e,Soto Ikan Patin Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4c0eb166-7dc9-4598-b8f6-c4f55413ba9f,Smoothie Kurma Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5804f653-5ce4-4de7-a7c2-ba65f62c1434,Soto Daging Kambing Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+354648b3-95c4-410d-8c92-a5928363616d,Hati Ampela Ayam Bacem Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e5557e24-abb0-4be0-ac13-f89b2bf9b149,Nasi Bakar Dada Ayam Brokoli,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+304f2ba9-0d1e-4120-b202-897acd4d3e0d,Omelet Wortel & Buncis Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+81dbccc7-ce12-4fe6-8531-5f64eb88244f,Oncom Merah Bumbu Rujak,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7f9dba21-9792-457c-bbb8-23a27812135a,Nasi Liwet Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2ba9d5c1-cd11-4aee-a520-741b6e2f9943,Sup Kembang Kol Kacang Polong Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a4d34463-c10f-424e-94bd-8c8d4561bf61,Nasi Goreng Telur Asin Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1343c702-0800-4e8f-96c4-7613c584196d,Ayam Kampung Lada Hitam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fc66323-ae3f-4bf1-87ef-8a0588e78134,Omelet Tahu Putih Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4f7f59d3-b137-4dc6-92ac-b13aae552a13,Sayap Ayam Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a12d0fc6-7800-4559-b153-bbb6d7c564cf,Oseng Daun Pepaya Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d8124331-4d3e-4a00-83df-bd8d97f6ef37,Daging Sapi Has Dalam Ungkep Kuning,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f73fcf54-6580-4299-8288-009aa48ee277,Nasi Goreng Dada Ayam Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+85ee9454-52d4-4495-939b-a45932e3b2b1,Ayam Kampung Asam Manis,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+23ddc913-6a9d-4600-b38c-6cee959288cb,Oncom Merah Semur Kecap,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fb369ead-1193-4cf5-a42a-23c3dff7e559,Nasi Goreng Kambing Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bba8201c-17c8-49a7-9f09-f0ed3ec3cd5e,Daging Kambing Balado Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+99900abb-2248-4975-8a27-fcfea7a908d6,Kepiting Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3e359f9c-1c50-407e-8012-52bff16d0ba4,Ayam Kampung Panggang Rempah,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+df2fb413-6d09-4932-8bf2-ec1aa2f74088,Kwetiau Goreng Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+12c085ce-9ed9-40ff-ba4b-a026debfc240,Kwetiau Goreng Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dbfd0d75-2b6a-4dc4-a5fc-02115f3165cf,Salad Buah Alpukat & Nanas Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4eda7a20-5a85-4360-9cff-9d88261c2b49,Sup Buntut Sapi Tomat Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8698df80-65f4-4502-bee4-686174b50c7f,Oseng Daun Singkong Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0d5afeab-3d71-431f-803e-05aba25d980d,Sayur Bening Kelor Labu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3ab0d45a-d66b-4d67-a22e-ea797a87ac09,Nasi Goreng Ikan Teri Medan Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f88eb955-af7f-481f-a069-e04c5af671fd,Sandwich Dada Ayam Selada,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0cbfdadf-839e-43bb-9ef1-83bdc2a86411,Overnight Oat Stroberi & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+63db08d4-75fb-4654-90c2-1c610f56d547,Ikan Gurame Sambal Matah Bali,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7b503c1a-97e6-4a7a-b35c-5af269d1edf4,Dada Ayam Bakar Kecap,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+15a7d086-dd50-4b47-a4f9-82ff8ba13c10,Overnight Oat Buah Naga & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2af36831-cc3e-495b-9e74-9cc2bfab4f70,Oseng Sawi Hijau Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ce0591a3-d7f9-4761-bd31-63eb3a57639e,Smoothie Apel Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e3088185-842e-4ebb-9a28-6bb0b613dc18,Oseng Buncis Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+12ed29e7-df8d-4f54-a643-d020e9f6e1aa,Tumis Jagung Muda Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ab6201ea-5295-471b-ad50-cea0ccd35952,Sayur Bobor Labu Siam,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4fafcf59-dc56-4daa-8579-0c7158803278,Pesmol Ikan Mujair Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b30bdadf-9479-45fd-b1d8-28f84ac5fc68,Bubur Ayam Empal Sapi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5d901a34-0ac6-4064-acda-fa254c01b8ee,Ayam Kampung Ungkep Kuning Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a189805f-6902-4ecc-bcc9-7744f67f99a5,Tumis Pakcoy Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+46b98dac-c9a5-499e-b486-753ad4cdc6e3,Tumis Jamur Tiram Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dfdf185b-5911-422f-b579-5a8759343127,Oseng Jagung Muda Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4b3a9ba-a8c5-4ed1-90ed-43e01e57591e,Overnight Oat Pisang & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9b960af7-7ecb-4e13-b185-c0afb3b87504,Nasi Goreng Ikan Teri Medan Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5fb4a75f-8864-47e8-8358-dba70e8baa24,Omelet Udang Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4f02465c-f2e2-494b-afa6-731537728c2f,Nasi Goreng Telur Asin Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+86d14dad-0390-4ebf-bf64-43b4ab42d546,Soto Buntut Sapi Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+66da3ed0-a18a-40cc-826d-65207afd7d2b,Tahu Kuning Balado Merah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+63bff65a-29ea-499c-a787-db4f7c847688,Oseng Daun Singkong Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bb547ff0-c4f3-49b8-b4eb-05eb2024853c,Nasi Goreng Ayam Kampung Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+39b668f4-f561-4e5b-b079-3b973d77efd1,Nasi Goreng Ikan Salmon Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f9c3dae8-0b0d-4e5d-bf4c-b1c9eb0ca44a,Soto Iga Sapi Lamongan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+956b53c5-288d-44cf-a274-365e268b8daf,Soto Dada Ayam Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+60df9841-09a5-4ed8-9f03-8dee1d8e469e,Krengsengan Daging Sapi Sandung Lamur,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0bdeab6f-1dfe-4949-9506-9c5ee7249a2b,Tempe Kedelai Bacem,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1eb5da3d-8c3c-4b23-abb6-439006c180f2,Tumis Taoge Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1a5ac393-59df-4776-b985-90e57eaed511,Oseng Taoge Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8b56d209-1c32-4630-ba33-0280611e37b1,Soto Jamur Tiram Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+89c60533-0c9c-49f2-bab6-4ab203022e58,Kwetiau Goreng Bakso Sapi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1a666cc6-e743-4807-a275-76fc5a07b2a9,Tongseng Dada Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+55445012-ccb5-4bcc-9e34-2464ac213c11,Nasi Kuning Ikan Teri Kacang,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2d139d06-a18e-46bb-be6b-0ab8a548e6c4,Omelet Jamur Kancing Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c02f7153-5fc5-4376-8512-d8aae79a44ae,Mie Aceh Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+18e6a4dc-3bb1-43dd-bf36-4f3a428ec2be,Dada Ayam Rica-Rica Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+544f2408-ed42-4234-9337-59caefce580c,Nasi Goreng Kambing Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ea956e41-34f4-4333-97e3-f2a34c18118e,Wrap Tortilla Daging Sapi Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8ded39ab-22c7-41f4-bcb3-924598df1288,Daging Bebek Woku Pedas,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+06daedc7-9c51-47cf-8207-237fd076fb7e,Nasi Kuning Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4fd00ab8-2774-4957-8113-2ef671cfbe0f,Omelet Jamur Kancing Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fe29dbec-1719-487e-a8f0-824e28280853,Nasi Goreng Ikan Teri Medan Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bd2cb65a-132c-49f7-8653-8b2674ef0fb0,Overnight Oat Mangga & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26eb538d-5272-4271-b365-bb03765c80e4,Nasi Goreng Ayam Kampung Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4454e754-4880-4a2d-bb34-beb1dcc39631,Ikan Salmon Tim Jahe Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c1dd117b-4d5c-4e27-a0de-23dc88b08309,Hati Ampela Ayam Rica-Rica,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a43f0653-13c2-40fd-92c1-f2c77bf1e649,Nasi Uduk Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e7874a94-4fb2-4032-9ff6-8fd125d68fce,Nasi Goreng Tempe Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bb9a836d-928a-468b-8d44-c4cc50d77de7,Tumis Terong Ungu Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+eee4f211-d010-48a9-b052-4fa3c061cf84,Bento Nasi Merah Tempe Panggang & Bayam Tumis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+32c01fd3-3e0a-48eb-a677-204fd5a94ac3,Omelet Paprika Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+17a16eaa-8183-4167-a155-40b9f63a9ef7,Nasi Goreng Sosis Ayam Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ed8e4911-b96e-4011-abf0-a211db1bd380,Kwetiau Siram Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e3aac46d-8853-4588-ab2e-196663629f45,Urap Sayur Kelapa Muda,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+65414e6b-8de8-4e12-995f-178921e33eed,Omelet Bayam Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cfff3ed4-962f-44db-b44d-a0a8a7648bcc,Ikan Cakalang Woku Manado,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+39538774-d237-4b3a-a06e-aa40aec06ff9,Soto Dada Ayam Lamongan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+224907fd-3270-44df-85d7-fcd77b5072f8,Telur Bebek Rendang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f44ade47-fa35-4bae-b892-10d1cbddb2f4,Udang Windu Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bcc1d02e-665c-4fb8-b6f9-47d3831fab12,Soto Iga Sapi Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4cf6f2b9-0845-4298-908f-a4fe54cfcef4,Asam Padeh Ikan Nila Padang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f6d263bf-c61e-4d16-88b2-bc83f70844f3,Hati Ampela Ayam Woku Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ff59fce0-4d4b-405c-9d4f-e5b4d1990fe6,Pindang Ikan Tuna Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d8be7ddc-a95a-4673-8171-19fccea7f67d,Iga Sapi Balado,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7b29eb9d-0587-4ccd-bb04-eebc12239d0c,Smoothie Stroberi Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76915f08-8b37-4ae1-8c4e-54693706d330,Nasi Goreng Daging Sapi Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b46b8b24-4426-4e4f-9d11-dc1d2d2b433a,Omelet Wortel & Buncis Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+81bc820d-3c2b-438b-93ed-c88184ca37cc,Nasi Goreng Tempe Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cdc8a2f5-aabb-43d0-99d4-50f60a62f0b8,Ikan Nila Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cd93d838-941d-4c2a-9fd4-fe1ca5a8e7ca,Omelet Daun Bawang Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+33f14fe5-c4d5-4dc6-8ac8-7aca3af32704,Daging Domba Asam Manis Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e6324ff2-8932-4a1d-b3d5-5ec4f34d77cf,Pesmol Ikan Lele Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+584f1233-632f-449d-b1dc-006ed9fba4df,Ikan Gurame Tim Jahe Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5295768f-e785-4f06-ae24-f9d91be7e980,Salad Buah Stroberi & Pepaya Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7226d512-99da-4d70-aaf4-db77ee178022,Bubur Ikan Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f82a0024-373a-485f-b5cc-3c561d046ef3,Oseng Bayam Merah Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a5066f2b-dd3b-46fa-9990-e1d69fde831d,Telur Gulung Bayam Keju,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6cf7a001-83c1-4189-996a-768666fb9f4b,Paha Ayam Woku,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1797a499-2d97-4318-9675-23177d45562f,Hati Ampela Ayam Asam Manis,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b732c61d-fa88-49ba-8e63-ce99c87ff759,Nasi Liwet Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a65d7e7d-3832-4bd5-ba07-4ab4ef5bfd92,Smoothie Mangga Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c200215f-3a80-4ea5-b432-7050052c995e,Dada Ayam Bacem Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cbcf0226-15e2-4d8f-a8d5-f8046786258d,Oseng Buncis Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a392243c-c485-4160-b4d3-08ad90d86e3d,Telur Orak-Arik Tomat,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bfbf7aca-7d8c-4446-bfc6-9e03c7519d27,Overnight Oat Apel & Biji Chia,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e289a407-0d1e-4a10-9247-8578b13d50ce,Smoothie Melon Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cdeb5855-2216-461f-858b-472f129b3477,Soto Ayam Kampung Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4d1cd15e-6142-4e7f-8105-b425ff6b8056,Oseng Pakcoy Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+14caacf0-6e97-4572-b91e-83fc89b0fad7,Salad Buah Mangga & Buah Naga Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0204fd25-3431-4d94-b565-617bd46adebe,Bento Nasi Putih Salmon Panggang & Brokoli Kukus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+13b7d663-d6e6-4f14-a300-ed71dd0b27e0,Sayur Bening Katuk Jagung,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3e29bd3c-7eb7-405a-84da-4addca46d33e,Oseng Pare Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+788416f4-dce7-43cd-b96d-135bc1d78fdf,Pecel Sayur Blitar,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8eba71cc-556d-458b-a5d5-5a5b375abf7d,Daging Sapi Sandung Lamur Panggang Rempah,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26de2631-7976-44bc-b015-3294181a4cb2,Sandwich Salmon Keju Krim,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7354f887-63f6-4a2a-81b0-f327a295fc6f,Tahu Sutra Balado Merah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a3d4ae2b-8bdd-4266-9803-2410879994b1,Tempe Kedelai Sambal Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+07a692b8-ce7b-4c51-89c3-23eadd1d8966,Sup Kembang Kol Kacang Polong Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+766412ce-ad78-4f5f-9165-73ef686d8780,Omelet Jamur Kancing Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+af770608-03d8-4ab5-a9ab-849746bc5509,Oseng Sawi Putih Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+27cbf52c-0dc8-4e0e-9971-59a048d174e2,Nasi Goreng Tempe Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a8ccbacd-4915-477d-a213-27faf8881dc0,Bento Nasi Putih Telur Omega Rebus & Buncis Jagung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+24f70746-fcd9-4c29-aa57-ccc9f0f3988a,Nasi Goreng Ikan Tongkol Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1a3a0b97-6ee3-4ca4-a9e9-cb3236dc1bf8,Oncom Merah Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3fa60bdd-960f-42f9-a53b-6f45d38d54e4,Pindang Ikan Gurame Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+da310b41-8ee9-4514-8c78-0d5a50b39847,Sup Ikan Salmon Tahu Sutra Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f9581f71-df5d-4858-beca-8293d97ea831,Sup Ikan Salmon Tahu Sutra Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b908b40c-a9ee-4542-b074-189c6b256ec2,Smoothie Pisang Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5d090fcf-7f9b-416f-8e1e-154ab7fb57e5,Mie Goreng Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+69e98fcd-0ff4-466d-88cd-e0a7505caa93,Sate Daging Sapi Has Dalam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0d3a883e-5107-4a21-8000-0222146b3241,Smoothie Pisang Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fcfb06c0-e469-40f0-87d6-3ffef94b4ae2,Soto Daging Sapi Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9e0eee29-5a22-45b2-a88d-89293aabf101,Ikan Lele Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4a7976b6-fb62-49d1-bd32-453f139a9058,Udang Vaname Sambal Matah Bali,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+be9b27c0-dde5-40ca-8ba8-db9bc3ab0233,Smoothie Stroberi Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3fa75a3f-3488-41a3-8dd5-99c702dfb3bb,Soto Jamur Tiram Lamongan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1f14c760-fabf-4d2b-9c5c-7d8f90b2fd9b,Tahu Pong Panggang Madu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d95945a5-6c43-4468-ab4f-661a0f08a8d7,Tahu Pong Orek Basah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+00d8cafc-2a73-45af-93f1-d0580368d39c,Oseng Taoge Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+616b23a6-4d82-4c06-8b0b-f610063336bf,Oseng Daun Singkong Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5aa73553-8041-4f1c-bd33-60084accab29,Nasi Tim Jamur Tiram,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+309247d2-d519-41e3-9316-deeb6e02bee1,Urap Sayur Bali,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6bae554d-29b9-4a12-a27f-2116897f2cf3,Oseng Pare Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8a033309-8428-4c53-bafe-cd66dffc2990,Nasi Liwet Ikan Teri Kacang,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2bafb00a-27a1-470b-809c-d34d003ed257,Asam Padeh Ikan Bandeng Padang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a02b930f-4c3d-4487-b089-5b53f038ce90,Sandwich Telur Orak-Arik Alpukat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+182426ca-37f1-4a13-855f-bfd6e224d387,Nasi Goreng Dada Ayam Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1d22b6a3-78fc-4deb-adfb-3a59dc6965c9,Garang Asem Daging Sapi Has Dalam Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ba8dfb75-8710-4326-b910-056030a77187,Bubur Oat Gurih Dada Ayam Brokoli,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4df03e4e-ed11-43a4-b5a4-a4d83185ba71,Bubur Ikan Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8c0075e7-1e3b-413d-a71b-ef07cbb6d3de,Bubur Manado Tempe Orek,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5e9d12ce-94a8-4d4e-b0bc-03b7b49b1f23,Sup Udang Jamur Kuping Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9e2f9085-dd19-4cbb-95b2-16bf14e11709,Soto Ikan Patin Lamongan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2649ec8f-fc39-433c-a2d7-f941fca24245,Daging Sapi Has Dalam Woku,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9d8fce5e-79e0-4d50-9f0e-0241cded8e96,Nasi Goreng Udang Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fb976618-3fdc-4491-bde3-e358d5473d21,Fu Yung Hai Ayam Sayur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5d0ec1ed-4025-4728-ac66-545df459910e,Sup Oyong Soun Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8c693449-1dad-43c3-8d6e-8a443ddc8500,Soto Babat Sapi Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f732fea2-026f-4e1f-904e-4bb77bda4050,Bubur Oat Gurih Tempe Orek,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f33e195c-75d8-4411-ae4c-f0693b0c88ae,Sup Jagung Manis Telur Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+638d7dc6-8099-4833-8636-4f046b327d9b,Ayam Kampung Bakar Madu,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ae84966f-11de-4c8c-94af-7ed6516a1a79,Sup Ikan Salmon Tahu Sutra Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5abfe470-c93e-4c3d-ba31-8bb18567ac0a,Nasi Goreng Ayam Kampung Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1fa7f4a2-95cb-489e-94bf-a37fc11f3d15,Pepes Ikan Kembung Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dc9beffa-eeb7-4228-92a9-28438c12e567,Sate Sayap Ayam Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3d724d9d-eac9-4af8-aa68-89bbcd60f9ee,Salad Buah Pisang & Stroberi Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76f084fd-bcee-43bd-a2fc-cb2568a94582,Pindang Ikan Tongkol Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d72ef726-4ddf-4b60-beb2-50bf14ce6b52,Bubur Kacang Hijau Santan Jahe,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+921c9490-462d-4fe2-b328-b848519dfc8f,Nasi Goreng Daging Sapi Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+853a6085-9980-4b8f-83b7-59caa2e370af,Oncom Merah Panggang Madu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0a1449f4-db2c-4440-bb6f-e33756413e69,Oseng Pare Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+49fcf5ba-eeb5-4548-8a76-42b76183e55a,Mie Kuah Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+973f9506-0798-44aa-a721-af237cdf952c,Nasi Goreng Telur Puyuh Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3af04da1-85b0-4e85-82c3-72030ae954d6,Sup Kembang Kol Kacang Polong Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1a95d9cc-3465-42a5-877a-8223deb8f299,Soto Udang Lamongan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bce997a7-985c-4c57-bc97-ede214754c0e,Tahu Pong Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+52014e3d-bffe-47a0-aefa-cb44ff839bb9,Oseng Brokoli Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d5aec476-09c5-4574-97b1-df870722b3f1,Tumis Pare Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ac5306ea-a13c-4aa8-9939-5c17eee9cf9c,Oncom Merah Pepes Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e1b9f4d0-fa06-4468-bd93-cbc9b0bf9e5a,Sayur Lodeh Labu Siam Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3de602f9-acd4-403b-b164-d0249956a804,Overnight Oat Mangga & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ec62f8ba-f6f6-4221-a4a3-e612ae392235,Bihun Kuah Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+20c21c17-e74d-43d3-863d-3ddc04f80377,Hati Ampela Ayam Panggang Rempah Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9834389c-c1fc-4452-816d-cf9558a871bb,Omelet Udang Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f8b803f6-0e95-46a0-b0f8-e3838bc554e1,Tahu Putih Panggang Madu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f155401c-da1f-42f3-a012-c9482f114d0d,Cumi-Cumi Woku Manado,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b8cfc239-b12a-47f1-8fdf-fd5c8be9008b,Omelet Paprika Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a52c6421-5997-4e24-95b5-a50221a6a5b5,Tumis Buncis Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4c7bde87-71d8-4de1-b6a0-a59fb769480f,Daging Domba Bakar Kecap,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26aad056-fb49-458e-a917-61182fc36c97,Oseng Rebung Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+da7cfa46-d0ec-4aa0-9b98-6aec35c47f20,Nasi Goreng Daging Sapi Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0bc99e9f-c3d9-4bbd-a415-8c20eb5832c8,Asam Padeh Ikan Salmon Padang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+939563aa-9584-4b94-9011-f896e1ed28aa,Bento Nasi Merah Udang Bawang Putih & Buncis Jagung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e126276a-9024-4a64-8aa8-143563a1fbb3,Omelet Bayam Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e755c842-ac2b-4ed6-acb0-96bd1bf7e7d9,Ikan Dori Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ec4a39fb-f8bd-4ca9-910c-f4ba96e31804,Ikan Kembung Bakar Kecap Manis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+502c3943-7571-4c15-b9a4-1f3b37658fb1,Nasi Goreng Daging Sapi Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+68640c7f-becb-4ea8-bf3b-9373e313553a,Omelet Tomat & Bawang Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+028cb276-f31b-4831-8087-b42f16d0bcda,Soto Jamur Tiram Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+966693af-6c78-458a-b189-66882ad7ceec,Tongseng Sayap Ayam Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+34c06eed-ba42-4a66-9883-54aedb42d488,Soto Udang Betawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+df092ffd-bd59-4571-8e8e-7b9d4c4eb70d,Omelet Sosis Sapi Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3075b3ff-2c03-452a-8e58-f53dc95eff30,Omelet Paprika Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4d1842d7-158e-4cee-b9cf-842bff4940d1,Nasi Goreng Telur Puyuh Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9a8a4d6e-89af-4446-bf48-c4f8e4a55a1e,Smoothie Apel Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+066c7372-d737-4431-a735-7ffa7d742cec,Oseng Taoge Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+df6ed5b6-947a-487d-8413-02454bf5cd6a,Soto Iga Sapi Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2c33d81d-8d80-46e5-985f-590b27ce3f30,Oseng Pakcoy Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2a0a0121-4b81-4dbf-90e6-3a6cff7f4541,Tumis Terong Ungu Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+77f9008d-7131-412d-8a9e-4b4c8f1a0882,Tumis Sawi Hijau Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+615d5b4b-8f5b-4f70-b62c-b19eb7180e10,Daging Sapi Sandung Lamur Rica-Rica,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a32ff7f9-5ee3-4ca0-8628-32da486abf52,Kwetiau Goreng Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3fad8bb3-8f32-421d-b9a8-62d07d9f8779,Nasi Goreng Kambing Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76d51f90-13d3-4c92-abaa-eed03e24ca8f,Iga Sapi Teriyaki,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+56b95764-e83a-492e-ac20-aa05c83081b3,Bubur Ketan Hitam Santan Jahe,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cc5485dc-6184-454b-9ac7-5f4ef6022e50,Omelet Tomat & Bawang Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c4d0cf57-66c1-4fc5-932d-6a9219cc0e95,Nasi Goreng Telur Puyuh Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6eae0ed6-0b46-4efa-aa96-198e5abe2c9d,Nasi Uduk Ayam Suwir,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5d562787-2b91-44ff-97ef-c0966faa9244,Smoothie Mangga Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9fec6edb-3810-41a9-8b11-e40980d6da34,Tahu Pong Lada Garam,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6d4185f2-af4b-42af-89da-533aa8bf33a1,Tumis Pakcoy Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+13ca1543-e55e-43ab-8dba-ede66b479b44,Soto Udang Bandung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e068d0b0-52cf-49ea-ba37-2c9dbc7915f6,Nasi Uduk Tempe Orek,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+49927104-55d7-49d2-94c1-052c9659e42a,Sup Daging Sapi Brokoli Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2a67b67e-a313-4d91-83ee-40617912f88f,Tumis Daun Singkong Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f3d50302-3852-49b3-8eec-d3b0ed462287,Pindang Ikan Bandeng Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+64ee90d0-d741-41d5-90b3-f07bff3e6bd7,Ikan Lele Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dd599268-ef26-4440-8a94-69b11816006d,Overnight Oat Kurma & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7727eda5-ef46-4c1d-b418-d058db738a19,Karedok Kacang Panjang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ab4b40af-6d4f-463e-ab25-8f8ff859e9b9,Opor Daging Sapi Has Dalam Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4fd5d824-93b1-405e-8c96-310532321479,Nasi Goreng Telur Puyuh Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a081b200-bd35-42cd-aef9-f921130522fc,Omelet Dada Ayam Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+337224c8-8a26-4b9e-932f-1dd1a3dc8217,Nasi Goreng Dada Ayam Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f86e7e54-67ff-4a0a-abf9-a142e2a86781,Soto Ayam Kampung Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d7d9b474-fe37-4491-aaf4-c9d311e63a42,Nasi Goreng Ikan Tongkol Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bea99ee2-4267-48cb-bcd1-2d497e127452,Smoothie Kurma Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+467856d8-6f3d-4b8c-be39-63f56442a304,Omelet Daun Bawang Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+377f3f77-bfa0-443e-bdfd-b7d250c0c6d7,Tahu Putih Bacem,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b98fe7ec-8778-4282-af4b-835100ef0061,Nasi Liwet Ayam Suwir,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7442dee6-53be-4277-b8c9-90f5321fd2da,Tumis Sawi Putih Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+32befda6-8c22-419c-a04c-4e9d474e45bc,Nasi Uduk Empal Sapi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4b26469c-ce31-4f19-ba49-1b7b80071a8f,Tumis Brokoli Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bb220114-a73f-4a6c-82c8-a257308eef42,Bento Nasi Hitam Udang Bawang Putih & Buncis Jagung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+010221d2-fb73-4377-875e-7256c5f9f277,Tumis Kangkung Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1335b8fc-4f63-4d72-b124-06982614b668,Gulai Iga Sapi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a48094ee-7108-45a4-bcfc-2bf1a445b226,Nasi Uduk Ikan Teri Kacang,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4dcbd86-0aa2-4028-afb2-b6766d716bda,Nasi Goreng Telur Puyuh Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+53a1d608-0a74-4a99-9462-20e3b6c048ac,Smoothie Jambu Merah Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+35a74bb2-cadf-49dd-a0ee-ecfa6ca85d25,Oseng Sawi Hijau Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+adc7a8e0-baa6-41ab-a6b8-261f3fb0fac6,Nasi Goreng Sosis Ayam Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e96e099a-2592-4c3a-8a57-0515a3dfe84f,Bento Kentang Panggang Tuna Lada Hitam & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2b44ac06-d1b4-4458-a34e-f5e9c9ef8042,Overnight Oat Mangga & Biji Chia,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+22541e11-72e8-4405-a575-f6e040aa8eb9,Telur Bebek Gulai Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b5d47243-4657-4cae-bf32-68c5bea7016d,Telur Pindang Rempah,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1bed9956-382b-4663-916f-72746a4b5bf1,Telur Kukus Jamur Shitake,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bfc0d3f5-496f-455d-befb-d802c1d012b9,Ikan Kembung Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fcc7c4e1-9233-40ce-9eeb-e3f5620b2811,Ayam Kampung Rica-Rica Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fc184751-cba2-4685-8f25-3b0f0df6e760,Omelet Daun Bawang Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7c711880-4e34-4501-8ceb-84b52bbaf87e,Omelet Dada Ayam Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cfb3e28b-2b57-493d-b1c7-01c84864d312,Bihun Kuah Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5660f533-47dc-4aa1-91cd-c95f4ad6c8d8,Soto Ayam Kampung Betawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+61c7f8d3-ed71-4135-a267-ef86d19c4ec1,Mangut Ikan Tongkol Santan Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+477b9839-c809-4ea6-a9f7-dbc9397b52b5,Urap Sayur Jawa Tengah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9fcc6d20-1cf4-43ff-b45d-246dec7ea37b,Nasi Goreng Bakso Sapi Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3f16457c-fbcd-4d44-80dd-78d4d2930178,Nasi Goreng Ikan Tongkol Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+37689877-321f-4c36-937f-75a2ebad44ac,Tahu Kuning Kuah Santan Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bd1e0747-17a2-44c0-8ba1-57a6636d8e37,Nasi Goreng Ikan Teri Medan Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3c5e3b01-9587-4ebc-9d56-d342720e0783,Mie Goreng Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+def990b9-3f3d-403a-917f-289cbdddaf20,Pindang Ikan Patin Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1d0db444-2340-4754-85dd-01844b665ae7,Dada Ayam Balado Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d83fb616-4877-449d-80de-943b87553955,Ikan Tenggiri Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4d4f9b48-2f72-4eea-bac8-6ac72d08794a,Bento Kentang Panggang Dada Ayam Panggang & Buncis Jagung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c8464fd2-543c-4e19-b3a6-b5779e328d75,Sayur Lodeh Kluwih Tahu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+be069123-b7b2-45fa-a0ea-6b93f94ecf3f,Nasi Goreng Cumi Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e83147ee-dd29-4691-a835-7e70e08de5b0,Rendang Daging Domba Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8b8eb761-fc11-4175-b882-32c8fb3a3368,Oseng Buncis Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4c626be4-97d0-4eda-ab64-d1ce365fb65b,Sayur Bobor Daun Singkong,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+344ab00d-b73b-41b8-8dd9-ac7291b24960,Sup Ayam Wortel Kentang Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e9219529-ad2b-4f31-98ce-192723529b54,Sup Tahu Sutra Bayam Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5dc70da2-6f83-492e-a5b6-7e2b45f233df,Daging Domba Lada Hitam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+64731f8c-3101-4caa-bb11-19b95d7ed06c,Nasi Goreng Ikan Tongkol Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8b6a6c5f-a7fd-4411-8298-5224b8a746d9,Oseng Kailan Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ad646f73-27eb-4c10-88f7-b16326d07bb4,Salad Buah Buah Naga & Semangka Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+13aa834e-1f61-4b3e-aa20-04b6f04fe1af,Nasi Goreng Ikan Tongkol Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+aee1d596-0c0e-42b7-9569-ba3231b2e7d4,Capcay Kuah Jamur Tahu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+80eb238f-f660-4760-9c0f-605d89afc5b1,Tumis Pakcoy Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1ad948a9-d90d-4fcf-be89-ee12916464e7,Bento Quinoa Salmon Panggang & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+71e2cf29-e04b-4ee5-8fbd-191c6c568b02,Tahu Putih Balado Hijau,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8da7e338-13ea-48fb-b1a1-38b24bd845f1,Ikan Mujair Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a97f26c9-6b29-4c26-873b-2de5937267e8,Nasi Goreng Tempe Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e2e563ea-02b9-4c6c-b9e7-2281c1e815d3,Gulai Sayap Ayam Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7e628591-2d5c-4dee-906e-d97bbde94b05,Opor Paha Ayam Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d85852da-77cb-41c5-bddc-b331bacb8d0e,Tahu Sutra Panggang Madu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+80f28e71-4e5e-4b5d-9115-81f52068e75b,Tumis Terong Ungu Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c13c88fd-98e0-4de3-97d8-0dd39d7eaaa4,Daging Kambing Panggang Rempah,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9cf7f2b7-d116-45bc-abb3-e54c3aa0f4e4,Omelet Ikan Tuna Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d618cf38-8277-4805-ace3-f08ec86b031a,Nasi Goreng Daging Sapi Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0978b282-a92f-4ef3-9e27-383239909d4a,Smoothie Pepaya Yoghurt Yunani,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+be95d85c-68d1-44fa-8ab8-60517a899c14,Garang Asem Sayap Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+43f4ed8f-3371-42d5-897a-771eacf9b12b,Kwetiau Siram Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fe6046d-4d14-4e6f-9325-c474c83bb533,Nasi Goreng Ikan Salmon Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c65ff942-b753-4bb6-9ade-3ba6d6c84311,Tahu Putih Semur Kecap,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e840afea-7a36-4f3f-be6d-03310e267c27,Omelet Ikan Tuna Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+50e10a47-b5db-4fce-aff0-ae314865e67f,Nasi Goreng Bakso Sapi Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9a692dbc-d6f0-4b48-9426-edbd54c70924,Oseng Pare Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+eca75299-7039-4b54-841b-a77f3ab64100,Telur Balado Hijau,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7e697a08-c1d5-4c5f-83f5-73c879f25fdd,Tumis Buncis Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fa804aed-5cc4-46b4-88da-8da6a5251403,Rendang Daging Bebek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3475a09e-27fd-4a8e-899c-d4fcb53ef92f,Paha Ayam Bakar Madu Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a0fa9731-0715-4f3e-ae2f-0f9c1a1ce299,Nasi Goreng Sosis Ayam Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0a27e5c1-73ae-412d-ace8-f31aa12826d0,Bubur Ketan Hitam Pandan,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+996009b4-d2eb-4928-8614-3b5823fb3fd4,Bento Nasi Merah Ayam Teriyaki & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+34226966-a1ef-47bb-b4b1-942c573386f8,Sayur Bening Sawi Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c6fc57c9-2a0c-4f09-93c3-435fc70ca3bc,Tumis Terong Ungu Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4e2e75c9-eaf7-4076-960e-0c42bcc860d9,Nasi Bakar Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f2951202-86d5-41f6-ba18-0a051e52b6b1,Soto Buntut Sapi Lamongan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c5c1817d-42cb-41a9-b2c1-170c935d150f,Nasi Goreng Cumi Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4eec0f51-4f03-42d5-887d-f0e42059331d,Ikan Kembung Tim Jahe Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7642712f-10a8-4885-a5dc-2fa6acb41ea0,Tumis Kailan Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5240a023-5ec0-48e6-8c7b-ecc9fce76f2e,Gulai Daging Kambing Pedas,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bac244fa-5bb1-4be6-99de-03146c6faf73,Tumis Brokoli Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a0d074ca-d08b-4bbe-9951-5aacee3b7192,Tumis Genjer & Kol Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3c0cb78f-6f4f-4fec-b7e5-f30cf1d5434b,Bento Nasi Hitam Tempe Panggang & Bayam Tumis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+089f45ad-5334-4ffc-b31b-6eef366f9b91,Nasi Goreng Kambing Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bc922551-8192-42f6-b992-ab5d9c6ff4c7,Oncom Merah Orek Basah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+96f92196-9862-41a1-b42b-62599a65ec1d,Oseng Pakcoy Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9810f191-c740-41e0-a06f-f30d5aa4a8f3,Nasi Goreng Kambing Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+82267e66-5594-4626-8db5-d8ca15a19403,Paha Ayam Bacem,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2df39036-bd4f-43a3-9c89-63cc8746ef1c,Nasi Goreng Daging Sapi Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+216a8dbd-2e7e-489b-a1de-3ed5853afba7,Smoothie Pisang Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ae0bf591-6f0d-4f35-a863-294945b68576,Oseng Genjer & Kol Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bc04371e-e416-49ab-9332-7275ffc937e4,Pecel Sayur Kembang Turi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0837e76e-1500-4009-98ed-a362a1f8e6e3,Sup Ikan Gurame Kemangi Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+658df375-f5ed-4627-9aed-c26a684d805d,Salad Buah Melon & Apel Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8a47a62f-fcd0-4489-ae27-43f7fd8ff025,Tumis Rebung Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+101f7203-94ad-41ea-98e5-d7adb592e6ea,Nasi Goreng Telur Puyuh Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a5cab6c1-5c02-4e1c-8cd3-1331ed391956,Salad Buah Semangka & Apel Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1cb3a521-f0cb-46f9-9ffa-aa832adfdc0a,Oseng Genjer & Kol Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1fd6925e-3766-4e8a-b80b-949e0261ae43,Rendang Daging Sapi Has Dalam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+378fa9c8-9d31-43ab-aa60-f068b8894afd,Kepiting Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+886a6866-93e6-43fd-a13a-b0ca2d08603d,Tumis Pakcoy Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4ff5e355-1579-49e4-90b7-c17407e10b78,Bihun Kuah Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7a8d189a-8276-4e78-b0d7-f2ed340c446a,Bento Nasi Putih Udang Bawang Putih & Buncis Jagung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+25719847-97f5-434f-8bcd-171adb1d9194,Tumis Brokoli Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c0a94db9-ca1c-42ad-8bab-e82ca9599422,Soto Ikan Patin Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4c583bd-c66f-4c75-ad35-e051733ea140,Nasi Tim Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+42fe1ca2-3973-4b83-8529-e211eda8a8de,Daging Kambing Rica-Rica Pedas,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0cb123a8-f574-4ae9-9003-8e5274b77617,Omelet Bayam Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+769d6b1b-d7e8-45a9-bd29-76104adb363d,Tumis Sawi Hijau Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6fbd741e-524a-4fc0-bb25-870dfed7c0a2,Nasi Goreng Daging Sapi Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b600976f-5850-4986-a8cd-c2173ca620ae,Salad Buah Mangga & Kurma Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c9a900bd-0610-459a-bcee-a3cb693e38e9,Soto Buntut Sapi Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e86c9543-d3c5-4457-8b9b-d022e857dd30,Tumis Daun Pepaya Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9b71e344-5673-4ed0-9e14-3b1311870657,Smoothie Alpukat Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+75a94abe-e06f-4790-a01e-4ade34397657,Oseng Kangkung Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7eeb19ba-4373-404e-8f28-9e063de09668,Pindang Ikan Tenggiri Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+057aa3d3-5ad0-49eb-b22f-92c28cd2eb41,Tumis Daun Singkong Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4c820a4-2b9e-4eaa-8c7a-74beedd2324f,Smoothie Kurma Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ce244782-75ef-41d5-9f2e-635e203e3dc5,Sandwich Daging Sapi Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+faf932b0-ed96-4986-9370-fbb97601dbb0,Cumi-Cumi Sambal Matah Bali,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+14bc7c56-3506-49c1-bd20-2622eb18013a,Bihun Goreng Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+469cce43-a489-49e6-ab90-accafd284d31,Overnight Oat Pepaya & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ed3866c3-22e4-46d9-bb73-9a565e7a189d,Tahu Kuning Pepes Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1c0b25a0-0b4b-44ed-a6f5-5e8f8a3ffce1,Bento Nasi Merah Tuna Lada Hitam & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f866f44c-1c72-4fdd-ae9f-d987752b7eab,Nasi Goreng Telur Asin Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+42fa5245-7032-4bac-8236-7dd9bf84e7b6,Garang Asem Daging Domba Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+db88e1d3-b9ab-4f18-9683-c5d4bcbfe40a,Cumi-Cumi Bakar Kecap Manis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8bc815ca-c0b7-4c0a-a140-ce45b970638a,Tumis Terong Ungu Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+32b9e9b4-5323-4551-99e4-ec3dc87bc0d6,Sate Ayam Kampung,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6e100267-3b99-4ac1-b226-68e71f648204,Gulai Daging Bebek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+23c27e2b-961a-4cca-a8e9-720582f5d2c1,Spageti Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+afe3e043-40cd-4ff7-99c3-ed50950c5bc7,Sup Oyong Soun Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5ce8df0c-91bc-4e00-b832-8289d7c7eca6,Tumis Daun Singkong Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bed8c431-6a65-4c7f-a6dd-d77ecd5d225d,Soto Ayam Kampung Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+60f2a159-635f-4203-b0b6-0dae29d12c19,Bento Nasi Merah Dada Ayam Panggang & Bayam Tumis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+df462ced-bd6b-4122-bff2-fb2e32cba3b2,Nasi Goreng Ikan Salmon Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+53a9fa47-b85e-4d0a-b6a1-e90a77f18ae5,Nasi Goreng Bakso Sapi Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3057e09f-ca8c-4c74-b907-6963d0c174ed,Soto Ikan Patin Bandung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+485b97d8-7b28-414f-ada7-7d6580126467,Daging Kambing Woku,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+639698c5-1067-47b8-a9db-b49bb529d186,Overnight Oat Kurma & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8375face-0939-48c8-988b-c8d98268e316,Ayam Kampung Teriyaki Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+475c7eae-3aaa-424a-845c-db6d96063e92,Kepiting Bakar Kecap Manis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2fe7fb37-6717-4e1f-902a-243af0142556,Nasi Goreng Cumi Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b65f1c9b-4207-47c0-981c-586df9fbf641,Sup Iga Sapi Kacang Merah Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2d858f22-2af9-4911-ab55-325cbf6704d6,Nasi Tim Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8310d99d-3110-45e8-8268-7a7ed3b9e23f,Sate Iga Sapi Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+87a5eea6-e46a-4261-8ccd-8b48415ce38d,Oseng Bayam Merah Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f7916eb6-8a59-4bab-903d-abd7565ec958,Daging Sapi Has Dalam Lada Hitam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ae96855a-c32f-4bad-a005-bc5d731379d0,Tumis Bayam Merah Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ebfd5ce8-300d-45e1-9346-6d7c92d2f421,Overnight Oat Pisang & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f55d6a7b-1669-4085-a1ad-7f0d77282421,Bubur Manado Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c6bb558a-9613-4bac-923b-3abc42161180,Daging Bebek Balado,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f52cedd6-778e-4397-b05d-a1254783a9fd,Iga Sapi Panggang Rempah Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0f7a057f-7428-4692-95dd-3d564b72226d,Nasi Goreng Kambing Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+78d729a5-2b26-4e5f-b79f-61b29b3201d6,Oseng Bayam Merah Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4e2165ba-61ae-42b6-a362-72414d78bdf9,Daging Sapi Sandung Lamur Bakar Madu,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d6025549-6c4e-4a10-88b0-437ef31d0c14,Tahu Kuning Bacem,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9fa13dcf-b821-42a1-87ef-d60b40e1d977,Gado-Gado Surabaya,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a3dc9c10-ad55-4e3c-92a7-43559b560cf0,Nasi Goreng Udang Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d14e1416-31a2-4ec6-86a9-c29a758e7f14,Nasi Goreng Telur Puyuh Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+985dbc6a-64dc-4505-954f-32dd517c4e31,Spageti Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f625db4d-d523-4e52-b70e-b970fdda53aa,Ikan Bandeng Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ffd59cf8-ad85-48e2-a39c-8ef80a8a0034,Bubur Oat Gurih Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4908fbd3-421e-43eb-b073-0d4847815271,Capcay Kuah Bakso Kembang Kol,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+989c7632-84f9-4c12-bf11-cc600cff6c5a,Bubur Manado Empal Sapi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d72b16ee-3f18-4159-8495-d4e2e40a28a8,Oseng Kacang Panjang Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d8058863-0855-4e99-bcc6-e086bb4ebb9f,Overnight Oat Nanas & Biji Chia,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bcc737c8-62bb-4a13-aae2-55c1bc95730a,Oseng Rebung Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2ab4865f-f6c8-4b66-b464-3d606f850b58,Sup Bakso Ayam Sawi Putih Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3f56a0bc-6446-4057-8bf8-1c1160d2ba4e,Smoothie Melon Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a1b4dbcb-3fb8-4ed9-a269-140c58db403b,Nasi Goreng Cumi Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4b6e1ef3-daad-4268-b789-986d7a8d503a,Tumis Pare Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2cfa8cd5-7fe8-4d27-aeb5-258a70cddfe9,Tahu Pong Kuah Santan Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+526cbec7-48df-448f-b859-5184a11df1fd,Oseng Terong Ungu Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d92e148c-534e-4eb1-bda5-ab61d49436e8,Salad Buah Pepaya & Jambu Merah Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d7cbd32a-df23-4ef0-aea3-159f05a6973a,Kwetiau Siram Bakso Sapi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3eceb3e0-7a24-4737-9873-a48efe4d57f6,Daging Sapi Sandung Lamur Ungkep Kuning Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+440d2c6e-895d-4afe-a7d7-fabcd7447dcc,Smoothie Buah Naga Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1f69065c-ad38-4b8a-8876-2f026db5e2ac,Semur Daging Sapi Has Dalam Pedas,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+12c2e0b1-66d4-40c8-b463-dc5f2609fa53,Kwetiau Goreng Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+55c7c1f2-ca70-4609-bc07-0adc3b0b8a1a,Smoothie Pepaya Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8d48d437-da91-4f49-b8d1-0ef740a80121,Tumis Pakcoy Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0d990724-758d-4285-9f84-b3b48330de2c,Ikan Tuna Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4ac11a6-661a-4a5f-bb3b-72f8d12bfde0,Overnight Oat Semangka & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b0c89f26-20d9-44ad-81cb-6db01a50d14f,Smoothie Pepaya Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f98ce8bc-c53a-4f90-8b33-4966d8d34e68,Paha Ayam Asam Manis Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+761c67d5-0281-4b71-a18e-4370ef48b00c,Bihun Goreng Telur Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cb7c4ed3-dde2-45f5-ab9e-3abdafe9da64,Oseng Brokoli Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a22563c9-6d72-4c0c-af33-ac23617fe401,Mangut Ikan Bawal Santan Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ca70c38b-57cc-4859-bbc2-c08c672c17d6,Oseng Daun Pepaya Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2b77a508-0785-4dc5-9990-83248289a72d,Bento Quinoa Tahu Sutra Teriyaki & Selada Tomat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a356fd30-fc36-4c68-9eb0-9e310b6deb96,Bubur Manado Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+aef9fb23-4114-4d2f-837b-d5c28cc9d2f6,Bubur Kacang Hijau Susu Rendah Lemak,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6f45c5c4-88ac-4d57-943b-ae752768e9b2,Sayur Asem Bening,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+25d1a0ba-106a-4471-a2a6-a46c59f760fb,Nasi Goreng Sosis Ayam Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8edaeff6-80b6-4083-af45-63468d83714a,Nasi Goreng Udang Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1825dac9-8b0e-4d62-9de3-c1adab42d8c5,Dada Ayam Lada Hitam Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+88fca298-5a52-4802-a38b-d182f406051a,Nasi Goreng Ayam Kampung Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fbeea13d-cfd9-4056-8a09-eb4e94fc1a00,Bento Nasi Putih Daging Sapi Bulgogi & Edamame Wortel,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+218ca504-5664-41bf-8404-c95423dcc0a2,Smoothie Pisang Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0891c773-196d-4e8b-9998-2259393a528c,Tongseng Daging Domba Khas Solo,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+22557e4c-6271-481e-ad6e-b0918c33e5b7,Tumis Jamur Kancing Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+08580183-64ff-471d-a3d6-fa771c1e81e5,Soun Goreng Ikan Tuna,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5951452b-2d3d-4282-b9f7-9041655164cb,Bento Kentang Panggang Tempe Panggang & Bayam Tumis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d192e016-9fc2-4aad-9d70-1c74807f8ac2,Mie Goreng Bakso Sapi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e84131bf-3389-4a5a-b5d5-65b7b10b13a9,Telur Kukus Udang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9bb427d2-f90a-4796-b8c4-877cf388e46c,Mangut Cumi-Cumi Santan Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+35c1f7e9-14c9-4763-994c-4de1badc9f91,Tumis Kailan Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8f5dda40-09c5-42c1-812c-27052b5dc9fd,Salad Buah Stroberi & Buah Naga Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+175f7382-59a3-41bf-b497-202eab622086,Soto Babat Sapi Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+956a01ef-0969-47c2-b86e-49998d652080,Nasi Goreng Tempe Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+edebf490-6776-4b2a-8ad2-2f63a4e248e9,Tumis Genjer & Kol Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d46ed968-7ba1-4233-a570-d5709d547ed4,Nasi Goreng Ikan Tongkol Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c028f063-f617-4790-95f7-094b4f2bc959,Tahu Putih Kuah Santan Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6b4fa7c0-e52c-4adc-899c-2842bf33d072,Bihun Kuah Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e86733fa-43d3-49fd-b946-cbfd2b96e4f5,Sayur Asem Sunda,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bd450392-f59e-41ac-b9a8-4a3c21b22e59,Bento Kentang Panggang Telur Omega Rebus & Edamame Wortel,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d996a907-2428-442a-9452-b9b1517edf63,Oseng Bayam Merah Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+994e6df1-848c-4a1f-a5d1-76e82655571e,Tumis Jamur Tiram Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5d8876a8-a7d6-4013-86e1-170a7e4860e2,Omelet Daun Bawang Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f7f31571-ee82-4129-b7da-da95cf83071d,Bento Nasi Hitam Dada Ayam Panggang & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3106be76-e418-4a07-a04a-d48075b1a346,Dada Ayam Panggang Rempah,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a175cdac-c08a-481b-b574-9ed2f3090158,Soto Udang Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5b91f6ce-bc49-403f-854c-ec18e089cc26,Nasi Goreng Cumi Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d97eba91-2131-4354-a116-93fafb517461,Asam Padeh Udang Windu Padang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3cd31e8c-87cf-4575-bbd5-8c8206c9aca3,Garang Asem Daging Kambing,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+30000d2b-48a6-4394-aaa3-9fa62626ac2a,Omelet Sosis Sapi Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+785ed926-16e2-4cf8-af36-1069b0025c7f,Omelet Brokoli Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2c07f8da-90b9-4ba0-b284-d681fb31f892,Smoothie Alpukat Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d42542aa-ae9a-4b8a-8220-3b08da27592d,Nasi Goreng Ikan Teri Medan Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b5d0f16b-d3a6-4094-ba1b-15fd841bd88b,Tumis Buncis Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76d233cf-eee1-4592-9639-4a48cd2d7770,Sup Labu Kuning Susu Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e2572068-9afa-4c02-8fd7-6d2798e3435c,Tahu Kuning Bumbu Rujak,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c79a35b9-bf7b-4a2b-93c4-61136642ace9,Tumis Jamur Tiram Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ad5dca06-f284-4c01-8add-b23ab060e56a,Oseng Kacang Panjang Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0a41ad04-f500-4909-9f8e-7b4e266af999,Nasi Goreng Ayam Kampung Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c3de7689-01c9-4474-9f59-e80062ccae25,Ikan Nila Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+116073fd-8151-4729-81ba-cdb9bcec9c77,Ikan Kembung Bakar Jimbaran,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+580da553-301c-49f7-8b21-f9820e7de0bb,Sup Jagung Manis Telur Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4f26a7c3-8ca2-44aa-8db7-20293a66be94,Omelet Tahu Putih Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ea0bc85a-d9b8-44ae-9f12-46684ad1d643,Bento Quinoa Dada Ayam Panggang & Bayam Tumis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6a403371-8794-46ef-95d3-87b158c60c3e,Oseng Terong Ungu Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d12adb42-0a7b-4e98-b9ad-109d2e39372f,Nasi Goreng Ikan Salmon Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+87cbd19a-e0b9-44c8-b5ba-cc8c57187411,Iga Sapi Woku Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3695f046-2148-453c-ac12-a679bc1a783c,Daging Sapi Has Dalam Rica-Rica,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+96b82c7d-337d-4ad7-b277-af0097bb6c07,Bubur Manado Ayam Suwir,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+52f20639-2e13-4e4a-a249-2bd64765fb65,Nasi Goreng Kambing Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b2c2316a-c1ea-4e35-96f4-a110fcee2420,Salad Buah Jambu Merah & Kurma Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2111dae0-9ea8-4e03-a2f8-25e57ee9d8e5,Tempe Kedelai Orek Basah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ad2d053a-e208-43f0-a9ed-525bcefeff71,Ikan Patin Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+71a702e9-d78e-43a9-bea1-a2164b5e45d7,Tahu Kuning Semur Kecap,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4f0dc5fe-a084-4110-882b-6bc6e126e04b,Kwetiau Siram Telur Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+50563e0d-a4aa-4dc3-a39e-33392f9fdfdc,Tumis Taoge Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7129627d-362b-42d6-8f0d-cc7609502d43,Nasi Goreng Tempe Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+281e522d-9734-4553-b28e-534ebe9677d3,Roti Gandum Daging Sapi Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e66e4d04-2882-4fa0-b052-feeb66a5a07e,Sayap Ayam Woku,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+285ddbf1-99ca-41a4-999d-a35a6f1e1ced,Nasi Goreng Ayam Kampung Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e5355f84-0490-430e-a85b-50255825baa9,Ayam Kampung Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a14cda99-5cca-4dc9-a91a-dc6fe844e735,Tumis Kacang Panjang Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a00622bc-eae3-4669-877a-5a62c507a4c2,Bento Quinoa Tuna Lada Hitam & Brokoli Kukus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+69517c9d-1dfd-4e2d-83c3-ea3fb8df516e,Ikan Tenggiri Bakar Jimbaran,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3f1f3e2c-36d9-47cd-87fd-6800638da559,Salad Buah Mangga & Stroberi Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+842b2e3c-abf5-4887-8768-a5df3b692170,Omelet Bayam Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+95dc3b9f-c515-42b9-8971-c3cbbb2bd250,Smoothie Apel Susu Oat,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b1578466-5ef6-48e3-a6e7-71d96bee97be,Nasi Goreng Ikan Salmon Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+367a952a-820b-4ca2-b28a-9657c4ba46e0,Ikan Dori Balado Merah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+315f61fb-b23d-4e3e-b9f6-7a7ad39e106a,Tumis Labu Siam Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b0fd5171-c788-4daf-a6d4-977673d084ac,Daging Sapi Has Dalam Bacem,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fa679bb2-59af-4136-a02b-e23721169a3d,Sup Jagung Manis Telur Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+977d1ab5-4ec2-4e1e-ae75-f6a0a66e6961,Tahu Pong Orek Kering,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4087ac19-6add-472b-b821-0913979c598a,Tahu Sutra Orek Basah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fd8ef734-04f6-4bd6-84e8-9310d1b4fa20,Smoothie Melon Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+402a11b5-6b89-4902-9087-a1067d25b8c3,Soto Ikan Patin Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7498ce9d-e2b6-42a6-86f6-de05128a5e28,Ikan Kakap Merah Balado Merah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+195ebaa9-e262-463e-a3f7-13016cf1db1d,Soto Dada Ayam Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+126dd079-4278-4ceb-b351-63b8392e008f,Opor Daging Kambing,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6cf82211-2368-4674-998f-793fabbd8ea9,Paha Ayam Rica-Rica,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+45a66743-f346-4428-872a-090725f102ea,Nasi Goreng Sosis Ayam Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+53ca66fb-4db5-4b44-83b4-ae4a57d11e14,Oseng Sawi Hijau Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+39a7ac62-98df-4c55-8911-572c6f8b7da2,Bubur Manado Dada Ayam Brokoli,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ddffcc17-16dc-42ca-a912-12fd67e146f6,Oseng Brokoli Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+31411ddb-e4d4-473d-bf5b-0823e5910e66,Cumi-Cumi Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+74145197-d8ea-4152-ae44-e895485128da,Ikan Mujair Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8e3efb37-8f7a-45f0-b8ba-2ff0d0d2485a,Mie Aceh Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+945dd0e9-7ebe-4429-a1df-ff98c8f9a4d2,Oseng Taoge Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+70195161-cbc3-48f5-a183-f8c16fcfd066,Daging Domba Balado Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+861dd364-1870-4c6d-bc3e-bcbff9f316ce,Iga Sapi Rica-Rica,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7e2619f2-25e7-40c5-a1b2-29e641eeb022,Tahu Sutra Balado Hijau,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+412bedea-b407-46d1-bcd7-9feb000bd2d9,Sate Dada Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+52962271-3c70-491e-8ac7-9d3a52c8d8d6,Nasi Tim Tempe Orek,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+94e00103-d012-4250-add5-f1c0ef4d93b4,Overnight Oat Buah Naga & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cfdd5728-0e85-4343-b2c2-3e5e3bd3bdc3,Nasi Goreng Dada Ayam Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+79a2e01b-2312-40d7-8ee8-7a9abea6372b,Soun Goreng Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b7d62ea8-fbcd-4b61-a56a-3a9c2151acca,Krengsengan Hati Ampela Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+913218fa-e3a1-4b04-9575-c806d16d5526,Omelet Ikan Tuna Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2858fb3f-2ec7-4147-a1a0-abb55b97adcd,Soto Daging Sapi Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+be95142a-5ac7-42a5-bf6d-42d2381fe3a8,Sup Ikan Salmon Tahu Sutra Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bc0b896f-d1be-4110-b243-487e1d687524,Soto Ikan Patin Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f1d3702c-ac6e-49f2-88a4-217c45c10f43,Ikan Tongkol Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6198ca7b-78dd-4071-a912-bc028f3657da,Overnight Oat Kurma & Biji Chia,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fa49d07e-555d-4048-8cc9-69deb3cbc1fe,Salad Buah Apel & Kurma Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+251d320b-f9d8-4e69-8aa2-309dbd96b70f,Sup Ayam Wortel Kentang Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+81804e85-f245-4c56-879a-c671fa14436c,Tumis Jamur Tiram Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2ca61ece-d96b-465c-b974-23a747115119,Tongseng Daging Sapi Sandung Lamur,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e8082aed-00ef-4ba2-b7ad-1b340116990a,Oseng Sawi Putih Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+12bd4de1-86e3-48be-9a56-1f524ee5d818,Mie Goreng Telur Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+010a7333-efe5-40e8-bad1-e83b9a6d158b,Mie Kuah Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cc701cbe-99dd-4c86-981d-ed0d603ce1e3,Gulai Daging Sapi Sandung Lamur Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c251cca8-2c9c-452e-ba66-42a36ccfe51a,Nasi Goreng Ikan Teri Medan Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6f998ba9-5b0c-42be-b0a5-fc15984d37a8,Soto Daging Kambing Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+edd18500-c6c8-47c4-8d01-e55a0652d49b,Soto Buntut Sapi Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fb23b871-38bf-4e26-9f7f-0337e370e074,Daging Domba Ungkep Kuning,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8b5d3ae8-07cf-4b10-b5c4-fdc42a0e263e,Soto Babat Sapi Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1773b8ad-f5e7-4063-b5f4-4ba04b01894a,Rendang Ayam Kampung Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e8c4e50b-0545-428a-8380-068c682a07df,Pesmol Ikan Cakalang Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7a5bad59-0fbc-4b78-9429-fde4d44c00d8,Overnight Oat Stroberi & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a3c99468-247e-424c-b019-a0d760581f6b,Oseng Jamur Tiram Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fae4ec85-0dd3-4aa5-8701-5848791ccfe5,Soto Dada Ayam Betawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4a5ed861-1311-4046-9dcd-0dded6e74b3b,Sayur Bobor Lembayung,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4485aa8e-6439-4ac5-b8e0-7418a0d3927c,Mie Goreng Ikan Tuna,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+34390a19-31a2-4c2d-82f5-14f77cc07b65,Ikan Tenggiri Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9e1f29eb-70a0-480c-918c-5112024c305d,Sup Ikan Gurame Kemangi Bawang Putih,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b7a67d63-a569-42bb-8fad-822e214b5ed4,Smoothie Mangga Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+df1f0803-364b-49e0-9694-c5934d314e0c,Krengsengan Daging Kambing Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+53caf104-331b-4558-ab52-6b8f6327f935,Wrap Tortilla Keju Cheddar Bayam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d1df27d2-8318-429f-beb0-329cd51c300c,Spageti Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0094a12b-a0cf-44b8-be2d-0618c1dbcbee,Omelet Udang Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5c271160-c8d0-4618-91e4-96de66ef0f2b,Daging Sapi Has Dalam Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2e8982c3-35df-4e40-bfcf-f1e90e72ed51,Telur Bacem Manis,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2448a174-0c59-4ab6-93ba-be4a7bb5c236,Nasi Goreng Sosis Ayam Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+94c753b2-a0e1-44c0-8473-4c01382c36ef,Daging Sapi Sandung Lamur Teriyaki,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+95e94a20-1b23-4e79-a74f-b6c062c00d45,Tahu Putih Balado Merah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7f1e1be6-2a1b-4207-9cd5-a6150dd5ad69,Opor Dada Ayam Pedas,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f3917483-ef2c-4d0e-8ae7-e25dce757c3c,Tumis Jagung Muda Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+053b294b-677c-4ad9-b389-25db969b013a,Oseng Taoge Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a448a79c-b25e-4da9-9341-3c0b9be6eb60,Nasi Goreng Ikan Salmon Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9999528a-275b-426c-b64d-8c6c33d39a3a,Omelet Udang Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+89eeb71c-9cbb-4a23-a398-bf0ea150838f,Garang Asem Dada Ayam Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+41cce788-fc60-43d5-9663-84cf56f7d3ea,Daging Domba Rica-Rica Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f87a5c38-aa74-48dc-b0c0-d5dcedb2ebe4,Tempe Kedelai Semur Kecap,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2ff7f627-3ad7-42a4-bd6d-8fe355ce7db9,Sup Buntut Sapi Tomat Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e66392df-84a7-42c9-8371-824a48fcc72a,Ikan Cakalang Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ae7558fc-7c32-415d-9255-f92bc7af4fc0,Bubur Ikan Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+62131184-12bb-4ccc-8f72-a2b49368e6e9,Nasi Goreng Daging Sapi Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cccfd0b0-a5f6-4c17-9cc7-5145b6951dc3,Capcay Kuah Udang Brokoli,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8fdd39d7-aac0-4a38-b399-8fe1f41b884d,Ikan Kembung Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a6645ddc-54bb-44ad-8fee-bbf2e1eef28f,Telur Ceplok Sambal Matah,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ebe4f2e4-976b-428e-b14c-9cd5af1feb3e,Hati Ampela Ayam Bakar Kecap,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d1ea06b4-ac92-4094-a708-1c4089e241af,Oncom Merah Sambal Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2b4bb4dc-1c80-4771-8401-886647b057b5,Soto Daging Kambing Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e3f5ce4c-a980-422f-b73b-0be157d52d19,Mie Aceh Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dfb4635e-4c3c-4a1e-bc6d-5c5d0c34f878,Soun Goreng Seafood Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cc45ff47-d122-494a-a36d-943544334f33,Tahu Kuning Balado Hijau,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6689d1dc-192d-43c4-a82e-3c3b9af919cb,Tongseng Paha Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2cf64506-17c1-4c17-b410-2576864d1bd5,Tumis Pakcoy Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cee3110d-1e12-47b7-a094-925629402ca0,Bubur Oat Gurih Jamur Tiram,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+51862a57-2fed-4c5e-b35b-ad10cb64b798,Nasi Goreng Dada Ayam Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f8c23a04-ab98-46b1-adb2-acc561f0a1e6,Bubur Ayam Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2011a8e8-1a2f-4a42-bc1c-f05a0192bbca,Semur Dada Ayam Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+89be5665-ef06-40de-92da-fa0dd8be79a9,Omelet Brokoli Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+687e35f7-5208-43b5-b8b3-faf57a0238b5,Paha Ayam Bakar Kecap,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8aea0f40-9b23-4fb4-93a1-b75b1216a9e1,Nasi Tim Empal Sapi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3a63a206-cfed-4870-a13a-49d2e15a4652,Paha Ayam Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d619b59c-ee3e-43f2-898c-b1abea66998a,Sup Jagung Manis Telur Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+da0bb7e2-f3f8-44af-925b-911849bad0cd,Omelet Daun Bawang Rendah Minyak,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c485bc94-8f31-49fa-92a8-6942db947911,Soto Dada Ayam Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8f298952-fd4b-42c0-8eb0-50ef98047caa,Ayam Kampung Bakar Kecap Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0954bbb2-bd67-4b98-af02-7e033aee7ce4,Sup Ayam Wortel Kentang Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+92bffd47-5eae-4e5e-b17a-99d07f3be31a,Tumis Rebung Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+84b06e45-f00d-4c36-adad-1afadf01df1d,Tumis Daun Pepaya Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3acccd88-183c-4b1f-bddd-6018958bbe21,Nasi Goreng Ikan Tongkol Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cfd146f6-a8b6-4a0c-bb40-ec76e8d5c983,Daging Bebek Ungkep Kuning,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+32134734-5d09-462b-ae30-3ae73a774126,Tempe Kedelai Balado Hijau,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bab53851-c518-4f96-b24b-bfb21e719666,Smoothie Kurma Yoghurt Yunani,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b0186f64-5044-4875-a59c-2ab5ba2c17d6,Overnight Oat Apel & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b54a518c-3714-4d13-b1a5-ef2078dab9a6,Ikan Bawal Tim Jahe Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+35f59f1f-a48c-4dd0-b314-f363d892caa1,Overnight Oat Pepaya & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5c082a06-6e36-4223-9723-cd6f5a793cac,Salad Buah Alpukat & Melon Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3ca0b1cf-bce3-427c-b469-8c4db530056b,Nasi Goreng Ikan Teri Medan Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+acc7c17d-f2e3-40b7-8c50-9c700d75c6ae,Nasi Goreng Tempe Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+97c429be-210a-4c20-9b2a-567a3ad3e741,Overnight Oat Pepaya & Biji Chia,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d35f1fa6-ed72-4e2c-90ee-142701f08c39,Tempe Kedelai Orek Kering,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2e2500df-9a99-496f-8594-a453de47093f,Tumis Sawi Hijau Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8f640b52-7f96-4bc9-836c-78be26da0f7e,Sup Daging Sapi Brokoli Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+797037e8-2a23-4489-ae17-b39c113eec2d,Tahu Sutra Orek Kering,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6e11b960-9294-4c17-ac5e-bce5fcf79071,Nasi Kuning Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4f5ca1fe-962a-4b33-876f-6c11c2e6c063,Salad Buah Alpukat & Semangka Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cf96609b-b042-46ea-813b-89232ea7276a,Nasi Goreng Bakso Sapi Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7f7cd431-7bef-48df-a6e3-7d58f6229479,Sup Daging Sapi Brokoli Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3dd8ea01-7b65-4126-b766-e91fbf25e20f,Soto Dada Ayam Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8fc2516f-1bd5-4137-b4ba-7ff7700becbd,Overnight Oat Alpukat & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+203c2bc0-3bc6-475b-9b5e-229861ab8b53,Omelet Paprika Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+67d95680-9a74-4eac-b469-a78f1daa0d4f,Daging Bebek Bakar Kecap Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f5d4c679-3aba-4bcd-9498-955d4ce92e50,Pesmol Ikan Nila Kunyit,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+634fdbb7-82de-4c67-9fae-e56ef7c13cc5,Capcay Kuah Ayam Sayur,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+051efce9-922c-4f74-a075-795a40a17aa7,Nasi Goreng Ikan Tongkol Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+323d5197-b4b0-41f7-a79c-4890b5eb4f18,Nasi Goreng Ikan Salmon Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+675b0008-47e7-432d-aedc-e9243ff1ff5f,Tumis Taoge Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+060c18ec-06d8-4eb4-9b5f-e6a0aa435f26,Soto Daging Sapi Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+38028214-fbec-4d86-a616-86d3e70921f4,Overnight Oat Semangka & Biji Chia,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+06213265-dc69-4627-af9a-a533d7fb089c,Iga Sapi Bakar Madu Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+017ade3f-2a8e-4cb1-aeea-d91b7e19a854,Sup Tahu Sutra Bayam Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ad234b04-ae40-4fbd-aef4-b61d3f09908d,Smoothie Kurma Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3a593427-329e-44d5-8619-d727d9ce89f2,Opor Ayam Kampung,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7eecd8ef-a91e-4ced-8e09-ba5451818537,Nasi Liwet Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ea2e88a2-1ec9-4b38-9ec6-042bba4d9e4f,Oseng Jamur Kancing Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+270f7591-b4b4-4da0-a653-c15f9d395030,Ikan Nila Sambal Matah Bali,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8b594e28-b7a0-4bca-94bf-84d09d2a8b11,Overnight Oat Alpukat & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+869067c8-5e06-4f22-8bd2-294eaca51173,Oseng Jagung Muda Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2ce2af0e-3bfc-475c-a98a-2774d1621aa2,Garang Asem Hati Ampela Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e94348ad-8822-4e87-90ca-01e200a53457,Wrap Tortilla Dada Ayam Selada,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bf774939-0b21-47c3-9d04-e1190f29fb96,Sup Ikan Gurame Kemangi Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1ce09e85-6ffc-4b76-8398-9abe531652a7,Tumis Labu Siam Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d3aede2d-eb2c-4aec-a7ce-99e1cca11526,Nasi Goreng Tempe Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a73ab380-4a5e-4cc8-8dbd-07660214041c,Daging Bebek Bakar Madu Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+128a1b65-1fdd-40c0-abdf-4f1ddb71e1d7,Hati Ampela Ayam Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4b8ffde5-86c4-420e-ab02-62f1ee9b41c3,Soto Iga Sapi Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1c9cc700-6ab5-4bd0-a78a-37274e3a99b1,Dada Ayam Teriyaki,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3ed783ef-73d7-4638-8c09-3acf56e4f15d,Mie Goreng Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7be92f03-3bb3-407a-89b8-ce0bb5a2e5e8,Krengsengan Iga Sapi Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9a5205cc-2f13-42fd-bf49-fe76cbcd7913,Kwetiau Siram Ikan Tuna,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ba4baca8-50e2-4362-8124-ccb99eb4b7cf,Sate Daging Kambing,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+382a8dd7-4c13-4f46-821a-2002186a7fe8,Oseng Genjer & Kol Ayam Suwir,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1d202c38-e243-4ba8-8e1a-75f3f8308068,Soto Jamur Tiram Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+99665238-cd1f-428c-b5ae-44964be2d892,Daging Kambing Lada Hitam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5144ae02-f70a-4e68-98ad-1a2c9a3f0d1e,Sup Labu Kuning Susu Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76a32f4f-9af8-41b1-807c-5a418f756f2e,Asam Padeh Udang Vaname Padang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+62014435-b30a-49ed-8d59-71f4fab70add,Sup Daging Sapi Brokoli Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9e89cb2a-b173-45b4-a471-9e9ddd27ce78,Bubur Ayam Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8be0442b-cb07-4d35-8e4c-282c95016bb8,Overnight Oat Nanas & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1c55cac3-1a47-4ef5-9a02-d69066eda982,Tumis Labu Siam Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9974c6b2-c0a3-4b47-bf23-d5b09e6cc37d,Telur Balado Pedas,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8dec578e-585f-4495-acef-f2d9ac6b267c,Tumis Bayam Merah Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fe1232f-f17b-48dd-a086-86ca24d1f8b6,Nasi Goreng Dada Ayam Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+72336f03-9696-4ff0-a5f7-d2a8af0d33ed,Roti Gandum Salmon Keju Krim,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+444d7162-2dc5-4a9c-a0ab-ed95268bd82c,Ikan Dori Lada Hitam Paprika,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d713b56b-fad1-4af1-a852-f9bc86048b37,Oseng Rebung Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dfa0b1b9-dac8-4e4c-8afb-ab607416ec9a,Daging Bebek Bacem,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+03215d75-a553-4b9e-8fa0-db8df1ca3a26,Tumis Kacang Panjang Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+23ca7471-237e-4325-a663-8eee717c46e1,Tahu Sutra Sambal Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+aa890396-2dcd-44b4-9278-85ebfd4c6105,Nasi Uduk Telur Balado,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1f032a89-6289-4315-8ae1-ab61726030f2,Nasi Tim Cakalang Pedas,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+71e1fae9-084c-4094-abcb-f640c808e1f9,Overnight Oat Nanas & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+71aec6ad-d864-4634-a5a3-f3c60ea88318,Nasi Goreng Bakso Sapi Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3693672d-257f-4fec-abaf-1dae49183dec,Karedok Terong Bulat,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+99748061-0d1d-43a2-8f9d-d1d4e4fac451,Daging Kambing Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+22b634db-9e91-4bdc-a12b-7f03cb989765,Krengsengan Daging Bebek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+36653ad2-a3c9-46fd-9550-78365155b99e,Tahu Pong Bumbu Rujak,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8e022ab4-6aca-46cf-8890-36ed1ee45605,Udang Windu Woku Manado,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a8cff3fb-3318-41b1-980b-797a7dd3e78d,Nasi Goreng Daging Sapi Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+705b3477-4266-4c40-8517-a3eef7fe8569,Soto Ayam Kampung Medan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+835e565b-f420-4654-acb7-454c77bcccb7,Soto Buntut Sapi Betawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+597768a5-c513-4689-a4cd-86283769761a,Smoothie Jambu Merah Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e1ad1968-c2dd-4c59-9336-fe637302dca9,Daging Domba Bakar Madu,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b7b56c06-bcb4-45a7-a5a9-aa367fffb658,Nasi Tim Ikan Teri Kacang,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7962c8fb-3624-44a7-86ac-604a9099f8fe,Udang Windu Balado Merah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+54d3eac6-b943-4bd3-bdc1-5fe228bc0e30,Telur Semur Kecap,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+21b8e4fe-4150-4030-bf75-3b6e1391c5cf,Omelet Paprika Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d7ba9927-ff0d-4ea0-a757-dfab9bd07fd8,Tumis Sawi Putih Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0daa5def-bedf-4b15-8821-758bdb43e08c,Telur Dadar Padang Tebal,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6b67538b-c45a-43b3-a0af-44fd5a6fee8e,Ikan Cakalang Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2ed77785-0f26-40b6-8df0-556481a550bf,Smoothie Semangka Susu Rendah Lemak,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ab8e7f02-89c7-453f-9882-31ee3ab2cd4b,Smoothie Mangga Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+81a95db6-909f-4bfd-b47f-45955b8c9cbb,Nasi Goreng Telur Asin Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b370990c-f2a5-44cd-af92-455c8b7fbfb8,Nasi Kuning Tempe Orek,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+502e8503-da29-4ad1-8e3e-dda3f5bb06d3,Krengsengan Paha Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d950d505-9114-4eca-a981-c14bc493a44b,Oseng Terong Ungu Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+35874030-2cf1-4877-8e73-0cbb6b3f14c3,Nasi Goreng Ikan Salmon Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e74ecc70-5634-4509-972c-98498032073c,Tumis Genjer & Kol Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d2441732-042a-4fec-93c9-380c850f4e1d,Semur Iga Sapi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+beec170f-7d0b-492b-9b92-bd696899faae,Tumis Daun Pepaya Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ecf26096-d103-4be3-a1fa-5b432aa91e1f,Soto Udang Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3228068f-ac52-473e-9396-7cf9717995cf,Nasi Goreng Ayam Kampung Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2654e54d-787d-407c-9423-47533f480df9,Garang Asem Iga Sapi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ee721b1a-cc19-42ff-acee-53b0c40f25e7,Telur Puyuh Bacem,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1f58df4d-ba4c-468f-99f9-bde242f50001,Nasi Goreng Bakso Sapi Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+471e2af9-a0bc-4ceb-989b-8cd0770ac72f,Bento Nasi Putih Ayam Teriyaki & Edamame Wortel,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0e101299-7c08-46a4-bfe8-2ff1bb5d5b7c,Bento Quinoa Daging Sapi Bulgogi & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e9ca30e6-f46d-4660-b4ba-ca7d903a086f,Tumis Jagung Muda Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+52131a22-efc6-45ed-a3b5-0fd56fb99590,Nasi Kuning Jamur Tiram,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4e2e0511-12c9-44ab-8e38-472536eb5419,Tahu Kuning Sambal Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+661db168-6756-497b-b126-fb7c41ae4b06,Daging Bebek Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+88442c7c-17fe-4e5c-83e9-27c498743f40,Nasi Liwet Dada Ayam Brokoli,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f70be631-269a-4de6-8b1b-7c327701e18b,Pepes Ikan Mujair Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+36000c45-146f-4d77-a49b-1a001d70913f,Bihun Goreng Bakso Sapi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+31d875b3-8723-4ab2-9279-2f1c1edf08c2,Opor Sayap Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a8b4cfbf-7064-47aa-b67f-785a4f28aca8,Mie Kuah Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a66a92ee-f67e-4011-bf6e-4008d58f2235,Semur Daging Kambing Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7a9563ef-2daa-4776-99ed-b4c3daebc8ea,Ikan Cakalang Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ece23e1c-5df8-4021-9c6a-ad0801b3747d,Rendang Sayap Ayam Khas Bali,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+be671437-b252-45f2-8018-5106231582f6,Nasi Goreng Tempe Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0ab7af9c-6a15-4308-875b-c9291eef8e42,Bubur Ayam Cakalang Pedas,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+94101672-7704-4123-a8a4-118a8f687340,Oseng Pare Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d19867f8-f364-4ec4-96f8-6eb8455162b4,Overnight Oat Melon & Yoghurt Plain,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+926e234f-e1d7-419c-9652-d136d67a495c,Daging Bebek Lada Hitam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+51598627-f714-4563-a0ba-cce17b9e8d5a,Smoothie Pisang Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cb8840be-6384-471f-a911-093a4dc11ed4,Tumis Sawi Putih Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+90c9229c-62eb-494a-8076-93bc39413b43,Omelet Tomat & Bawang Keju Mozzarella,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f507e09e-890b-45ea-824a-dd841d8a3daf,Soto Babat Sapi Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8bf873be-51fc-4a52-9bd2-cfbf96a61838,Spageti Bakso Sapi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e1229f1b-2c2e-47d3-acb7-573e1bedb04a,Nasi Goreng Ikan Salmon Cabai Hijau,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+437f7598-78cd-4950-8b38-1298cc7eeeb7,Tumis Bayam Merah Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+692701e1-cf75-46d3-9a38-9ceca9c04f19,Oseng Genjer & Kol Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dc30e10b-b68e-4313-bfd3-921fdfa922ad,Ayam Kampung Bacem Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+07ef945d-7b48-4a7e-99e7-a6e34ed90533,Salad Buah Pisang & Semangka Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+29e64527-6bf1-4cd7-b493-60aa1c117397,Nasi Goreng Cumi Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5657179a-93ab-4537-9f1a-e9a17ee8b40d,Soto Buntut Sapi Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+75e1e9ce-37f0-4abf-b970-095763c251bc,Daging Sapi Sandung Lamur Woku,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+24b838f0-398c-4faa-8432-2b446f8d7e5c,Soto Daging Sapi Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1c0b8e1c-ef49-4a0f-a5fe-af82856d162f,Tahu Putih Lada Garam,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b594692f-61a8-4c00-8eed-fa3756bf98b0,Daging Sapi Has Dalam Teriyaki,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+46fe5340-4f51-46dc-9e67-d27197ebbb39,Hati Ampela Ayam Balado Kemangi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26629034-4d3b-45d3-a4ba-9c21160a01b7,Ikan Dori Bakar Jimbaran,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+71fb734a-72e6-4096-847c-8e976b1c83b9,Ikan Patin Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+207c878d-6a64-4520-88a9-d425cc1682a8,Sayap Ayam Lada Hitam Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6c97dd7b-2e38-4741-b36f-9a0e0bd1e041,Tumis Kangkung Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8c054fda-e904-44ca-a51d-28eff7cc7fd6,Oseng Brokoli Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+14e8ff35-8ce4-463c-bd35-7491cafb07e3,Tumis Terong Ungu Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ed824fc8-b224-445f-8d6d-419d01b2b4e5,Sup Daging Sapi Brokoli Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1d62353f-45db-4789-a323-2401ce1b0b37,Smoothie Melon Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1b7bfb73-6548-4f8a-b415-26ed9e78fdaa,Tahu Putih Sambal Kemangi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+861e2878-04b5-440c-9308-96c835b5b850,Omelet Sosis Sapi Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+af5f8ceb-d1c9-4b8c-8a44-474d24b587c0,Mie Tek-Tek Ayam Jamur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+29f73526-b175-42d3-9342-a61941053a6b,Overnight Oat Apel & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f219b7c3-e86c-4b77-bfca-05c3d41d0be5,Nasi Goreng Telur Puyuh Spesial,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+85ed45cd-e9f3-4ea7-a398-597ae51efe74,Sup Ikan Gurame Kemangi Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7c92e245-7069-4bd5-9875-ff59adaa1186,Mie Aceh Ikan Tuna,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b91bc430-0542-4dbd-a814-6bd02c001fc0,Smoothie Nanas Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+adeaaf90-781b-409d-82ef-fbfb3ff3c8a8,Dada Ayam Woku Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f7d4f849-4133-423a-9b1f-872ac17978c6,Kerang Hijau Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e3dcbe45-fdf7-480e-a3fa-4a51133030c2,Sup Bakso Ayam Sawi Putih Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3bb29ca2-5df5-4cac-a130-3949fdfddd9b,Nasi Liwet Jamur Tiram,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9ae9efac-8158-4e87-aa85-3aa4c9700beb,Bihun Goreng Daging Sapi Lada Hitam,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3e50f351-6472-4b9f-bcaf-31581bc13e83,Soto Ikan Patin Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8cfce9af-5584-4aa1-9b74-48b6a33ef9cd,Semur Daging Domba Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6f977fc4-2e96-49e0-8100-35dc8c0cb0a6,Tumis Kangkung Tempe,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c5a7158a-5be5-4870-9c2c-3c0124a217eb,Omelet Brokoli Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+06477387-fc0a-44a3-bcaf-3da382b532f0,Tempe Kedelai Panggang Madu,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fb4a78c-e43c-400b-b3a7-2e325245398e,Overnight Oat Semangka & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+87dfdbb4-8ed8-4404-bded-2ca4a9eebc3c,Nasi Goreng Telur Asin Hong Kong,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+28a47540-4547-4dc8-8b46-1cde9c50d701,Oseng Labu Siam Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8951d9df-9dae-425e-9b8f-05b4c48bcfea,Nasi Goreng Ikan Salmon Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4544868a-189e-4e2b-a0cb-68c3907de832,Smoothie Semangka Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6a00a4ed-fb84-457a-b6b2-d1918bfbc1ab,Kerang Hijau Balado Merah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6b72e018-37fd-4b69-b4ec-36ecf111c27c,Sate Paha Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c43c01a5-1034-443f-b5ed-9310822670a0,Smoothie Jambu Merah Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c4f96550-0db3-46b5-917e-90f801f841de,Oseng Labu Siam Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e8d1194a-a0c2-49f3-ae6b-4b8f854f12b3,Tumis Bayam Merah Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4c4d6c76-3d4e-4d9f-9dc5-2df5f88660e4,Hati Ampela Ayam Bakar Madu Khas Padang,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+99f168ed-0177-4f42-a598-a585079be69a,Bubur Manado Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+26a6b82f-0d32-4020-9279-8b8046f84944,Soto Jamur Tiram Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9fb57033-ffee-441f-8369-3010ad5e87a9,Bento Quinoa Telur Omega Rebus & Selada Tomat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+17b4ccf4-682a-4d80-bb09-060fa18b23df,Nasi Goreng Bakso Sapi Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5bd571eb-28c0-4524-be84-90c2241d54f8,Soto Daging Kambing Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bc6083e6-f87f-462c-a5b9-7ad3775e95e8,Tumis Kacang Panjang Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+45664047-230a-42b3-9f81-f904ee69af36,Soun Goreng Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+7ed5c082-db7b-4156-8155-4c900578a29f,Daging Sapi Has Dalam Balado,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5953026d-04d7-413f-b7e6-60211fadbb78,Bento Quinoa Ayam Teriyaki & Edamame Wortel,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+874c415a-59c5-4b19-a5d2-ec961c152b48,Soto Ayam Kampung Bandung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a02ac1b3-872b-433c-a03c-145cfd407d80,Garang Asem Paha Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+79d1c535-7991-47f8-b872-eb6607e2bb09,Wrap Tortilla Tuna Mayo Ringan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+706ea498-fab6-47ec-acfd-9748952f5f3d,Smoothie Pisang Yoghurt Yunani,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0ebea615-5f3b-4449-b4b9-d573acbecad3,Omelet Dada Ayam Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4295ed42-34c8-4443-9256-992a09e02eec,Pecel Sayur Madiun,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bb68fee7-4847-4bf3-949a-75906deeb299,Bubur Ketan Hitam Gula Aren,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a3e7baa7-4bbb-4c83-8024-f1803441c11b,Ikan Tenggiri Bakar Kecap Manis,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cc550106-9917-4449-9c7e-fefe204d0ba5,Ikan Bawal Dabu-Dabu Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5cc0732f-e357-4865-924f-ec9f73290712,Tumis Rebung Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cc9ba2e9-5c6f-47b3-9c39-d43096cc58eb,Sup Iga Sapi Kacang Merah Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f9abbed9-b68c-4578-81a4-2bbf6a6012b3,Smoothie Semangka Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+25648508-a1b8-486f-87e2-f76c093f2951,Sandwich Tempe Panggang Tomat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+911d04d7-f7b5-41b7-9584-e8f3b44f70ff,Pecel Sayur Tempe Bacem,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e58e9dc5-10c4-4260-8d6f-0be9b68951d0,Nasi Goreng Ayam Kampung Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3fa56a6e-1501-41e3-ad13-a85abda24030,Overnight Oat Melon & Madu Murni,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+01927e6d-a01c-457e-b83b-9c328d61125b,Garang Asem Daging Sapi Sandung Lamur Rumahan,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+080cad66-180b-4045-8bb5-b119aa9da25c,Oseng Kangkung Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+247f4678-144f-461b-94ac-f34bc9eb326b,Sayur Asem Jagung Labu Siam,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3bff2bef-3f13-492f-951a-692608bf5769,Omelet Wortel & Buncis Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+56161622-59c5-41b5-bd0b-41c0f0e724d7,Oseng Kailan Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cc89a486-d8ae-4919-be1d-26fbe96f9ce5,Mie Tek-Tek Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b6cd69db-f58b-4a4e-a5ba-3add05cbada5,Karedok Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d1807a82-fc2c-401d-a620-25d2bc32b780,Nasi Goreng Udang Jawa,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+12e98607-4a2f-40de-ac66-f57be2e97a52,Nasi Bakar Cakalang Pedas,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b8dc3af4-ea5e-420f-a2a0-abf259f7884b,Tempe Kedelai Balado Merah,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a25b105e-dd92-4777-9219-594ba8289a5d,Pecel Sayur Telur Rebus,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dfd432ba-48ab-46da-b26e-773d5e5a0af4,Kwetiau Goreng Udang Sawi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+146fc97f-44d2-4392-9be6-c95b19dedc99,Oseng Genjer & Kol Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fd1c26d-c744-4166-9cf9-3590f048f69c,Daging Kambing Bakar Kecap,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f24d9a76-8921-4026-a9f0-8ee2b00bcc77,Bento Nasi Hitam Telur Omega Rebus & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ae179848-875e-4930-b233-ec5b0e580aa4,Bento Kentang Panggang Daging Sapi Bulgogi & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+06baf902-ee05-47be-9a73-fde5c2915d62,Sup Buntut Sapi Tomat Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+90bfd161-19ed-4e36-8aea-2a53e877530b,Nasi Goreng Dada Ayam Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d59ad131-851a-4d93-9998-16d4c429b310,Soto Udang Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+786c498c-f0a4-45a3-9284-7e7adfdbfce6,Smoothie Jambu Merah Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+881cc551-31c6-4eb5-9fe9-f42bd1fd0a65,Oseng Daun Pepaya Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b4a4797b-d2da-451d-9b47-a37401ad7ddb,Sup Udang Jamur Kuping Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d3f5beac-9f2b-455f-b66e-4ffaeef7d9b9,Omelet Tahu Putih Putih Telur,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d231bc57-f4ac-4b12-8dde-8ea336ca936f,Tumis Kangkung Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c256fe99-0482-4d4d-bc09-b3a8e819ef34,Oseng Sawi Hijau Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+15c0cf35-2ffc-40e1-9ed5-3fa4bd3fb6c6,Tumis Kangkung Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fe32b41-5955-4f5a-bb7a-5d4769807440,Omelet Tahu Putih Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c3b814e4-9c06-463b-8005-2f499dc9f5d5,Sup Kembang Kol Kacang Polong Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+88d338bd-fa4c-430f-85c5-35c7f5390a0a,Tumis Buncis Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8965283e-9f5e-438c-b4ba-74fa514c609c,Nasi Goreng Ikan Teri Medan Petai,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f06f684b-b4db-4f2b-a9ae-f2b7f03a193e,Opor Daging Bebek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9c877d7e-357e-4733-82fc-5e4b7b1eec31,Cumi-Cumi Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b5fb464d-df1c-42a9-b541-3ef5b4176e5e,Oseng Pakcoy Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5167361f-eaa6-4c34-bf9f-daf7297d7c2b,Bento Quinoa Udang Bawang Putih & Selada Tomat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+483c804c-8991-4fce-af2f-2e84b4aa0939,Soto Jamur Tiram Kuning,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6e668c95-5e18-4111-88f6-ffbb91e1b3c3,Oseng Terong Ungu Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4d9202d0-487d-4bb8-b58c-3e597b04d59f,Telur Puyuh Semur Tahu,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d1bd970d-551d-45ee-8fe0-a7db2ff42d17,Nasi Goreng Ayam Kampung Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ad581f2d-b556-499f-b887-ff7cf38e156a,Soto Udang Bening,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e8bd1600-cc5b-4352-a59b-93284b523c67,Nasi Goreng Telur Asin Kampung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ac665dc6-1ea3-4894-ad19-b8ff4b703837,Oseng Kacang Panjang Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ad41ef6e-6053-4a4c-9931-cbb68ce0d126,Tumis Sawi Hijau Terasi Pedas,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+421110a5-ff42-4615-895c-fdd0cf910109,Opor Iga Sapi,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ce0d4a5f-3c20-46a9-ad19-6705e88afd90,Udang Windu Tim Jahe Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4c90ca52-e87d-42d1-88b3-13dd5e761f24,Mangut Ikan Kakap Merah Santan Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+15a81285-a7d9-4110-b7ad-d268a0b45e30,Nasi Goreng Udang Kemangi,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+fe10ad42-1bc4-4cc1-9aa2-1af235a61d58,Mie Tek-Tek Tahu Tempe,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+804fa510-42a8-4af5-b965-594f594b1eaa,Nasi Uduk Dada Ayam Brokoli,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f7737f4a-60f0-44f5-ba42-245ef6799116,Smoothie Jambu Merah Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c3959242-d1b0-4f1c-b7fa-8d31a3ce75b2,Semur Daging Bebek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e6631c41-a237-4b40-b52b-a212e68f46bf,Fu Yung Hai Kepiting,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+3df084de-cf54-48e3-8381-98cf8c142a76,Daging Bebek Asam Manis,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ab35378b-ca1e-461e-8f82-a8cb1e8607dd,Smoothie Alpukat Susu Kedelai,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a262230a-93c7-48ab-a53e-cdbf711300fc,Tumis Pare Bawang Putih,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+6f4cf2ad-e530-462c-9077-c013f4eb2786,Bento Nasi Merah Salmon Panggang & Pakcoy Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b09aaf31-f384-4922-ab01-1de8d8b35023,Salad Buah Nanas & Melon Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+c1593768-122d-400c-b5a9-6319ef5708ed,Smoothie Semangka Yoghurt Yunani,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cbe4389c-4fb1-4339-a939-24900a2bcb8c,Ikan Tuna Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a02c0dbe-9de2-425a-b5db-cad2381290bb,Oseng Sawi Putih Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f73290ff-96a4-450b-aee8-634f69337ac8,Soto Daging Kambing Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0fe857a1-d0c9-4aa8-8ecc-55ec6fd7c5c4,Soto Daging Kambing Bandung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5bc8a00b-e35b-4ec4-ab65-9cde4bfcecee,Ikan Dori Tim Jahe Bawang,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+612310e1-99d1-439c-9f9d-bf3c925c7983,Nasi Goreng Ayam Kampung Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ab3f5114-fb67-4e1b-b365-ffe1651fb68d,Nasi Liwet Empal Sapi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0b759149-4d6d-439e-a2cf-389a0b3401ec,Nasi Kuning Ayam Suwir,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+616e4b49-e6c1-4ca3-8de9-0e8c5068a418,Rendang Hati Ampela Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bf9a8e49-a328-48ef-8f71-df970b41f716,Nasi Goreng Kambing Saus Tiram,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+55ecafdc-352d-4438-9040-a413f992d5e0,Tumis Brokoli Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2a692090-5f7f-4fd1-9bc7-f94a167b6469,Sup Jagung Manis Telur Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+342db0b8-098f-4cef-bc2f-74b57b414965,Nasi Kuning Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cae6b9b6-6562-499d-a9e6-3a6b8b37d3d3,Nasi Goreng Daging Sapi Pedas,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8a4925ba-0ff9-4af0-a0ee-82300f5f3fbc,Nasi Goreng Udang Mawut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+b95a9087-82a4-4c87-81b5-00f40957a196,Oseng Kangkung Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2fca94b7-57fa-46ad-b516-b70714d3aa7b,Tongseng Ayam Kampung,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+aab519fe-bb40-4606-885b-a3b30744b37c,Sup Ayam Wortel Kentang Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+edeccf4b-2100-4ff7-afa4-27bc4a4e66e7,Soto Ayam Kampung Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+842fbaea-6d64-4e1f-afff-c27fa7a2569e,Oseng Daun Singkong Wortel,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a76db5ff-779a-4c68-a31f-dc84ecdf5864,Daging Domba Geprek,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e607cc4b-f3bb-4b95-8c21-871c3799a655,Salad Buah Mangga & Jambu Merah Yoghurt,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+8f25ec5a-59e2-4716-be2e-644d14090e93,Telur Dadar Daun Kelor,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0256f9d4-0d38-44fd-9e16-7109cad52735,Oseng Jamur Kancing Tahu Kuning,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1f10c2ab-2a5c-4b79-94b5-ad957046a87f,Overnight Oat Apel & Kacang Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+2793a894-b1a5-4310-8f44-ef21e15a12f7,Iga Sapi Asam Manis Pedas,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+320510e2-8a4b-4702-bcf3-0d51d2c4738b,Sup Ikan Kakap Asam Pedas Rempah,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+58e1d0cd-96f5-4898-b906-26015d3cd1f9,Tumis Rebung Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+433d3fed-78ce-4cac-b762-bc3ae4fab6b9,Smoothie Buah Naga Susu Almond,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+4ed60b6f-0e23-4fee-a2ac-f28a5e9c5d3d,Sup Iga Sapi Kacang Merah Jahe Hangat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dfd7d79f-f99b-4808-ab40-a6a5401b795e,Tumis Genjer & Kol Teri Medan,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e6f7f6ef-1299-4b31-ace7-28b7392022c6,Bento Kentang Panggang Udang Bawang Putih & Selada Tomat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e4d1e64b-9195-41ba-9205-23ea68c85d6d,Tumis Labu Siam Daging Sapi,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1cd8bd9e-7466-445a-9b68-4ec37bab1eaf,Sup Bakso Ayam Sawi Putih Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9934d644-1f96-493c-b253-2b8ac11abf8e,Soto Daging Kambing Madura,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e37f4a09-09ce-4010-bedc-1984b23c7126,Tahu Sutra Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5419a148-ae60-4ca4-8927-ad2432b2b453,Soto Ikan Patin Kudus,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cea67ba3-c987-4d78-9832-db3c878ea63a,Tumis Rebung Jamur Enoki,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dc0e32e8-17bf-465a-9db2-dcdc60ceec76,Wrap Tortilla Tempe Panggang Tomat,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+21b1419e-b27d-40aa-927a-d3614aa8df96,Sandwich Tuna Mayo Ringan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+1ccb1074-5f70-4768-a03d-77a6f949f65b,Sup Ikan Kakap Asam Pedas Krim Lembut,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d3c7f584-d741-44a1-abe1-2f1ec12415f9,Bento Quinoa Tempe Panggang & Edamame Wortel,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+e6577847-57b7-4ff1-9e65-90629d482595,Soto Jamur Tiram Banjar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+0e4ddb6b-f12b-4a44-8271-c118af218597,Omelet Jamur Kancing Keju Cheddar,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+92e0c5c7-f8dd-4c6e-a588-3d30de056df6,Ikan Tenggiri Sambal Matah Bali,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+76c2a8f1-a8d4-4227-935e-926e52d83303,Sup Kembang Kol Kacang Polong Rumahan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+cea56e1c-322b-4600-8454-89188c14c7c3,Daging Sapi Sandung Lamur Asam Manis,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+9b87ad88-fb23-46cf-bb50-9f52a4fbdf5f,Ikan Bandeng Panggang Lemon,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+5bdf16d0-c290-4f6a-a11d-ba7eb784f208,Nasi Liwet Cakalang Pedas,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+674bdc38-c8a9-420c-b20f-de756dd1b9cd,Oseng Rebung Telur Orak-Arik,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+38aff9b2-e10e-40dc-b743-2f068dcdfe2c,Soto Ikan Patin Santan,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dfee8c5e-7c5f-4688-a3ec-544507f5a067,Oseng Daun Pepaya Saus Tiram,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d57647cc-bb3e-4872-b506-6f608b649051,Bento Nasi Hitam Tuna Lada Hitam & Buncis Jagung,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+f80f9382-3865-480c-9b25-57bdf962ab58,Smoothie Alpukat Air Kelapa,/images/recipe/banana.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+dcab5740-4c95-4d05-88b7-bd9a66f5ede5,Udang Vaname Kuah Kuning Asam Segar,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+120dcb0b-0830-4c16-86a8-c6842841d3e8,Oseng Daun Singkong Udang,/images/recipe/veg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+bf99a0ab-1054-4ae9-8a51-b5aebdae02c8,Nasi Tim Salmon Bayam,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+370afa44-73a4-4a31-8b91-8dfaef9772e4,Tongseng Hati Ampela Ayam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+826eb263-5f60-4c70-9148-70476cb164a9,Omelet Jamur Kancing Gaya Padang,/images/recipe/egg.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+ed772479-4313-4e50-898d-1d872efb2121,Mie Aceh Telur Sayur,/images/recipe/meal.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+d53214d6-214f-491c-b5f1-dc3fc516b391,Bubur Oat Gurih Tongkol Kemangi,/images/recipe/rice.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000
+a9003932-11a8-4445-bb49-9941a2df7afe,Tongseng Daging Sapi Has Dalam,/images/recipe/chicken.png,2026-12-09 00:00:00.000,2026-12-09 00:00:00.000

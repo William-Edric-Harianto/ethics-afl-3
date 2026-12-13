@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="saku_primary_green">#FF4CAF7D</color>
+    <color name="saku_brand_green">#FF358A5E</color>
+    <color name="saku_canvas_bg">#FFFAF9F5</color>
+    <color name="saku_mint_tint">#FFE8F6EE</color>
+    <color name="saku_peach_tint">#FFFFF0EB</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
