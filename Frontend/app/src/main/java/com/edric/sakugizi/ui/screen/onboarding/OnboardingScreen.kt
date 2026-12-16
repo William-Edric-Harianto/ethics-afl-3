@@ -1,4 +1,4 @@
-package com.edric.sakugizi.ui.screen
+package com.edric.sakugizi.ui.screen.onboarding
 
 import com.edric.sakugizi.ui.widget.general.IntroArt
 import com.edric.sakugizi.ui.widget.general.SakuIcon

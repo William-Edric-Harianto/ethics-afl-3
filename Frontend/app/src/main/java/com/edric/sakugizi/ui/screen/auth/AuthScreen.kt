@@ -1,4 +1,4 @@
-package com.edric.sakugizi.ui.screen
+package com.edric.sakugizi.ui.screen.auth
 
 import com.edric.sakugizi.ui.AuthMode
 import com.edric.sakugizi.ui.widget.general.RequestStatus

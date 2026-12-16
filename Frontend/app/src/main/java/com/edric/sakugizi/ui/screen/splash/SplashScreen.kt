@@ -1,4 +1,4 @@
-package com.edric.sakugizi.ui.screen
+package com.edric.sakugizi.ui.screen.splash
 
 import com.edric.sakugizi.ui.widget.general.PocketLogo
 

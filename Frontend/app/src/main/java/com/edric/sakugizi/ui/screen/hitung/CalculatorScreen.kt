@@ -1,4 +1,4 @@
-package com.edric.sakugizi.ui.screen
+package com.edric.sakugizi.ui.screen.hitung
 
 import com.edric.sakugizi.ui.SakuFormatters
 import com.edric.sakugizi.ui.widget.general.*
