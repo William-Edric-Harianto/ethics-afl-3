@@ -1,10 +1,10 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.models.AddFridgeItemRequestDto
-import com.edric.sakugizi.models.FridgeEntryDto
-import com.edric.sakugizi.models.FridgeListDto
-import com.edric.sakugizi.models.SubtractFridgeItemRequestDto
-import com.edric.sakugizi.models.UpdateFridgeItemRequestDto
+import com.edric.sakugizi.dtos.AddFridgeItemRequestDto
+import com.edric.sakugizi.dtos.FridgeEntryDto
+import com.edric.sakugizi.dtos.FridgeListDto
+import com.edric.sakugizi.dtos.SubtractFridgeItemRequestDto
+import com.edric.sakugizi.dtos.UpdateFridgeItemRequestDto
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE

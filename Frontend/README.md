@@ -4,14 +4,17 @@ Jetpack Compose Android app for SakuGizi using MVVM, repositories, Retrofit, Nav
 
 ## Project structure
 
-- `views/` contains the Compose screens, shared UI components, illustrations, formatting helpers, and Navigation Compose graph (`SakuGiziApp`).
-- `navigation/` defines the serializable, type-safe screen destinations (`Destinations.kt`).
+- `ui/` contains the app shell (`SakuGiziApp`), shared UI formatters/types (`SakuFormatters`), and three subfolders:
+  - `ui/screen/` contains all 16 Compose screens (`SplashScreen`, `OnboardingScreen`, `AuthScreen`, `HomeTrackerScreen`, `CalculatorScreen`, `NutritionResultScreen`, `PlannerScreen`, `PlannerSetupScreen`, `FridgeScreen`, `AddFridgeItemScreen`, `ProfileHubScreen`, `BudgetSettingsScreen`, `BodyBmrScreen`, `ActivityTdeeScreen`, `GoalTargetScreen`, `EditAccountScreen`).
+  - `ui/widget/` organizes reusable UI widgets into `general/` (`BottomNavigationBar`, buttons, inputs, cards/headers, bottom sheets, illustrations, `RequestStatus`) and feature folders (`auth/`, `calculator/`, `fridge/`, `hometracker/`, `planner/`, `profile/`).
+  - `ui/theme/` defines the SakuGizi Material 3 color palette, typography, and theme.
+- `navigation/` defines the `@Serializable` type-safe routes and route helpers (`Routes.kt`) and the centralized Navigation Compose graph with nested `AuthGraph` and per-feature `NavGraphBuilder` extensions (`AppNavHost.kt`).
 - `viewmodels/` contains one ViewModel per feature (`AuthViewModel`, `CalculatorViewModel`, `HomeTrackerViewModel`, `FridgeViewModel`, `PlannerViewModel`, `ProfileViewModel`), initialized in `SakuGiziApp` directly under `AppViewModel`. Logout and HTTP 401 session expiry explicitly clear authenticated feature state and cancel pending requests. `AppViewModel` owns the access token, session version, onboarding flag, and optional display name persisted in app-private `SharedPreferences` (`auth_session`).
 - Each feature exposes an immutable UI-state object through a read-only `uiState` flow. `RequestViewModel` shares request execution, stale-response guarding, HTTP 401 expiry handling, and a separate `requestState` flow (`RequestUiState`).
-- `models/` contains the API request and response DTOs matching the SakuGizi ERD and Backend OpenAPI contract.
-- `services/` defines Retrofit endpoints (`ApiClient`, `AuthService`, `ReferenceService`, `CalculatorService`, `ProfileService`, `FridgeService`, `MealService`, `PlannerService`).
-- `repositories/` wraps Retrofit services and supplies `Bearer <token>` headers to the ViewModels.
-- `ui/theme/` defines the SakuGizi Material 3 color palette, typography, and theme.
+- `models/` contains the app domain models (`AuthModels`, `UserModels`, `ReferenceModels`, `CalculatorModels`, `FridgeModels`, `MealHistoryModels`, `MealPlanModels`) and nutrition/date helpers (`SakuHelpers`) used across ViewModels and Screens.
+- `dtos/` contains the Retrofit/Gson API request and response DTOs matching the SakuGizi ERD and Backend OpenAPI contract.
+- `services/` defines Retrofit endpoints (`ApiClient`, `AuthService`, `ReferenceService`, `CalculatorService`, `ProfileService`, `FridgeService`, `MealService`, `PlannerService`) operating on `dtos/`.
+- `repositories/` wraps Retrofit services, supplies `Bearer <token>` headers, and maps between `dtos/` and `models/` via `Mappers.kt`.
 
 ## Run
 

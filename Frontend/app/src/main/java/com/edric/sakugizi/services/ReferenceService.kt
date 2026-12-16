@@ -1,8 +1,8 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.models.IngredientDto
-import com.edric.sakugizi.models.MealSlotDto
-import com.edric.sakugizi.models.RecipeDto
+import com.edric.sakugizi.dtos.IngredientDto
+import com.edric.sakugizi.dtos.MealSlotDto
+import com.edric.sakugizi.dtos.RecipeDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query

@@ -12,7 +12,8 @@ data class AuthUiState(
     val birthday: String = "",
     val sex: String = "",
     val password: String = "",
-    val loginMessage: String? = null
+    val loginMessage: String? = null,
+    val authSucceeded: Boolean = false
 )
 
 class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
@@ -57,6 +58,10 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
         _uiState.update { it.copy(loginMessage = null) }
     }
 
+    fun consumeAuthSuccess() {
+        _uiState.update { it.copy(authSucceeded = false) }
+    }
+
     fun logout(expired: Boolean = false) {
         clearFields()
         clearError()
@@ -66,13 +71,14 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
                     "Sesi kamu sudah berakhir. Silakan masuk kembali."
                 } else {
                     null
-                }
+                },
+                authSucceeded = false
             )
         }
         app.clearSession()
     }
 
-    fun login(onSuccess: () -> Unit) {
+    fun login(onSuccess: () -> Unit = {}) {
         clearLoginMessage()
         val state = _uiState.value
         val trimmedUser = state.username.trim()
@@ -88,11 +94,12 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
             val token = app.authRepository.login(trimmedUser, state.password).accessToken
             app.setSession(token)
             clearFields()
+            _uiState.update { it.copy(authSucceeded = true) }
             onSuccess()
         }
     }
 
-    fun register(onSuccess: () -> Unit) {
+    fun register(onSuccess: () -> Unit = {}) {
         clearLoginMessage()
         val state = _uiState.value
         val trimmedNick = state.nickname.trim()
@@ -128,6 +135,7 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
             ).accessToken
             app.setSession(token, displayName = trimmedNick)
             clearFields()
+            _uiState.update { it.copy(authSucceeded = true) }
             onSuccess()
         }
     }

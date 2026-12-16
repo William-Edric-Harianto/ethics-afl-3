@@ -1,8 +1,11 @@
 package com.edric.sakugizi.repositories
 
-import com.edric.sakugizi.models.CreateCustomMealRequestDto
-import com.edric.sakugizi.models.CreateMealHistoryRequestDto
-import com.edric.sakugizi.models.UpdateMealHistoryRequestDto
+import com.edric.sakugizi.models.CustomMeal
+import com.edric.sakugizi.models.CustomMealInput
+import com.edric.sakugizi.models.MealHistory
+import com.edric.sakugizi.models.MealHistoryInput
+import com.edric.sakugizi.models.MealHistorySummary
+import com.edric.sakugizi.models.MealHistoryUpdate
 import com.edric.sakugizi.services.MealService
 
 class MealRepository(private val api: MealService) {
@@ -12,31 +15,32 @@ class MealRepository(private val api: MealService) {
         startDate: String? = null,
         endDate: String? = null,
         mealSlotId: String? = null
-    ) = api.listHistory("Bearer $token", date, startDate, endDate, mealSlotId)
+    ): List<MealHistory> = api.listHistory("Bearer $token", date, startDate, endDate, mealSlotId)
+        .map { it.toModel() }
 
     suspend fun summary(
         token: String,
         date: String? = null,
         period: String = "daily"
-    ) = api.summary("Bearer $token", date, period)
+    ): MealHistorySummary = api.summary("Bearer $token", date, period).toModel()
 
-    suspend fun getHistory(token: String, id: String) =
-        api.getHistory("Bearer $token", id)
+    suspend fun getHistory(token: String, id: String): MealHistory =
+        api.getHistory("Bearer $token", id).toModel()
 
-    suspend fun createHistory(token: String, request: CreateMealHistoryRequestDto) =
-        api.createHistory("Bearer $token", request)
+    suspend fun createHistory(token: String, input: MealHistoryInput): MealHistory =
+        api.createHistory("Bearer $token", input.toDto()).toModel()
 
-    suspend fun updateHistory(token: String, id: String, request: UpdateMealHistoryRequestDto) =
-        api.updateHistory("Bearer $token", id, request)
+    suspend fun updateHistory(token: String, id: String, update: MealHistoryUpdate): MealHistory =
+        api.updateHistory("Bearer $token", id, update.toDto()).toModel()
 
     suspend fun deleteHistory(token: String, id: String) =
         api.deleteHistory("Bearer $token", id)
 
-    suspend fun listCustomMeals(token: String) =
-        api.listCustomMeals("Bearer $token")
+    suspend fun listCustomMeals(token: String): List<CustomMeal> =
+        api.listCustomMeals("Bearer $token").map { it.toModel() }
 
-    suspend fun createCustomMeal(token: String, request: CreateCustomMealRequestDto) =
-        api.createCustomMeal("Bearer $token", request)
+    suspend fun createCustomMeal(token: String, input: CustomMealInput): CustomMeal =
+        api.createCustomMeal("Bearer $token", input.toDto()).toModel()
 
     suspend fun deleteCustomMeal(token: String, id: String) =
         api.deleteCustomMeal("Bearer $token", id)
