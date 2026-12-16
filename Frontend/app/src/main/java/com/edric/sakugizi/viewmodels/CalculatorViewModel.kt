@@ -1,12 +1,12 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.CalculatorResultDto
-import com.edric.sakugizi.models.CreateCustomMealRequestDto
-import com.edric.sakugizi.models.CreateMealHistoryRequestDto
-import com.edric.sakugizi.models.IngredientDto
-import com.edric.sakugizi.models.IngredientLineRequestDto
-import com.edric.sakugizi.models.MealSlotDto
-import com.edric.sakugizi.models.RecipeDto
+import com.edric.sakugizi.models.CalculatorResult
+import com.edric.sakugizi.models.CustomMealInput
+import com.edric.sakugizi.models.Ingredient
+import com.edric.sakugizi.models.IngredientLine
+import com.edric.sakugizi.models.MealHistoryInput
+import com.edric.sakugizi.models.MealSlot
+import com.edric.sakugizi.models.Recipe
 import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.models.SakuNutritionUtils
 import com.edric.sakugizi.models.SakuUnits
@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.update
 
 data class BasketIngredientLine(
     val id: String = UUID.randomUUID().toString(),
-    val ingredient: IngredientDto,
+    val ingredient: Ingredient,
     val unit: String,
     val quantity: Double
 )
@@ -32,9 +32,9 @@ data class BasketIngredientLine(
 data class CalculatorUiState(
     val catalogLoaded: Boolean = false,
     val units: List<String> = SakuUnits.ALL,
-    val mealSlots: List<MealSlotDto> = emptyList(),
-    val ingredients: List<IngredientDto> = emptyList(),
-    val recipes: List<RecipeDto> = emptyList(),
+    val mealSlots: List<MealSlot> = emptyList(),
+    val ingredients: List<Ingredient> = emptyList(),
+    val recipes: List<Recipe> = emptyList(),
     val mode: String = "Cari Nama Makanan",
     val filter: String = "Populer",
     val searchQuery: String = "",
@@ -47,7 +47,7 @@ data class CalculatorUiState(
     val basket: List<BasketIngredientLine> = emptyList(),
     val mixName: String = "",
     val validationError: String? = null,
-    val result: CalculatorResultDto? = null,
+    val result: CalculatorResult? = null,
     val resultRecipeId: String? = null,
     val resultArtKind: String = "meal",
     val resultAmountLabel: String = "",
@@ -97,7 +97,7 @@ class CalculatorViewModel(
         _uiState.update { it.copy(searchQuery = query) }
     }
 
-    fun selectRecipe(recipe: RecipeDto) {
+    fun selectRecipe(recipe: Recipe) {
         _uiState.update {
             it.copy(
                 selectedRecipeId = recipe.id,
@@ -135,7 +135,7 @@ class CalculatorViewModel(
         }
     }
 
-    fun selectIngredient(ingredient: IngredientDto) {
+    fun selectIngredient(ingredient: Ingredient) {
         _uiState.update {
             it.copy(
                 ingredientInput = ingredient.name,
@@ -209,7 +209,7 @@ class CalculatorViewModel(
         _uiState.update { it.copy(basket = it.basket.filterNot { item -> item.id == lineId }) }
     }
 
-    fun calculateSelectedRecipe(recipe: RecipeDto, onSuccess: () -> Unit) {
+    fun calculateSelectedRecipe(recipe: Recipe, onSuccess: () -> Unit) {
         val state = _uiState.value
         val qtyVal = state.quantityText.toDoubleOrNull() ?: 0.0
         if (qtyVal <= 0.0 || qtyVal > 10000.0) {
@@ -253,7 +253,7 @@ class CalculatorViewModel(
             return
         }
         val requestLines = state.basket.map {
-            IngredientLineRequestDto(
+            IngredientLine(
                 ingredientId = it.ingredient.id,
                 unit = it.unit,
                 quantity = it.quantity
@@ -288,7 +288,7 @@ class CalculatorViewModel(
         }
     }
 
-    fun buildMealHistoryRequest(slotName: String): CreateMealHistoryRequestDto? {
+    fun buildMealHistoryRequest(slotName: String): MealHistoryInput? {
         val state = _uiState.value
         val calc = state.result ?: return null
         val slot = state.mealSlots.find { it.name.equals(slotName, ignoreCase = true) }
@@ -299,21 +299,21 @@ class CalculatorViewModel(
         val isExactRecipe = recipeId != null && abs(calc.portionScaling - 1.0) < 0.001
 
         return if (isExactRecipe) {
-            CreateMealHistoryRequestDto(
+            MealHistoryInput(
                 mealSlotId = slot.id,
                 eatenAt = eatenAt,
                 recipeId = recipeId
             )
         } else {
             val lines = calc.items.map {
-                IngredientLineRequestDto(
+                IngredientLine(
                     ingredientId = it.ingredientId,
                     unit = it.unit,
                     quantity = it.quantity
                 )
             }
             if (lines.isEmpty() && recipeId != null) {
-                CreateMealHistoryRequestDto(
+                MealHistoryInput(
                     mealSlotId = slot.id,
                     eatenAt = eatenAt,
                     recipeId = recipeId
@@ -324,10 +324,10 @@ class CalculatorViewModel(
                 } else {
                     calc.name.take(150)
                 }
-                CreateMealHistoryRequestDto(
+                MealHistoryInput(
                     mealSlotId = slot.id,
                     eatenAt = eatenAt,
-                    customMeal = CreateCustomMealRequestDto(
+                    customMeal = CustomMealInput(
                         name = customName,
                         ingredients = lines
                     )
@@ -347,7 +347,7 @@ class CalculatorViewModel(
             ?: slots.firstOrNull()?.id
     }
 
-    fun isPreparedDish(ingredient: IngredientDto): Boolean {
+    fun isPreparedDish(ingredient: Ingredient): Boolean {
         val recipes = _uiState.value.recipes
         return recipes.any { it.ingredients.size == 1 && it.name.equals(ingredient.name, ignoreCase = true) }
     }
@@ -363,8 +363,8 @@ class CalculatorViewModel(
 
     private data class CatalogBundle(
         val units: List<String>,
-        val mealSlots: List<MealSlotDto>,
-        val ingredients: List<IngredientDto>,
-        val recipes: List<RecipeDto>
+        val mealSlots: List<MealSlot>,
+        val ingredients: List<Ingredient>,
+        val recipes: List<Recipe>
     )
 }

@@ -172,7 +172,7 @@ object SakuNutritionUtils {
         else -> "g"
     }
 
-    fun isUnitCompatible(ingredient: IngredientDto, unitName: String): Boolean {
+    fun isUnitCompatible(ingredient: Ingredient, unitName: String): Boolean {
         return when (unitName.trim().lowercase()) {
             "militer", "ml" -> ingredient.milliliters > 0.0
             "gram", "g" -> ingredient.grams > 0.0
@@ -180,22 +180,22 @@ object SakuNutritionUtils {
         }
     }
 
-    fun defaultUnitShort(ingredient: IngredientDto): String =
+    fun defaultUnitShort(ingredient: Ingredient): String =
         if (ingredient.grams > 0.0) "g" else "ml"
 
-    fun baseAmountForUnit(ingredient: IngredientDto, unitName: String): Double {
+    fun baseAmountForUnit(ingredient: Ingredient, unitName: String): Double {
         return when (unitName.trim().lowercase()) {
             "militer", "ml" -> if (ingredient.milliliters > 0.0) ingredient.milliliters else ingredient.grams.takeIf { it > 0.0 } ?: 100.0
             else -> if (ingredient.grams > 0.0) ingredient.grams else ingredient.milliliters.takeIf { it > 0.0 } ?: 100.0
         }
     }
 
-    fun estimateIngredientPrice(ingredient: IngredientDto, unitName: String, quantity: Double): Double {
+    fun estimateIngredientPrice(ingredient: Ingredient, unitName: String, quantity: Double): Double {
         val base = baseAmountForUnit(ingredient, unitName)
         return ((ingredient.price.toDouble() * (quantity / base)) * 100.0).roundToInt() / 100.0
     }
 
-    fun inferPlanHorizon(plan: MealPlanDto): String {
+    fun inferPlanHorizon(plan: MealPlan): String {
         val dates = plan.plannedMeals.map { it.date }.distinct()
         return when {
             plan.plannedMeals.size <= 1 -> "1 Kali Makan"

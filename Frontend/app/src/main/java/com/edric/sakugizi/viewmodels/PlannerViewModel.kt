@@ -1,13 +1,13 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.EatPlannedMealResponseDto
-import com.edric.sakugizi.models.GenerateMealPlanRequestDto
-import com.edric.sakugizi.models.MealPlanDto
-import com.edric.sakugizi.models.PlannedMealDto
-import com.edric.sakugizi.models.RecipeDto
+import com.edric.sakugizi.models.EatPlannedMealResult
+import com.edric.sakugizi.models.GenerateMealPlanOptions
+import com.edric.sakugizi.models.MealPlan
+import com.edric.sakugizi.models.PlannedMeal
+import com.edric.sakugizi.models.PlannedMealUpdate
+import com.edric.sakugizi.models.Recipe
 import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.models.SakuNutritionUtils
-import com.edric.sakugizi.models.UpdatePlannedMealRequestDto
 import com.edric.sakugizi.repositories.PlannerRepository
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -17,13 +17,13 @@ import kotlinx.coroutines.flow.update
 
 data class PlannerUiState(
     val loadedSession: Int? = null,
-    val plans: List<MealPlanDto> = emptyList(),
+    val plans: List<MealPlan> = emptyList(),
     val activeHorizon: String = "1 Hari",
     val selectedDate: String = SakuDateUtils.todayDateKey(),
     val deductStock: Boolean = false,
     val notice: String? = null
 ) {
-    fun activePlanForHorizon(horizon: String = activeHorizon): MealPlanDto? {
+    fun activePlanForHorizon(horizon: String = activeHorizon): MealPlan? {
         return plans.firstOrNull { SakuNutritionUtils.inferPlanHorizon(it) == horizon }
     }
 }
@@ -92,14 +92,14 @@ class PlannerViewModel(
         useBudget: Boolean,
         prioritizeFridge: Boolean,
         dailyGoalKcal: Int?,
-        onSuccess: (MealPlanDto) -> Unit
+        onSuccess: (MealPlan) -> Unit
     ) {
         val apiHorizon = when (horizonLabel) {
             "1 Kali Makan" -> "SINGLE_MEAL"
             "Beberapa Hari" -> "MULTI_DAY"
             else -> "ONE_DAY"
         }
-        val req = GenerateMealPlanRequestDto(
+        val req = GenerateMealPlanOptions(
             horizon = apiHorizon,
             days = if (apiHorizon == "MULTI_DAY") days.coerceIn(2, 7) else null,
             mealSlotId = if (apiHorizon == "SINGLE_MEAL") mealSlotId else null,
@@ -127,8 +127,8 @@ class PlannerViewModel(
     fun swapPlannedMeal(
         token: String,
         planId: String,
-        meal: PlannedMealDto,
-        allRecipes: List<RecipeDto>,
+        meal: PlannedMeal,
+        allRecipes: List<Recipe>,
         dailyGoalKcal: Int,
         dailyBudget: Double
     ) {
@@ -152,7 +152,7 @@ class PlannerViewModel(
                 token = token,
                 planId = planId,
                 plannedMealId = meal.id,
-                request = UpdatePlannedMealRequestDto(
+                update = PlannedMealUpdate(
                     recipeId = nextRecipe.id,
                     portionScaling = nextScaling
                 )
@@ -165,9 +165,9 @@ class PlannerViewModel(
     fun eatPlannedMeal(
         token: String,
         planId: String,
-        meal: PlannedMealDto,
+        meal: PlannedMeal,
         deductFridge: Boolean,
-        onSuccess: (EatPlannedMealResponseDto) -> Unit
+        onSuccess: (EatPlannedMealResult) -> Unit
     ) {
         request {
             val response = repository.eatPlannedMeal(
@@ -187,7 +187,7 @@ class PlannerViewModel(
         }
     }
 
-    private fun replacePlannedMeal(planId: String, updatedMeal: PlannedMealDto, notice: String) {
+    private fun replacePlannedMeal(planId: String, updatedMeal: PlannedMeal, notice: String) {
         _uiState.update { state ->
             val nextPlans = state.plans.map { plan ->
                 if (plan.id != planId) {

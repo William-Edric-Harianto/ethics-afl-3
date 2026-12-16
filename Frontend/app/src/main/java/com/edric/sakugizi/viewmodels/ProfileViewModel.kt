@@ -1,11 +1,11 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.CreateBodyCalibrationRequestDto
+import com.edric.sakugizi.models.BodyCalibrationInput
+import com.edric.sakugizi.models.BodyCalibrationUpdate
 import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.models.SakuNutritionUtils
-import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.UpdateUserRequestDto
-import com.edric.sakugizi.models.UserProfileDto
+import com.edric.sakugizi.models.UserProfile
+import com.edric.sakugizi.models.UserProfileUpdate
 import com.edric.sakugizi.repositories.MealRepository
 import com.edric.sakugizi.repositories.ProfileRepository
 import kotlin.math.roundToInt
@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.update
 
 data class ProfileUiState(
     val loadedSession: Int? = null,
-    val user: UserProfileDto? = null,
+    val user: UserProfile? = null,
     val budgetPeriod: String = "Harian",
     val manualGoalKcal: Int? = null,
     val periodSpent: Double = 0.0,
@@ -96,7 +96,7 @@ class ProfileViewModel(
         request {
             val updated = profileRepository.updateMe(
                 token,
-                UpdateUserRequestDto(budget = dailyBudget.coerceAtLeast(0L))
+                UserProfileUpdate(budget = dailyBudget.coerceAtLeast(0L))
             )
             currentCoroutineContext().ensureActive()
             _uiState.update {
@@ -112,7 +112,7 @@ class ProfileViewModel(
 
     fun deleteBudget(token: String, onSuccess: () -> Unit = {}) {
         request {
-            val updated = profileRepository.updateMe(token, UpdateUserRequestDto(budget = 0L))
+            val updated = profileRepository.updateMe(token, UserProfileUpdate(budget = 0L))
             currentCoroutineContext().ensureActive()
             _uiState.update {
                 it.copy(
@@ -131,7 +131,7 @@ class ProfileViewModel(
         newPassword: String?,
         newBirthday: String? = null,
         newSexLabel: String? = null,
-        onSuccess: (UserProfileDto?) -> Unit
+        onSuccess: (UserProfile?) -> Unit
     ) {
         val currentUser = _uiState.value.user
         val trimmedUser = newUsername?.trim()?.lowercase()?.ifEmpty { null }
@@ -151,7 +151,7 @@ class ProfileViewModel(
         request {
             val updated = profileRepository.updateMe(
                 token,
-                UpdateUserRequestDto(
+                UserProfileUpdate(
                     username = usernameToSend,
                     password = passwordToSend,
                     birthday = birthdayToSend,
@@ -193,7 +193,7 @@ class ProfileViewModel(
             if (birthdayChanged || sexChanged) {
                 latestUser = profileRepository.updateMe(
                     token = token,
-                    request = UpdateUserRequestDto(
+                    update = UserProfileUpdate(
                         birthday = if (birthdayChanged) trimmedBirthday else null,
                         sex = if (sexChanged) apiSex else null
                     )
@@ -203,7 +203,7 @@ class ProfileViewModel(
                 profileRepository.updateBodyCalibration(
                     token = token,
                     id = existing.id,
-                    request = UpdateBodyCalibrationRequestDto(
+                    update = BodyCalibrationUpdate(
                         height = heightCm,
                         weight = weightKg
                     )
@@ -211,7 +211,7 @@ class ProfileViewModel(
             } else {
                 profileRepository.createBodyCalibration(
                     token = token,
-                    request = CreateBodyCalibrationRequestDto(
+                    input = BodyCalibrationInput(
                         height = heightCm,
                         weight = weightKg,
                         activityLevel = 1.55,
@@ -263,7 +263,7 @@ class ProfileViewModel(
             val saved = profileRepository.updateBodyCalibration(
                 token = token,
                 id = existing.id,
-                request = UpdateBodyCalibrationRequestDto(
+                update = BodyCalibrationUpdate(
                     activityLevel = activityLevel,
                     tdeeCalibration = tdeeCalibration
                 )
@@ -301,7 +301,7 @@ class ProfileViewModel(
             val saved = profileRepository.updateBodyCalibration(
                 token = token,
                 id = existing.id,
-                request = UpdateBodyCalibrationRequestDto(targetGoal = targetGoal)
+                update = BodyCalibrationUpdate(targetGoal = targetGoal)
             )
             currentCoroutineContext().ensureActive()
             val manualOverride = goalKcal.takeIf { it != saved.suggestedGoalKcal }

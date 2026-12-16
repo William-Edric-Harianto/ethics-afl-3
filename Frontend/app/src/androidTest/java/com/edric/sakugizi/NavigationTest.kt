@@ -14,47 +14,49 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.edric.sakugizi.models.AddFridgeItemRequestDto
-import com.edric.sakugizi.models.AuthResponseDto
-import com.edric.sakugizi.models.BodyCalibrationDto
-import com.edric.sakugizi.models.CalculateCustomRequestDto
-import com.edric.sakugizi.models.CalculateRecipeRequestDto
-import com.edric.sakugizi.models.CalculatorItemDto
-import com.edric.sakugizi.models.CalculatorResultDto
-import com.edric.sakugizi.models.CreateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.CreateCustomMealRequestDto
-import com.edric.sakugizi.models.CreateMealHistoryRequestDto
-import com.edric.sakugizi.models.CreateMealPlanRequestDto
-import com.edric.sakugizi.models.CredentialsDto
-import com.edric.sakugizi.models.CustomMealDto
-import com.edric.sakugizi.models.EatPlannedMealRequestDto
-import com.edric.sakugizi.models.EatPlannedMealResponseDto
-import com.edric.sakugizi.models.FridgeEntryDto
-import com.edric.sakugizi.models.FridgeListDto
-import com.edric.sakugizi.models.GenerateMealPlanRequestDto
-import com.edric.sakugizi.models.IngredientDto
-import com.edric.sakugizi.models.MealHistoryDto
-import com.edric.sakugizi.models.MealHistorySummaryDto
-import com.edric.sakugizi.models.MealPlanDto
-import com.edric.sakugizi.models.MealSlotDto
-import com.edric.sakugizi.models.NutritionSummaryDto
-import com.edric.sakugizi.models.PlannedMealDto
-import com.edric.sakugizi.models.RecipeDto
-import com.edric.sakugizi.models.RegisterRequestDto
+import com.edric.sakugizi.dtos.AddFridgeItemRequestDto
+import com.edric.sakugizi.dtos.AuthResponseDto
+import com.edric.sakugizi.dtos.BodyCalibrationDto
+import com.edric.sakugizi.dtos.CalculateCustomRequestDto
+import com.edric.sakugizi.dtos.CalculateRecipeRequestDto
+import com.edric.sakugizi.dtos.CalculatorItemDto
+import com.edric.sakugizi.dtos.CalculatorResultDto
+import com.edric.sakugizi.dtos.CreateBodyCalibrationRequestDto
+import com.edric.sakugizi.dtos.CreateCustomMealRequestDto
+import com.edric.sakugizi.dtos.CreateMealHistoryRequestDto
+import com.edric.sakugizi.dtos.CreateMealPlanRequestDto
+import com.edric.sakugizi.dtos.CredentialsDto
+import com.edric.sakugizi.dtos.CustomMealDto
+import com.edric.sakugizi.dtos.EatPlannedMealRequestDto
+import com.edric.sakugizi.dtos.EatPlannedMealResponseDto
+import com.edric.sakugizi.dtos.FridgeEntryDto
+import com.edric.sakugizi.dtos.FridgeListDto
+import com.edric.sakugizi.dtos.GenerateMealPlanRequestDto
+import com.edric.sakugizi.dtos.IngredientDto
+import com.edric.sakugizi.dtos.MealHistoryDto
+import com.edric.sakugizi.dtos.MealHistorySummaryDto
+import com.edric.sakugizi.dtos.MealPlanDto
+import com.edric.sakugizi.dtos.MealSlotDto
+import com.edric.sakugizi.dtos.NutritionSummaryDto
+import com.edric.sakugizi.dtos.PlannedMealDto
+import com.edric.sakugizi.dtos.RecipeDto
+import com.edric.sakugizi.dtos.RegisterRequestDto
+import com.edric.sakugizi.dtos.SubtractFridgeItemRequestDto
+import com.edric.sakugizi.dtos.UpdateBodyCalibrationRequestDto
+import com.edric.sakugizi.dtos.UpdateFridgeItemRequestDto
+import com.edric.sakugizi.dtos.UpdateMealHistoryRequestDto
+import com.edric.sakugizi.dtos.UpdatePlannedMealRequestDto
+import com.edric.sakugizi.dtos.UpdateUserRequestDto
+import com.edric.sakugizi.dtos.UserProfileDto
 import com.edric.sakugizi.models.SakuUnits
-import com.edric.sakugizi.models.SubtractFridgeItemRequestDto
-import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.UpdateFridgeItemRequestDto
-import com.edric.sakugizi.models.UpdateMealHistoryRequestDto
-import com.edric.sakugizi.models.UpdatePlannedMealRequestDto
-import com.edric.sakugizi.models.UpdateUserRequestDto
-import com.edric.sakugizi.models.UserProfileDto
-import com.edric.sakugizi.navigation.CalculatorDestination
-import com.edric.sakugizi.navigation.FridgeDestination
-import com.edric.sakugizi.navigation.HomeDestination
-import com.edric.sakugizi.navigation.LoginDestination
-import com.edric.sakugizi.navigation.PlannerDestination
-import com.edric.sakugizi.navigation.ProfileHubDestination
+import com.edric.sakugizi.navigation.CalculatorRoute
+import com.edric.sakugizi.navigation.FridgeRoute
+import com.edric.sakugizi.navigation.HomeRoute
+import com.edric.sakugizi.navigation.LoginRoute
+import com.edric.sakugizi.navigation.OnboardingRoute
+import com.edric.sakugizi.navigation.PlannerRoute
+import com.edric.sakugizi.navigation.ProfileHubRoute
+import com.edric.sakugizi.navigation.RegisterRoute
 import com.edric.sakugizi.repositories.AuthRepository
 import com.edric.sakugizi.repositories.CalculatorRepository
 import com.edric.sakugizi.repositories.FridgeRepository
@@ -71,7 +73,7 @@ import com.edric.sakugizi.services.ProfileService
 import com.edric.sakugizi.services.ReferenceService
 import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.viewmodels.AppViewModel
-import com.edric.sakugizi.views.SakuGiziApp
+import com.edric.sakugizi.ui.SakuGiziApp
 import kotlin.reflect.KClass
 import okhttp3.ResponseBody
 import org.junit.Assert.assertNull
@@ -102,7 +104,7 @@ class NavigationTest {
         preferences
     )
 
-    private fun start(app: AppViewModel = createApp(), startDestination: Any = CalculatorDestination) {
+    private fun start(app: AppViewModel = createApp(), startDestination: Any = CalculatorRoute) {
         compose.setContent {
             SakuGiziTheme {
                 nav = rememberNavController()
@@ -125,38 +127,69 @@ class NavigationTest {
         click("Kulkas")
         compose.onNodeWithText("Yuk, Masuk Dulu!").assertIsDisplayed()
         click("Masuk ke Akun")
-        assertRoute(LoginDestination::class)
+        assertRoute(LoginRoute::class)
 
         compose.onNodeWithText("cth: rani_sehat").performTextInput("rani_sehat")
         compose.onNodeWithText("Minimal 6 karakter").performTextInput("secret123")
         click("Masuk")
-        assertRoute(FridgeDestination::class)
+        assertRoute(FridgeRoute::class)
 
         // Switching tabs after login should navigate directly without prompting login gate again
         click("Rencana")
-        assertRoute(PlannerDestination::class)
+        assertRoute(PlannerRoute::class)
         click("Profil")
-        assertRoute(ProfileHubDestination::class)
+        assertRoute(ProfileHubRoute::class)
         click("Beranda")
-        assertRoute(HomeDestination::class)
+        assertRoute(HomeRoute::class)
     }
 
     @Test
     fun persistedSessionOpensHomeWithoutLogin() {
         val app = createApp()
         app.setSession("saved-token", "Rani")
-        start(app = createApp(), startDestination = HomeDestination)
+        start(app = createApp(), startDestination = HomeRoute)
         compose.onNodeWithText("Halo, Rani!").assertIsDisplayed()
-        assertRoute(HomeDestination::class)
+        assertRoute(HomeRoute::class)
     }
 
     @Test
     fun protectedDestinationWithoutSessionRedirectsToCalculator() {
         start()
-        compose.runOnIdle { nav.navigate(FridgeDestination) }
+        compose.runOnIdle { nav.navigate(FridgeRoute) }
         compose.onNodeWithText("Kalkulator Gizi").assertIsDisplayed()
-        assertRoute(CalculatorDestination::class)
+        assertRoute(CalculatorRoute::class)
         assertNull(createApp().uiState.value.token)
+    }
+
+    @Test
+    fun authGraphSwitchesBetweenLoginAndRegisterWithoutStacking() {
+        start()
+        click("Kulkas")
+        click("Masuk ke Akun")
+        assertRoute(LoginRoute::class)
+
+        click("Daftar di sini")
+        assertRoute(RegisterRoute::class)
+
+        click("Masuk")
+        assertRoute(LoginRoute::class)
+
+        compose.runOnIdle { nav.popBackStack() }
+        assertRoute(CalculatorRoute::class)
+    }
+
+    @Test
+    fun replayOnboardingReturnsToProfileHub() {
+        val app = createApp()
+        app.setSession("saved-token", "Rani")
+        start(app = createApp(), startDestination = ProfileHubRoute)
+        assertRoute(ProfileHubRoute::class)
+
+        compose.runOnIdle { nav.navigate(OnboardingRoute(isReplay = true)) }
+        assertRoute(OnboardingRoute::class)
+
+        click("Lewati")
+        assertRoute(ProfileHubRoute::class)
     }
 
     private class FakeNavApi :

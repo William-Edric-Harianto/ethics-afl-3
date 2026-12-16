@@ -1,8 +1,8 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.CreateMealHistoryRequestDto
-import com.edric.sakugizi.models.MealHistoryDto
-import com.edric.sakugizi.models.MealHistorySummaryDto
+import com.edric.sakugizi.models.MealHistory
+import com.edric.sakugizi.models.MealHistoryInput
+import com.edric.sakugizi.models.MealHistorySummary
 import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.repositories.MealRepository
 import kotlinx.coroutines.async
@@ -18,8 +18,8 @@ data class HomeTrackerUiState(
     val period: String = "Harian",
     val dateOffset: Int = 0,
     val selectedDate: String = SakuDateUtils.todayDateKey(),
-    val dailyMeals: List<MealHistoryDto> = emptyList(),
-    val summary: MealHistorySummaryDto? = null
+    val dailyMeals: List<MealHistory> = emptyList(),
+    val summary: MealHistorySummary? = null
 ) {
     val dailySpent: Double
         get() = dailyMeals.sumOf { it.nutrition.estimatedPrice }
@@ -73,11 +73,11 @@ class HomeTrackerViewModel(
 
     fun logMeal(
         token: String,
-        requestDto: CreateMealHistoryRequestDto,
-        onSuccess: (MealHistoryDto) -> Unit
+        input: MealHistoryInput,
+        onSuccess: (MealHistory) -> Unit
     ) {
         request {
-            val created = repository.createHistory(token, requestDto)
+            val created = repository.createHistory(token, input)
             val currentDate = _uiState.value.selectedDate
             val apiPeriod = mapPeriodToApi(_uiState.value.period)
             val summary = repository.summary(token, date = currentDate, period = apiPeriod)

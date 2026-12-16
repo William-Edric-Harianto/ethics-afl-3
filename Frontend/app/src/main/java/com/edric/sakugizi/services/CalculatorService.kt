@@ -1,8 +1,8 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.models.CalculateCustomRequestDto
-import com.edric.sakugizi.models.CalculateRecipeRequestDto
-import com.edric.sakugizi.models.CalculatorResultDto
+import com.edric.sakugizi.dtos.CalculateCustomRequestDto
+import com.edric.sakugizi.dtos.CalculateRecipeRequestDto
+import com.edric.sakugizi.dtos.CalculatorResultDto
 import retrofit2.http.Body
 import retrofit2.http.POST
 

@@ -1,12 +1,13 @@
 package com.edric.sakugizi.repositories
 
-import com.edric.sakugizi.models.CredentialsDto
-import com.edric.sakugizi.models.RegisterRequestDto
+import com.edric.sakugizi.dtos.CredentialsDto
+import com.edric.sakugizi.dtos.RegisterRequestDto
+import com.edric.sakugizi.models.AuthSession
 import com.edric.sakugizi.services.AuthService
 
 class AuthRepository(private val api: AuthService) {
-    suspend fun login(username: String, password: String) =
-        api.login(CredentialsDto(username = username.trim().lowercase(), password = password))
+    suspend fun login(username: String, password: String): AuthSession =
+        api.login(CredentialsDto(username = username.trim().lowercase(), password = password)).toModel()
 
     suspend fun register(
         username: String,
@@ -14,7 +15,7 @@ class AuthRepository(private val api: AuthService) {
         birthday: String,
         sex: String,
         budget: Long? = null
-    ) = api.register(
+    ): AuthSession = api.register(
         RegisterRequestDto(
             username = username.trim().lowercase(),
             password = password,
@@ -22,5 +23,5 @@ class AuthRepository(private val api: AuthService) {
             sex = sex.trim().uppercase(),
             budget = budget
         )
-    )
+    ).toModel()
 }

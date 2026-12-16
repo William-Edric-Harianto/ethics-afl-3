@@ -2,8 +2,7 @@ package com.edric.sakugizi.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.edric.sakugizi.models.ErrorDto
-import com.google.gson.Gson
+import com.edric.sakugizi.services.parseApiErrorMessage
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
@@ -64,11 +63,7 @@ abstract class RequestViewModel(private val onSessionExpired: (() -> Unit)? = nu
                 } else {
                     val message = when (e) {
                         is HttpException -> {
-                            val serverMessage = try {
-                                Gson().fromJson(e.response()?.errorBody()?.string(), ErrorDto::class.java)?.error
-                            } catch (_: Exception) {
-                                null
-                            }
+                            val serverMessage = parseApiErrorMessage(e.response()?.errorBody()?.string())
                             serverMessage ?: "Permintaan gagal (${e.code()})."
                         }
                         is IOException -> "Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi."

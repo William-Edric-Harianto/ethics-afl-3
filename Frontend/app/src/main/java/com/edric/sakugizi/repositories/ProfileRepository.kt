@@ -1,28 +1,33 @@
 package com.edric.sakugizi.repositories
 
-import com.edric.sakugizi.models.CreateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.UpdateUserRequestDto
+import com.edric.sakugizi.models.BodyCalibration
+import com.edric.sakugizi.models.BodyCalibrationInput
+import com.edric.sakugizi.models.BodyCalibrationUpdate
+import com.edric.sakugizi.models.UserProfile
+import com.edric.sakugizi.models.UserProfileUpdate
 import com.edric.sakugizi.services.ProfileService
 
 class ProfileRepository(private val api: ProfileService) {
-    suspend fun me(token: String) = api.me("Bearer $token")
+    suspend fun me(token: String): UserProfile =
+        api.me("Bearer $token").toModel()
 
-    suspend fun updateMe(token: String, request: UpdateUserRequestDto) =
-        api.updateMe("Bearer $token", request)
+    suspend fun updateMe(token: String, update: UserProfileUpdate): UserProfile =
+        api.updateMe("Bearer $token", update.toDto()).toModel()
 
-    suspend fun bodyCalibrations(token: String) = api.bodyCalibrations("Bearer $token")
+    suspend fun bodyCalibrations(token: String): List<BodyCalibration> =
+        api.bodyCalibrations("Bearer $token").map { it.toModel() }
 
-    suspend fun latestBodyCalibration(token: String) = api.latestBodyCalibration("Bearer $token")
+    suspend fun latestBodyCalibration(token: String): BodyCalibration =
+        api.latestBodyCalibration("Bearer $token").toModel()
 
-    suspend fun createBodyCalibration(token: String, request: CreateBodyCalibrationRequestDto) =
-        api.createBodyCalibration("Bearer $token", request)
+    suspend fun createBodyCalibration(token: String, input: BodyCalibrationInput): BodyCalibration =
+        api.createBodyCalibration("Bearer $token", input.toDto()).toModel()
 
     suspend fun updateBodyCalibration(
         token: String,
         id: String,
-        request: UpdateBodyCalibrationRequestDto
-    ) = api.updateBodyCalibration("Bearer $token", id, request)
+        update: BodyCalibrationUpdate
+    ): BodyCalibration = api.updateBodyCalibration("Bearer $token", id, update.toDto()).toModel()
 
     suspend fun deleteBodyCalibration(token: String, id: String) =
         api.deleteBodyCalibration("Bearer $token", id)

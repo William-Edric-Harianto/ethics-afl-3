@@ -1,14 +1,14 @@
 package com.edric.sakugizi.repositories
 
-import com.edric.sakugizi.models.CreateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.CreateCustomMealRequestDto
-import com.edric.sakugizi.models.CreateMealHistoryRequestDto
-import com.edric.sakugizi.models.GenerateMealPlanRequestDto
-import com.edric.sakugizi.models.IngredientLineRequestDto
+import com.edric.sakugizi.models.BodyCalibrationInput
+import com.edric.sakugizi.models.BodyCalibrationUpdate
+import com.edric.sakugizi.models.CustomMealInput
+import com.edric.sakugizi.models.GenerateMealPlanOptions
+import com.edric.sakugizi.models.IngredientLine
+import com.edric.sakugizi.models.MealHistoryInput
+import com.edric.sakugizi.models.PlannedMealUpdate
 import com.edric.sakugizi.models.SakuUnits
-import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
-import com.edric.sakugizi.models.UpdatePlannedMealRequestDto
-import com.edric.sakugizi.models.UpdateUserRequestDto
+import com.edric.sakugizi.models.UserProfileUpdate
 import com.edric.sakugizi.services.AuthService
 import com.edric.sakugizi.services.CalculatorService
 import com.edric.sakugizi.services.FridgeService
@@ -125,7 +125,7 @@ class SakuRepositoriesTest {
         server.enqueue(MockResponse().setBody(calcRes))
         calculatorRepository.calculateCustom(
             name = "Racikan",
-            items = listOf(IngredientLineRequestDto("i1", SakuUnits.GRAM, 100.0))
+            items = listOf(IngredientLine("i1", SakuUnits.GRAM, 100.0))
         )
         val customReq = server.takeRequest()
         assertEquals("/calculator/custom", customReq.path)
@@ -149,7 +149,7 @@ class SakuRepositoriesTest {
         assertEquals("/users/me", meReq.path)
 
         server.enqueue(MockResponse().setBody(userJson))
-        profileRepository.updateMe("tok", UpdateUserRequestDto(budget = 40000L))
+        profileRepository.updateMe("tok", UserProfileUpdate(budget = 40000L))
         val patchUser = server.takeRequest()
         assertEquals("PATCH", patchUser.method)
         val patchBody = JsonParser.parseString(patchUser.body.readUtf8()).asJsonObject
@@ -162,7 +162,7 @@ class SakuRepositoriesTest {
         server.enqueue(MockResponse().setResponseCode(201).setBody(calibrationJson))
         profileRepository.createBodyCalibration(
             "tok",
-            CreateBodyCalibrationRequestDto(160.0, 55.0, 1.55, "Pertahankan Berat Badan", 0)
+            BodyCalibrationInput(160.0, 55.0, 1.55, "Pertahankan Berat Badan", 0)
         )
         val createCalReq = server.takeRequest()
         assertEquals("/body-calibrations", createCalReq.path)
@@ -171,7 +171,7 @@ class SakuRepositoriesTest {
         assertFalse(createCalBody.has("sex"))
 
         server.enqueue(MockResponse().setBody(calibrationJson))
-        profileRepository.updateBodyCalibration("tok", "bc1", UpdateBodyCalibrationRequestDto(tdeeCalibration = 100))
+        profileRepository.updateBodyCalibration("tok", "bc1", BodyCalibrationUpdate(tdeeCalibration = 100))
         val patchCal = server.takeRequest()
         assertEquals("/body-calibrations/bc1", patchCal.path)
         val calBody = JsonParser.parseString(patchCal.body.readUtf8()).asJsonObject
@@ -233,9 +233,9 @@ class SakuRepositoriesTest {
         server.enqueue(MockResponse().setResponseCode(201).setBody(mealHistoryJson))
         mealRepository.createHistory(
             "tok",
-            CreateMealHistoryRequestDto(
+            MealHistoryInput(
                 mealSlotId = "s1",
-                customMeal = CreateCustomMealRequestDto("Omelet", listOf(IngredientLineRequestDto("i1", SakuUnits.GRAM, 100.0)))
+                customMeal = CustomMealInput("Omelet", listOf(IngredientLine("i1", SakuUnits.GRAM, 100.0)))
             )
         )
         val createMeal = server.takeRequest()
@@ -245,11 +245,11 @@ class SakuRepositoriesTest {
         assertFalse(createBody.has("recipeId"))
 
         server.enqueue(MockResponse().setResponseCode(201).setBody(mealPlanJson))
-        plannerRepository.generate("tok", GenerateMealPlanRequestDto(horizon = "ONE_DAY", useBudget = true, prioritizeFridge = true))
+        plannerRepository.generate("tok", GenerateMealPlanOptions(horizon = "ONE_DAY", useBudget = true, prioritizeFridge = true))
         assertEquals("/meal-plans/generate", server.takeRequest().path)
 
         server.enqueue(MockResponse().setBody(plannedMealJson))
-        plannerRepository.updatePlannedMeal("tok", "mp1", "pm1", UpdatePlannedMealRequestDto(recipeId = "r1", portionScaling = 1.2))
+        plannerRepository.updatePlannedMeal("tok", "mp1", "pm1", PlannedMealUpdate(recipeId = "r1", portionScaling = 1.2))
         assertEquals("/meal-plans/mp1/meals/pm1", server.takeRequest().path)
 
         server.enqueue(MockResponse().setBody("""{"plannedMeal":$plannedMealJson,"mealHistory":$mealHistoryJson}"""))

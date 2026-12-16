@@ -1,30 +1,31 @@
 package com.edric.sakugizi.repositories
 
-import com.edric.sakugizi.models.AddFridgeItemRequestDto
-import com.edric.sakugizi.models.FridgeEntryDto
-import com.edric.sakugizi.models.SubtractFridgeItemRequestDto
-import com.edric.sakugizi.models.UpdateFridgeItemRequestDto
+import com.edric.sakugizi.dtos.AddFridgeItemRequestDto
+import com.edric.sakugizi.dtos.SubtractFridgeItemRequestDto
+import com.edric.sakugizi.models.FridgeEntry
+import com.edric.sakugizi.models.FridgeEntryUpdate
+import com.edric.sakugizi.models.FridgeList
 import com.edric.sakugizi.services.FridgeService
 import retrofit2.HttpException
 
 class FridgeRepository(private val api: FridgeService) {
-    suspend fun list(token: String, search: String? = null) =
-        api.listFridge("Bearer $token", search?.trim()?.ifEmpty { null })
+    suspend fun list(token: String, search: String? = null): FridgeList =
+        api.listFridge("Bearer $token", search?.trim()?.ifEmpty { null }).toModel()
 
-    suspend fun get(token: String, id: String) =
-        api.getFridgeItem("Bearer $token", id)
+    suspend fun get(token: String, id: String): FridgeEntry =
+        api.getFridgeItem("Bearer $token", id).toModel()
 
-    suspend fun add(token: String, ingredientId: String, unit: String, quantity: Double) =
-        api.add("Bearer $token", AddFridgeItemRequestDto(ingredientId, unit, quantity))
+    suspend fun add(token: String, ingredientId: String, unit: String, quantity: Double): FridgeEntry =
+        api.add("Bearer $token", AddFridgeItemRequestDto(ingredientId, unit, quantity)).toModel()
 
-    suspend fun update(token: String, id: String, request: UpdateFridgeItemRequestDto) =
-        api.update("Bearer $token", id, request)
+    suspend fun update(token: String, id: String, update: FridgeEntryUpdate): FridgeEntry =
+        api.update("Bearer $token", id, update.toDto()).toModel()
 
     /**
      * Subtracts [amount] from a fridge entry.
-     * Returns the updated [FridgeEntryDto] (HTTP 200) or null if the entry was depleted and removed (HTTP 204).
+     * Returns the updated [FridgeEntry] (HTTP 200) or null if the entry was depleted and removed (HTTP 204).
      */
-    suspend fun subtract(token: String, id: String, amount: Double): FridgeEntryDto? {
+    suspend fun subtract(token: String, id: String, amount: Double): FridgeEntry? {
         val response = api.subtract("Bearer $token", id, SubtractFridgeItemRequestDto(amount))
         if (!response.isSuccessful) {
             throw HttpException(response)
@@ -32,7 +33,7 @@ class FridgeRepository(private val api: FridgeService) {
         if (response.code() == 204) {
             return null
         }
-        return response.body()
+        return response.body()?.toModel()
     }
 
     suspend fun delete(token: String, id: String) =

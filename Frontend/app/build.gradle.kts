@@ -65,7 +65,7 @@ dependencies {
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
     testImplementation("org.robolectric:robolectric:4.16.1")
-    implementation("androidx.navigation:navigation-compose:2.10.2")
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
     androidTestImplementation("com.squareup.okhttp3:okhttp:3.14.9")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3")
 }

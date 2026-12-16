@@ -1,6 +1,6 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.FridgeEntryDto
+import com.edric.sakugizi.models.FridgeEntry
 import com.edric.sakugizi.repositories.FridgeRepository
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.update
 
 data class FridgeUiState(
     val loadedSession: Int? = null,
-    val items: List<FridgeEntryDto> = emptyList(),
+    val items: List<FridgeEntry> = emptyList(),
     val totalItems: Int = 0,
     val totalEstimatedValue: Double = 0.0,
     val notice: String? = null
@@ -56,7 +56,7 @@ class FridgeViewModel(
         ingredientId: String,
         unit: String,
         quantity: Double,
-        onSuccess: (FridgeEntryDto) -> Unit
+        onSuccess: (FridgeEntry) -> Unit
     ) {
         request {
             val saved = repository.add(token, ingredientId, unit, quantity)
