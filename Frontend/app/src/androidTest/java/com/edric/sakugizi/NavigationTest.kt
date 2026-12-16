@@ -53,6 +53,8 @@ import com.edric.sakugizi.navigation.CalculatorDestination
 import com.edric.sakugizi.navigation.FridgeDestination
 import com.edric.sakugizi.navigation.HomeDestination
 import com.edric.sakugizi.navigation.LoginDestination
+import com.edric.sakugizi.navigation.PlannerDestination
+import com.edric.sakugizi.navigation.ProfileHubDestination
 import com.edric.sakugizi.repositories.AuthRepository
 import com.edric.sakugizi.repositories.CalculatorRepository
 import com.edric.sakugizi.repositories.FridgeRepository
@@ -129,6 +131,14 @@ class NavigationTest {
         compose.onNodeWithText("Minimal 6 karakter").performTextInput("secret123")
         click("Masuk")
         assertRoute(FridgeDestination::class)
+
+        // Switching tabs after login should navigate directly without prompting login gate again
+        click("Rencana")
+        assertRoute(PlannerDestination::class)
+        click("Profil")
+        assertRoute(ProfileHubDestination::class)
+        click("Beranda")
+        assertRoute(HomeDestination::class)
     }
 
     @Test

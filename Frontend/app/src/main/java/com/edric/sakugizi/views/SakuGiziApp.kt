@@ -160,12 +160,13 @@ fun SakuGiziApp(
     }
 
     fun navigateToRootTab(tab: MainTab) {
+        val activeDestination = navController.currentDestination
         val alreadyAtRoot = when (tab) {
-            MainTab.Beranda -> currentDestination?.hasRoute<HomeDestination>() == true
-            MainTab.Hitung -> currentDestination?.hasRoute<CalculatorDestination>() == true
-            MainTab.Rencana -> currentDestination?.hasRoute<PlannerDestination>() == true
-            MainTab.Kulkas -> currentDestination?.hasRoute<FridgeDestination>() == true
-            MainTab.Profil -> currentDestination?.hasRoute<ProfileHubDestination>() == true
+            MainTab.Beranda -> activeDestination?.hasRoute<HomeDestination>() == true
+            MainTab.Hitung -> activeDestination?.hasRoute<CalculatorDestination>() == true
+            MainTab.Rencana -> activeDestination?.hasRoute<PlannerDestination>() == true
+            MainTab.Kulkas -> activeDestination?.hasRoute<FridgeDestination>() == true
+            MainTab.Profil -> activeDestination?.hasRoute<ProfileHubDestination>() == true
         }
         if (alreadyAtRoot) return
 
@@ -183,7 +184,8 @@ fun SakuGiziApp(
     }
 
     fun handleTabClick(tab: MainTab) {
-        if (!loggedIn && tab != MainTab.Hitung) {
+        val isSignedIn = app.uiState.value.token != null
+        if (!isSignedIn && tab != MainTab.Hitung) {
             pendingAction = UiPendingAction.OpenTab(tab)
             showLoginGate = true
             return
@@ -249,7 +251,7 @@ fun SakuGiziApp(
             if (!isFullScreenLaunch) {
                 SakuBottomNavBar(
                     selectedTab = selectedTab,
-                    onSelectTab = ::handleTabClick
+                    onSelectTab = { handleTabClick(it) }
                 )
             }
         }
@@ -323,7 +325,7 @@ fun SakuGiziApp(
                                 navigateToRootTab(MainTab.Hitung)
                             }
                         },
-                        onSubmit = { authViewModel.login(::handleAuthSuccess) }
+                        onSubmit = { authViewModel.login { handleAuthSuccess() } }
                     )
                 }
 
@@ -343,7 +345,7 @@ fun SakuGiziApp(
                                 navigateToRootTab(MainTab.Hitung)
                             }
                         },
-                        onSubmit = { authViewModel.register(::handleAuthSuccess) }
+                        onSubmit = { authViewModel.register { handleAuthSuccess() } }
                     )
                 }
 
@@ -390,11 +392,12 @@ fun SakuGiziApp(
                             onSave = { slotName ->
                                 val req = calculatorViewModel.buildMealHistoryRequest(slotName)
                                 if (req != null) {
-                                    if (token == null) {
+                                    val activeToken = app.uiState.value.token
+                                    if (activeToken == null) {
                                         pendingAction = UiPendingAction.SaveMeal(req)
                                         showLoginGate = true
                                     } else {
-                                        homeViewModel.logMeal(token, req) {
+                                        homeViewModel.logMeal(activeToken, req) {
                                             notice = "Berhasil dicatat!"
                                             navigateToRootTab(MainTab.Beranda)
                                         }
@@ -484,7 +487,7 @@ fun SakuGiziApp(
                                     launchSingleTop = true
                                 }
                             },
-                            onLogout = ::handleLogout
+                            onLogout = { handleLogout() }
                         )
                     }
                 }
