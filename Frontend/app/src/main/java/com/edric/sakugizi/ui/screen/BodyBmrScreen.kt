@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,8 +41,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.edric.sakugizi.models.SakuDateUtils
-import com.edric.sakugizi.models.SakuNutritionUtils
+import com.edric.sakugizi.data.models.SakuDateUtils
+import com.edric.sakugizi.data.models.SakuNutritionUtils
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCanvasBg

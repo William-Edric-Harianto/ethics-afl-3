@@ -1,28 +1,39 @@
-package com.edric.sakugizi.dtos
+package com.edric.sakugizi.data.models
 
-data class MealSlotDto(
+object SakuUnits {
+    const val GRAM = "gram"
+    const val MILITER = "militer"
+    val ALL: List<String> = listOf(GRAM, MILITER)
+
+    fun fromShortLabel(shortLabel: String): String =
+        if (shortLabel.equals("ml", ignoreCase = true) || shortLabel.equals(MILITER, ignoreCase = true)) {
+            MILITER
+        } else {
+            GRAM
+        }
+}
+
+data class MealSlot(
     val id: String,
-    val name: String,
-    val createdAt: String = "",
-    val updatedAt: String = ""
+    val name: String
 )
 
-data class MacroEnergyShareDto(
+data class MacroEnergyShare(
     val carbsPercent: Int = 0,
     val proteinPercent: Int = 0,
     val fatPercent: Int = 0
 )
 
-data class NutritionSummaryDto(
+data class NutritionSummary(
     val calories: Int = 0,
     val protein: Double = 0.0,
     val carbs: Double = 0.0,
     val fat: Double = 0.0,
     val estimatedPrice: Double = 0.0,
-    val macroEnergyShare: MacroEnergyShareDto = MacroEnergyShareDto()
+    val macroEnergyShare: MacroEnergyShare = MacroEnergyShare()
 )
 
-data class IngredientDto(
+data class Ingredient(
     val id: String,
     val name: String,
     val price: Long,
@@ -32,23 +43,21 @@ data class IngredientDto(
     val carbs: Double,
     val grams: Double = 0.0,
     val milliliters: Double = 0.0,
-    val imagePath: String? = null,
-    val createdAt: String = "",
-    val updatedAt: String = ""
+    val imagePath: String? = null
 )
 
-data class IngredientLineRequestDto(
+data class IngredientLine(
     val ingredientId: String,
     val unit: String,
     val quantity: Double
 )
 
-data class RecipeIngredientDto(
+data class RecipeIngredient(
     val id: String,
     val quantity: Double,
     val unit: String,
     val ingredientId: String,
-    val ingredient: IngredientDto,
+    val ingredient: Ingredient,
     val calories: Double = 0.0,
     val protein: Double = 0.0,
     val carbs: Double = 0.0,
@@ -56,12 +65,10 @@ data class RecipeIngredientDto(
     val estimatedPrice: Double = 0.0
 )
 
-data class RecipeDto(
+data class Recipe(
     val id: String,
     val name: String,
     val imagePath: String? = null,
-    val ingredients: List<RecipeIngredientDto> = emptyList(),
-    val nutrition: NutritionSummaryDto = NutritionSummaryDto(),
-    val createdAt: String = "",
-    val updatedAt: String = ""
+    val ingredients: List<RecipeIngredient> = emptyList(),
+    val nutrition: NutritionSummary = NutritionSummary()
 )

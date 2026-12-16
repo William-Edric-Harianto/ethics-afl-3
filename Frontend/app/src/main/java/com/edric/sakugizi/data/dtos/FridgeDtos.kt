@@ -1,4 +1,4 @@
-package com.edric.sakugizi.dtos
+package com.edric.sakugizi.data.dtos
 
 data class FridgeEntryDto(
     val id: String,

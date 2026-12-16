@@ -1,10 +1,12 @@
-package com.edric.sakugizi.repositories
+package com.edric.sakugizi.data.repositories
 
-import com.edric.sakugizi.models.BodyCalibration
-import com.edric.sakugizi.models.BodyCalibrationInput
-import com.edric.sakugizi.models.BodyCalibrationUpdate
-import com.edric.sakugizi.models.UserProfile
-import com.edric.sakugizi.models.UserProfileUpdate
+import com.edric.sakugizi.data.remote.toDto
+import com.edric.sakugizi.data.remote.toModel
+import com.edric.sakugizi.data.models.BodyCalibration
+import com.edric.sakugizi.data.models.BodyCalibrationInput
+import com.edric.sakugizi.data.models.BodyCalibrationUpdate
+import com.edric.sakugizi.data.models.UserProfile
+import com.edric.sakugizi.data.models.UserProfileUpdate
 import com.edric.sakugizi.services.ProfileService
 
 class ProfileRepository(private val api: ProfileService) {

@@ -1,12 +1,14 @@
-package com.edric.sakugizi.repositories
+package com.edric.sakugizi.data.repositories
 
-import com.edric.sakugizi.dtos.EatPlannedMealRequestDto
-import com.edric.sakugizi.models.EatPlannedMealResult
-import com.edric.sakugizi.models.GenerateMealPlanOptions
-import com.edric.sakugizi.models.MealPlan
-import com.edric.sakugizi.models.MealPlanInput
-import com.edric.sakugizi.models.PlannedMeal
-import com.edric.sakugizi.models.PlannedMealUpdate
+import com.edric.sakugizi.data.dtos.EatPlannedMealRequestDto
+import com.edric.sakugizi.data.remote.toDto
+import com.edric.sakugizi.data.remote.toModel
+import com.edric.sakugizi.data.models.EatPlannedMealResult
+import com.edric.sakugizi.data.models.GenerateMealPlanOptions
+import com.edric.sakugizi.data.models.MealPlan
+import com.edric.sakugizi.data.models.MealPlanInput
+import com.edric.sakugizi.data.models.PlannedMeal
+import com.edric.sakugizi.data.models.PlannedMealUpdate
 import com.edric.sakugizi.services.PlannerService
 
 class PlannerRepository(private val api: PlannerService) {

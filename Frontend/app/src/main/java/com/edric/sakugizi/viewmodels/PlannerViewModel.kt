@@ -1,14 +1,14 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.EatPlannedMealResult
-import com.edric.sakugizi.models.GenerateMealPlanOptions
-import com.edric.sakugizi.models.MealPlan
-import com.edric.sakugizi.models.PlannedMeal
-import com.edric.sakugizi.models.PlannedMealUpdate
-import com.edric.sakugizi.models.Recipe
-import com.edric.sakugizi.models.SakuDateUtils
-import com.edric.sakugizi.models.SakuNutritionUtils
-import com.edric.sakugizi.repositories.PlannerRepository
+import com.edric.sakugizi.data.models.EatPlannedMealResult
+import com.edric.sakugizi.data.models.GenerateMealPlanOptions
+import com.edric.sakugizi.data.models.MealPlan
+import com.edric.sakugizi.data.models.PlannedMeal
+import com.edric.sakugizi.data.models.PlannedMealUpdate
+import com.edric.sakugizi.data.models.Recipe
+import com.edric.sakugizi.data.models.SakuDateUtils
+import com.edric.sakugizi.data.models.SakuNutritionUtils
+import com.edric.sakugizi.data.repositories.PlannerRepository
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow

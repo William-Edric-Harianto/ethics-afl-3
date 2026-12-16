@@ -13,7 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import com.edric.sakugizi.models.MealHistoryInput
+import com.edric.sakugizi.data.models.MealHistoryInput
 import com.edric.sakugizi.viewmodels.AppViewModel
 import com.edric.sakugizi.viewmodels.AuthViewModel
 import com.edric.sakugizi.viewmodels.CalculatorViewModel

@@ -20,9 +20,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.edric.sakugizi.models.MealHistory
-import com.edric.sakugizi.models.SakuDateUtils
-import com.edric.sakugizi.models.SakuNutritionUtils
+import com.edric.sakugizi.data.models.MealHistory
+import com.edric.sakugizi.data.models.SakuDateUtils
+import com.edric.sakugizi.data.models.SakuNutritionUtils
 import com.edric.sakugizi.ui.SakuFormatters
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCarbsBg

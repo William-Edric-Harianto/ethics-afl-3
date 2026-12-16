@@ -1,4 +1,4 @@
-package com.edric.sakugizi.models
+package com.edric.sakugizi.data.models
 
 data class MacroTargets(
     val goalKcal: Int = 1800,

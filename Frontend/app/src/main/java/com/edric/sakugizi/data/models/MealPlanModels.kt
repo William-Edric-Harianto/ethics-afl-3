@@ -1,6 +1,6 @@
-package com.edric.sakugizi.dtos
+package com.edric.sakugizi.data.models
 
-data class MissingIngredientDto(
+data class MissingIngredient(
     val ingredientId: String,
     val ingredientName: String,
     val unit: String,
@@ -9,7 +9,7 @@ data class MissingIngredientDto(
     val missingQuantity: Double
 )
 
-data class PlannedMealDto(
+data class PlannedMeal(
     val id: String,
     val mealPlanId: String,
     val recipeId: String,
@@ -17,25 +17,21 @@ data class PlannedMealDto(
     val date: String,
     val portionScaling: Double,
     val isEaten: Boolean,
-    val mealSlot: MealSlotDto,
-    val recipe: RecipeDto,
-    val nutrition: NutritionSummaryDto = NutritionSummaryDto(),
-    val missingIngredients: List<MissingIngredientDto> = emptyList(),
-    val createdAt: String = "",
-    val updatedAt: String = ""
+    val mealSlot: MealSlot,
+    val recipe: Recipe,
+    val nutrition: NutritionSummary = NutritionSummary(),
+    val missingIngredients: List<MissingIngredient> = emptyList()
 )
 
-data class MealPlanDto(
+data class MealPlan(
     val id: String,
     val userId: String,
-    val plannedMeals: List<PlannedMealDto> = emptyList(),
+    val plannedMeals: List<PlannedMeal> = emptyList(),
     val totalCalories: Int = 0,
-    val totalEstimatedPrice: Double = 0.0,
-    val createdAt: String = "",
-    val updatedAt: String = ""
+    val totalEstimatedPrice: Double = 0.0
 )
 
-data class PlannedMealInputDto(
+data class PlannedMealInput(
     val recipeId: String,
     val mealSlotId: String,
     val date: String,
@@ -43,11 +39,11 @@ data class PlannedMealInputDto(
     val isEaten: Boolean? = null
 )
 
-data class CreateMealPlanRequestDto(
-    val plannedMeals: List<PlannedMealInputDto>
+data class MealPlanInput(
+    val plannedMeals: List<PlannedMealInput>
 )
 
-data class GenerateMealPlanRequestDto(
+data class GenerateMealPlanOptions(
     val horizon: String,
     val days: Int? = null,
     val mealSlotId: String? = null,
@@ -57,7 +53,7 @@ data class GenerateMealPlanRequestDto(
     val dailyGoalKcal: Int? = null
 )
 
-data class UpdatePlannedMealRequestDto(
+data class PlannedMealUpdate(
     val recipeId: String? = null,
     val mealSlotId: String? = null,
     val date: String? = null,
@@ -65,12 +61,7 @@ data class UpdatePlannedMealRequestDto(
     val isEaten: Boolean? = null
 )
 
-data class EatPlannedMealRequestDto(
-    val deductFridge: Boolean? = null,
-    val eatenAt: String? = null
-)
-
-data class EatPlannedMealResponseDto(
-    val plannedMeal: PlannedMealDto,
-    val mealHistory: MealHistoryDto
+data class EatPlannedMealResult(
+    val plannedMeal: PlannedMeal,
+    val mealHistory: MealHistory
 )

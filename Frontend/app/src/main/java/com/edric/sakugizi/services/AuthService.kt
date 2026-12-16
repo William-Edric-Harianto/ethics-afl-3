@@ -1,8 +1,8 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.dtos.AuthResponseDto
-import com.edric.sakugizi.dtos.CredentialsDto
-import com.edric.sakugizi.dtos.RegisterRequestDto
+import com.edric.sakugizi.data.dtos.AuthResponseDto
+import com.edric.sakugizi.data.dtos.CredentialsDto
+import com.edric.sakugizi.data.dtos.RegisterRequestDto
 import retrofit2.http.Body
 import retrofit2.http.POST
 

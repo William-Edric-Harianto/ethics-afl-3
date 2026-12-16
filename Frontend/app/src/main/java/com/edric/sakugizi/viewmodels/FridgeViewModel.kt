@@ -1,7 +1,7 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.models.FridgeEntry
-import com.edric.sakugizi.repositories.FridgeRepository
+import com.edric.sakugizi.data.models.FridgeEntry
+import com.edric.sakugizi.data.repositories.FridgeRepository
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow

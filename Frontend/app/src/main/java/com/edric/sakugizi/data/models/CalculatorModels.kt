@@ -1,4 +1,4 @@
-package com.edric.sakugizi.models
+package com.edric.sakugizi.data.models
 
 data class CalculatorItem(
     val ingredientId: String,

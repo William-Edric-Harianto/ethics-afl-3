@@ -1,4 +1,4 @@
-package com.edric.sakugizi.dtos
+package com.edric.sakugizi.data.dtos
 
 data class MacroTargetsDto(
     val goalKcal: Int = 1800,

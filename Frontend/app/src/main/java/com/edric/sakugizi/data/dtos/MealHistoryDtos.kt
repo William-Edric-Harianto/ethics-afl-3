@@ -1,46 +1,50 @@
-package com.edric.sakugizi.models
+package com.edric.sakugizi.data.dtos
 
-data class CustomMeal(
+data class CustomMealDto(
     val id: String,
     val name: String,
-    val ingredients: List<RecipeIngredient> = emptyList(),
-    val nutrition: NutritionSummary = NutritionSummary()
+    val ingredients: List<RecipeIngredientDto> = emptyList(),
+    val nutrition: NutritionSummaryDto = NutritionSummaryDto(),
+    val createdAt: String = "",
+    val updatedAt: String = ""
 )
 
-data class CustomMealInput(
+data class CreateCustomMealRequestDto(
     val name: String,
-    val ingredients: List<IngredientLine>
+    val ingredients: List<IngredientLineRequestDto>
 )
 
-data class MealHistory(
+data class MealHistoryDto(
     val id: String,
     val userId: String,
     val eatenAt: String,
     val mealSlotId: String,
-    val mealSlot: MealSlot,
+    val mealSlot: MealSlotDto,
     val recipeId: String? = null,
     val customMealId: String? = null,
-    val recipe: Recipe? = null,
-    val customMeal: CustomMeal? = null,
-    val nutrition: NutritionSummary = NutritionSummary()
+    val recipe: RecipeDto? = null,
+    val customMeal: CustomMealDto? = null,
+    val nutrition: NutritionSummaryDto = NutritionSummaryDto(),
+    val createdAt: String = "",
+    val updatedAt: String = ""
 )
 
-data class MealHistoryInput(
+data class CreateMealHistoryRequestDto(
     val mealSlotId: String,
     val eatenAt: String? = null,
     val recipeId: String? = null,
     val customMealId: String? = null,
-    val customMeal: CustomMealInput? = null
+    val customMeal: CreateCustomMealRequestDto? = null
 )
 
-data class MealHistoryUpdate(
+data class UpdateMealHistoryRequestDto(
     val mealSlotId: String? = null,
     val eatenAt: String? = null,
     val recipeId: String? = null,
     val customMealId: String? = null
 )
 
-data class DailyNutritionPoint(
+data class DailyNutritionPointDto(
     val date: String,
     val calories: Int = 0,
     val protein: Double = 0.0,
@@ -49,7 +53,7 @@ data class DailyNutritionPoint(
     val mealCount: Int = 0
 )
 
-data class MealHistorySummary(
+data class MealHistorySummaryDto(
     val period: String = "daily",
     val startDate: String = "",
     val endDate: String = "",
@@ -62,6 +66,6 @@ data class MealHistorySummary(
     val totalProtein: Double = 0.0,
     val totalCarbs: Double = 0.0,
     val totalFat: Double = 0.0,
-    val targets: MacroTargets = MacroTargets(),
-    val dailyBreakdown: List<DailyNutritionPoint> = emptyList()
+    val targets: MacroTargetsDto = MacroTargetsDto(),
+    val dailyBreakdown: List<DailyNutritionPointDto> = emptyList()
 )
