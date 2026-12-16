@@ -113,9 +113,10 @@ object SakuFormatters {
 
     fun formatNumber(value: Int): String = formatNumber(value.toLong())
 
-    fun formatRupiah(value: Long): String = "Rp${formatNumber(value)}"
-    fun formatRupiah(value: Int): String = "Rp${formatNumber(value.toLong())}"
-    fun formatRupiah(value: Double): String = "Rp${formatNumber(value.roundToLong())}"
+    fun formatRupiah(value: Long): String =
+        if (value < 0L) "-Rp${formatNumber(-value)}" else "Rp${formatNumber(value)}"
+    fun formatRupiah(value: Int): String = formatRupiah(value.toLong())
+    fun formatRupiah(value: Double): String = formatRupiah(value.roundToLong())
 
     fun formatDoubleClean(value: Double): String {
         val rounded = (value * 10.0).roundToInt() / 10.0

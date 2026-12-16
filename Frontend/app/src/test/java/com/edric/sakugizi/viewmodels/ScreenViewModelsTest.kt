@@ -54,6 +54,7 @@ import com.edric.sakugizi.services.MealService
 import com.edric.sakugizi.services.PlannerService
 import com.edric.sakugizi.services.ProfileService
 import com.edric.sakugizi.services.ReferenceService
+import com.edric.sakugizi.ui.SakuFormatters
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -294,12 +295,52 @@ class ScreenViewModelsTest {
         assertTrue(planner.uiState.value.plans.first().plannedMeals.first().isEaten)
     }
 
+    @Test
+    fun `regression checks for budget settings load, account calibration refresh, portion cap, and rupiah format`() {
+        // Negative rupiah places minus sign before Rp
+        assertEquals("-Rp15.000", SakuFormatters.formatRupiah(-15000L))
+        assertEquals("Rp0", SakuFormatters.formatRupiah(0L))
+
+        // Calculator enforces backend portionScaling <= 100 limit in porsi mode
+        val calc = CalculatorViewModel(app.referenceRepository, app.calculatorRepository)
+        calc.loadCatalog()
+        val recipe = calc.uiState.value.recipes.first()
+        calc.selectRecipe(recipe)
+        calc.setQuantityText("150")
+        var called = false
+        calc.calculateSelectedRecipe(recipe) { called = true }
+        assertFalse(called)
+        assertNotNull(calc.requestState.value.error)
+
+        // loadBudgetSettings loads both profile and period spending without cancelling /users/me
+        val profile = ProfileViewModel(app.profileRepository, app.mealRepository) {}
+        profile.loadBudgetSettings("tok", 1, "Mingguan")
+        assertEquals("rani_sehat", profile.uiState.value.user?.username)
+        assertEquals("Mingguan", profile.uiState.value.budgetPeriod)
+        assertEquals(7145.0, profile.uiState.value.periodSpent, 0.01)
+
+        // saveAccount refreshes existing body calibration when birthday or sex changes
+        profile.saveBodyBmr("tok", "Perempuan", "2004-05-10", 55.0, 160.0)
+        assertEquals(0, api.updateBodyCalibrationCalls)
+        profile.saveAccount(
+            token = "tok",
+            newUsername = "rani_sehat",
+            newPassword = null,
+            newBirthday = "2002-01-15",
+            newSexLabel = "Laki-laki"
+        ) {}
+        assertEquals(1, api.updateBodyCalibrationCalls)
+        assertEquals("2002-01-15", profile.uiState.value.user?.birthday)
+        assertEquals("MALE", profile.uiState.value.user?.sex)
+    }
+
     private class FakeSakuApi :
         AuthService, ReferenceService, CalculatorService,
         ProfileService, FridgeService, MealService, PlannerService {
 
         var unauthorized = false
         var lastRegisterRequest: RegisterRequestDto? = null
+        var updateBodyCalibrationCalls = 0
         val fridgeGates = mutableMapOf<String, CompletableDeferred<Unit>>()
         val cancelledTokens = mutableSetOf<String>()
 
@@ -431,6 +472,7 @@ class ScreenViewModelsTest {
             request: UpdateBodyCalibrationRequestDto
         ): BodyCalibrationDto {
             checkAuth()
+            updateBodyCalibrationCalls += 1
             val base = requireNotNull(currentUser.latestCalibration)
             val updated = base.copy(
                 height = request.height ?: base.height,

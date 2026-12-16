@@ -215,7 +215,7 @@ fun CalculatorScreen(
                         onClick = {
                             calculatorViewModel.selectRecipe(recipe)
                             scope.launch {
-                                listState.animateScrollToItem(filteredRecipes.size + 3)
+                                listState.animateScrollToItem(filteredRecipes.size + 4)
                             }
                         },
                         shape = RoundedCornerShape(20.dp),
@@ -294,8 +294,9 @@ fun CalculatorScreen(
                         ?.let { SakuNutritionUtils.unitShortLabel(it) } ?: "g"
                     val qtyVal = state.quantityText.toDoubleOrNull() ?: 0.0
                     val minVal = if (state.measure == "porsi") 0.5 else 1.0
+                    val maxVal = if (state.measure == "porsi") 100.0 else 10000.0
                     val step = if (state.measure == "porsi") 0.5 else 10.0
-                    val isQtyValid = qtyVal > 0.0 && qtyVal <= 10000.0 && !requestState.loading
+                    val isQtyValid = qtyVal > 0.0 && qtyVal <= maxVal && !requestState.loading
 
                     Spacer(Modifier.height(4.dp))
                     SakuCard(contentPadding = PaddingValues(20.dp)) {
@@ -339,9 +340,9 @@ fun CalculatorScreen(
                             )
                             SakuSecondaryButton(
                                 text = "+",
-                                enabled = qtyVal < 10000.0,
+                                enabled = qtyVal < maxVal,
                                 onClick = {
-                                    val next = min(10000.0, qtyVal + step)
+                                    val next = min(maxVal, qtyVal + step)
                                     calculatorViewModel.setQuantityText(SakuFormatters.formatDoubleClean(next))
                                 },
                                 modifier = Modifier.widthIn(min = 48.dp)
@@ -362,9 +363,12 @@ fun CalculatorScreen(
         } else {
             // S07 & S08 — Racik Bahan
             item {
-                val filteredIngredients = state.ingredients.filter {
-                    state.ingredientInput.isBlank() ||
-                        it.name.contains(state.ingredientInput.trim(), ignoreCase = true)
+                val filteredIngredients = remember(state.ingredients, state.ingredientInput) {
+                    val query = state.ingredientInput.trim()
+                    state.ingredients.asSequence()
+                        .filter { query.isEmpty() || it.name.contains(query, ignoreCase = true) }
+                        .take(30)
+                        .toList()
                 }
 
                 SakuCard(contentPadding = PaddingValues(20.dp)) {

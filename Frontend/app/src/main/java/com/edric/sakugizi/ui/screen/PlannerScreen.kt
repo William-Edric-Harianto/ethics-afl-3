@@ -29,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -111,7 +110,7 @@ fun PlannerScreen(
     val totalCost = visibleMeals.sumOf { it.nutrition.estimatedPrice }
     val divisor = if (state.activeHorizon == "1 Kali Makan") 3.0 else 1.0
     val targetKcalBound = (profileState.goalKcal / divisor).roundToInt()
-    val targetBudgetBound = ((if (profileState.dailyBudget > 0L) profileState.dailyBudget else 40000L) / divisor)
+    val targetBudgetBound = ((if (profileState.dailyBudget > 0L) profileState.dailyBudget else 50000L) / divisor)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),

@@ -73,10 +73,10 @@ fun BudgetSettingsScreen(
     val state by profileViewModel.uiState.collectAsStateWithLifecycle()
     val requestState by profileViewModel.requestState.collectAsStateWithLifecycle()
 
-    var period by remember(state.budgetPeriod) { mutableStateOf(state.budgetPeriod) }
-    val initialDays = SakuFormatters.periodDays[state.budgetPeriod] ?: 1
-    var nominalText by remember(state.user?.budget, state.budgetPeriod) {
-        val v = state.dailyBudget * initialDays
+    var period by remember(sessionVersion) { mutableStateOf(state.budgetPeriod) }
+    var nominalText by remember(sessionVersion, state.user?.budget) {
+        val currentDays = SakuFormatters.periodDays[period] ?: 1
+        val v = state.dailyBudget * currentDays
         mutableStateOf(if (v > 0L) v.toString() else "")
     }
     var showDeleteConfirm by remember { mutableStateOf(false) }
@@ -84,8 +84,7 @@ fun BudgetSettingsScreen(
     LaunchedEffect(token, sessionVersion) {
         profileViewModel.clearError()
         profileViewModel.clearNotice()
-        profileViewModel.load(token, sessionVersion)
-        profileViewModel.loadPeriodSpending(token, period)
+        profileViewModel.loadBudgetSettings(token, sessionVersion, period)
     }
 
     val days = SakuFormatters.periodDays[period] ?: 1
@@ -210,7 +209,7 @@ fun BudgetSettingsScreen(
             Spacer(Modifier.height(16.dp))
             SakuPrimaryButton(
                 text = "Simpan Anggaran",
-                enabled = nominalVal in 1L..99_999_999L && !requestState.loading,
+                enabled = nominalVal in 1L..99_999_999L && dailyBudget.roundToLong() >= 1L && !requestState.loading,
                 onClick = {
                     val roundedDaily = dailyBudget.roundToLong()
                     profileViewModel.saveBudget(token, roundedDaily, period)

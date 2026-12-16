@@ -24,8 +24,10 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -84,7 +86,7 @@ private val onboardingSlides = listOf(
 )
 
 /**
- * S02, S03, S04 â€” Onboarding 3-Slide Tour with HorizontalPager.
+ * S02, S03, S04 — Onboarding 3-Slide Tour with HorizontalPager.
  */
 @Composable
 fun OnboardingScreen(
@@ -171,7 +173,9 @@ fun OnboardingScreen(
             ) { page ->
                 val slide = onboardingSlides[page]
                 Column(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -284,7 +288,7 @@ fun OnboardingScreen(
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true, name = "S02-S04 â€” Onboarding")
+@Preview(showBackground = true, showSystemUi = true, name = "S02-S04 — Onboarding")
 @Composable
 private fun OnboardingScreenPreview() {
     SakuGiziTheme {
