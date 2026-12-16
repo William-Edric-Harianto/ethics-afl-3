@@ -9,7 +9,6 @@ export const recipeInclude = {
   recipeIngredients: {
     include: {
       ingredient: true,
-      unit: true,
     },
     orderBy: [{ createdAt: 'asc' as const }, { id: 'asc' as const }],
   },
@@ -40,7 +39,7 @@ export const recipeService = {
           create: input.ingredients.map(function toLine(item) {
             return {
               ingredientId: item.ingredientId,
-              unitId: item.unitId,
+              unit: item.unit,
               quantity: item.quantity,
             };
           }),
@@ -73,7 +72,7 @@ export const recipeService = {
                 create: input.ingredients.map(function toLine(item) {
                   return {
                     ingredientId: item.ingredientId,
-                    unitId: item.unitId,
+                    unit: item.unit,
                     quantity: item.quantity,
                   };
                 }),

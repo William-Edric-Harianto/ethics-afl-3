@@ -12,15 +12,22 @@ enum Sex {
   FEMALE
 }
 
+enum Unit {
+  gram
+  militer
+}
+
 model User {
   id               String            @id @default(uuid()) @db.Uuid @map("user_id")
   username         String            @unique
   passwordHash     String            @map("password")
-  budget           Decimal           @default(50000) @db.Decimal(10, 2)
+  budget           BigInt            @default(50000)
+  birthday         DateTime          @db.Date
+  sex              Sex
   createdAt        DateTime          @default(now()) @map("created_at")
   updatedAt        DateTime          @default(now()) @updatedAt @map("updated_at")
   bodyCalibrations BodyCalibration[]
-  fridges          Fridge[]
+  fridgeItems      FridgeItem[]
   mealPlans        MealPlan[]
   mealHistories    MealHistory[]
 
@@ -29,10 +36,8 @@ model User {
 
 model BodyCalibration {
   id            String   @id @default(uuid()) @db.Uuid @map("body_calibration_id")
-  age           Int
   height        Float
   weight        Float
-  sex           Sex
   activityLevel Float    @map("activity_level")
   tdeeEstimate  Float    @map("tdee_estimate")
   tdeeActual    Float    @map("tdee_actual")
@@ -48,21 +53,10 @@ model BodyCalibration {
   @@map("body_calibration")
 }
 
-model Unit {
-  id                String             @id @default(uuid()) @db.Uuid @map("unit_id")
-  name              String             @unique
-  createdAt         DateTime           @default(now()) @map("created_at")
-  updatedAt         DateTime           @default(now()) @updatedAt @map("updated_at")
-  fridgeItems       FridgeItem[]
-  recipeIngredients RecipeIngredient[]
-
-  @@map("unit")
-}
-
 model Ingredient {
   id                String             @id @default(uuid()) @db.Uuid @map("ingredient_id")
   name              String             @unique
-  price             Decimal            @db.Decimal(10, 2)
+  price             BigInt
   protein           Float
   calorie           Float
   fat               Float
@@ -81,31 +75,17 @@ model Ingredient {
 model FridgeItem {
   id           String     @id @default(uuid()) @db.Uuid @map("fridge_item_id")
   quantity     Float
-  unitId       String     @db.Uuid @map("unit_id")
+  unit         Unit
   ingredientId String     @db.Uuid @map("ingredient_id")
-  createdAt    DateTime   @default(now()) @map("created_at")
-  updatedAt    DateTime   @default(now()) @updatedAt @map("updated_at")
-  unit         Unit       @relation(fields: [unitId], references: [id])
-  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
-  fridges      Fridge[]
-
-  @@index([unitId])
-  @@index([ingredientId])
-  @@map("fridge_item")
-}
-
-model Fridge {
-  id           String     @id @default(uuid()) @db.Uuid @map("fridge_id")
-  fridgeItemId String     @db.Uuid @map("fridge_item_id")
   userId       String     @db.Uuid @map("user_id")
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @default(now()) @updatedAt @map("updated_at")
-  fridgeItem   FridgeItem @relation(fields: [fridgeItemId], references: [id], onDelete: Cascade)
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
   user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
-  @@index([fridgeItemId])
-  @@map("fridge")
+  @@index([ingredientId])
+  @@map("fridge_item")
 }
 
 model Recipe {
@@ -135,18 +115,16 @@ model CustomMeal {
 model RecipeIngredient {
   id           String      @id @default(uuid()) @db.Uuid @map("recipe_ingredient_id")
   quantity     Float
-  unitId       String      @db.Uuid @map("unit_id")
+  unit         Unit
   ingredientId String      @db.Uuid @map("ingredient_id")
   recipeId     String?     @db.Uuid @map("recipe_id")
   customMealId String?     @db.Uuid @map("custom_meal_id")
   createdAt    DateTime    @default(now()) @map("created_at")
   updatedAt    DateTime    @default(now()) @updatedAt @map("updated_at")
-  unit         Unit        @relation(fields: [unitId], references: [id])
   ingredient   Ingredient  @relation(fields: [ingredientId], references: [id])
   recipe       Recipe?     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
   customMeal   CustomMeal? @relation(fields: [customMealId], references: [id], onDelete: Cascade)
 
-  @@index([unitId])
   @@index([ingredientId])
   @@index([recipeId])
   @@index([customMealId])

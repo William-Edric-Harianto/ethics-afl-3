@@ -1,11 +1,14 @@
-import { BodyCalibration, User } from '@prisma/client';
-import { decimalToNumber } from '../utils/params';
+import { BodyCalibration, Sex, User } from '@prisma/client';
+import { bigIntToNumber, calculateAge, formatDateOnlyUtc } from '../utils/params';
 import { BodyCalibrationResponse, toBodyCalibrationResponse } from './body-calibration.response';
 
 export interface UserResponse {
   id: string;
   username: string;
   budget: number;
+  birthday: string;
+  sex: Sex;
+  age: number;
   latestCalibration: BodyCalibrationResponse | null;
   createdAt: Date;
   updatedAt: Date;
@@ -20,7 +23,10 @@ export function toUserResponse(
   return {
     id: user.id,
     username: user.username,
-    budget: decimalToNumber(user.budget),
+    budget: bigIntToNumber(user.budget),
+    birthday: formatDateOnlyUtc(user.birthday),
+    sex: user.sex,
+    age: calculateAge(user.birthday),
     latestCalibration: latest,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,

@@ -19,7 +19,12 @@ test('password hashing verifies all bytes and upgrades legacy hashes', async fun
   }) as unknown as typeof prisma.user.updateMany;
 
   for (const password of ['x'.repeat(72) + 'original', '🔑'.repeat(100), 'a'.repeat(10000)]) {
-    await authService.register(user.username, password);
+    await authService.register({
+      username: user.username,
+      password,
+      birthday: '2003-05-15',
+      sex: 'FEMALE',
+    });
     assert.ok(user.passwordHash.startsWith('sha256:$2'));
     assert.ok(await authService.login(user.username, password));
     assert.equal(await authService.login(user.username, password + 'different'), null);

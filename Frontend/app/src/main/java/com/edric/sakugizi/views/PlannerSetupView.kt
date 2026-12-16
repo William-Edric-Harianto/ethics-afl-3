@@ -276,7 +276,7 @@ fun PlannerSetupView(
                     )
                 }
                 Text(
-                    text = if (profileState.dailyBudget > 0.0) {
+                    text = if (profileState.dailyBudget > 0L) {
                         "Maks. ${SakuFormatters.formatRupiah(profileState.dailyBudget)}/hari"
                     } else {
                         "Belum diatur · Acuan Rp50.000/hari"

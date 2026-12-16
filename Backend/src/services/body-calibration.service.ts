@@ -6,6 +6,7 @@ import {
   calculateTdeeActual,
   calculateTdeeEstimate,
 } from '../utils/nutrition';
+import { calculateAge } from '../utils/params';
 import type {
   createBodyCalibration,
   updateBodyCalibration,
@@ -27,10 +28,19 @@ export const bodyCalibrationService = {
   get(userId: string, id: string) {
     return prisma.bodyCalibration.findFirst({ where: { id, userId } });
   },
-  create(userId: string, input: z.infer<typeof createBodyCalibration>) {
+  async create(userId: string, input: z.infer<typeof createBodyCalibration>) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { birthday: true, sex: true },
+    });
+    if (!user) {
+      throw new HttpError(404, 'User not found');
+    }
+
+    const age = calculateAge(user.birthday);
     const bmrEstimate = calculateBmr({
-      sex: input.sex,
-      age: input.age,
+      sex: user.sex,
+      age,
       weight: input.weight,
       height: input.height,
     });
@@ -41,10 +51,8 @@ export const bodyCalibrationService = {
 
     return prisma.bodyCalibration.create({
       data: {
-        age: input.age,
         height: input.height,
         weight: input.weight,
-        sex: input.sex,
         activityLevel: input.activityLevel,
         bmrEstimate,
         tdeeEstimate,
@@ -56,19 +64,24 @@ export const bodyCalibrationService = {
     });
   },
   async update(userId: string, id: string, input: z.infer<typeof updateBodyCalibration>) {
-    const existing = await prisma.bodyCalibration.findFirst({ where: { id, userId } });
+    const [existing, user] = await Promise.all([
+      prisma.bodyCalibration.findFirst({ where: { id, userId } }),
+      prisma.user.findUnique({ where: { id: userId }, select: { birthday: true, sex: true } }),
+    ]);
     if (!existing) {
       throw new HttpError(404, 'Body calibration not found');
     }
+    if (!user) {
+      throw new HttpError(404, 'User not found');
+    }
 
-    const age = input.age ?? existing.age;
+    const age = calculateAge(user.birthday);
     const height = input.height ?? existing.height;
     const weight = input.weight ?? existing.weight;
-    const sex = input.sex ?? existing.sex;
     const activityLevel = input.activityLevel ?? existing.activityLevel;
     const targetGoal = input.targetGoal ?? existing.targetGoal;
 
-    const bmrEstimate = calculateBmr({ sex, age, weight, height });
+    const bmrEstimate = calculateBmr({ sex: user.sex, age, weight, height });
     const tdeeEstimate = calculateTdeeEstimate(bmrEstimate, activityLevel);
 
     let tdeeActual: number;
@@ -84,10 +97,8 @@ export const bodyCalibrationService = {
     return prisma.bodyCalibration.update({
       where: { id: existing.id },
       data: {
-        age,
         height,
         weight,
-        sex,
         activityLevel,
         bmrEstimate,
         tdeeEstimate,

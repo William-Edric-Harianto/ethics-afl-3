@@ -11,9 +11,8 @@ export async function register(req: Request, res: Response, next: NextFunction) 
   if (!input.success) {
     return res.status(400).json({ error: z.prettifyError(input.error) } satisfies ErrorResponse);
   }
-  const { username, password, budget } = input.data;
   try {
-    const user = await authService.register(username, password, budget);
+    const user = await authService.register(input.data);
     return res.status(201).json({ accessToken: authService.token(user.id) } satisfies AuthResponse);
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {

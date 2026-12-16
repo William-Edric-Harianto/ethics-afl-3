@@ -9,6 +9,7 @@ import {
   calculateCustomInput,
   calculateRecipeInput,
 } from './validations/calculator.validation';
+import { sexSchema, unitSchema } from './validations/common.validation';
 import { createCustomMeal, updateCustomMeal } from './validations/custom-meal.validation';
 import {
   addFridgeItem,
@@ -34,12 +35,7 @@ import { updateUser } from './validations/user.validation';
 const authResponse = z.object({ accessToken: z.string() }).meta({ id: 'AuthResponse' });
 const errorResponse = z.object({ error: z.string() }).meta({ id: 'ErrorResponse' });
 
-const unitResponse = z.object({
-  id: z.uuid(),
-  name: z.string(),
-  createdAt: z.iso.datetime(),
-  updatedAt: z.iso.datetime(),
-}).meta({ id: 'Unit' });
+const unitResponse = unitSchema.meta({ id: 'Unit' });
 
 const mealSlotResponse = z.object({
   id: z.uuid(),
@@ -72,10 +68,8 @@ const nutritionSummaryResponse = z.object({
 
 const bodyCalibrationResponse = z.object({
   id: z.uuid(),
-  age: z.number().int(),
   height: z.number(),
   weight: z.number(),
-  sex: z.enum(['MALE', 'FEMALE']),
   activityLevel: z.number(),
   tdeeEstimate: z.number(),
   tdeeActual: z.number(),
@@ -92,7 +86,10 @@ const bodyCalibrationResponse = z.object({
 const userResponse = z.object({
   id: z.uuid(),
   username: z.string(),
-  budget: z.number(),
+  budget: z.number().int(),
+  birthday: z.string(),
+  sex: sexSchema,
+  age: z.number().int(),
   latestCalibration: bodyCalibrationResponse.nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
@@ -101,7 +98,7 @@ const userResponse = z.object({
 const ingredientResponse = z.object({
   id: z.uuid(),
   name: z.string(),
-  price: z.number(),
+  price: z.number().int(),
   protein: z.number(),
   calorie: z.number(),
   fat: z.number(),
@@ -115,12 +112,10 @@ const ingredientResponse = z.object({
 
 const fridgeEntryResponse = z.object({
   id: z.uuid(),
-  fridgeItemId: z.uuid(),
   userId: z.uuid(),
   quantity: z.number(),
-  unitId: z.uuid(),
-  ingredientId: z.uuid(),
   unit: unitResponse,
+  ingredientId: z.uuid(),
   ingredient: ingredientResponse,
   estimatedPrice: z.number(),
   createdAt: z.iso.datetime(),
@@ -136,9 +131,8 @@ const fridgeListResponse = z.object({
 const recipeIngredientResponse = z.object({
   id: z.uuid(),
   quantity: z.number(),
-  unitId: z.uuid(),
-  ingredientId: z.uuid(),
   unit: unitResponse,
+  ingredientId: z.uuid(),
   ingredient: ingredientResponse,
   calories: z.number(),
   protein: z.number(),
@@ -169,8 +163,7 @@ const customMealResponse = z.object({
 const calculatorItemResponse = z.object({
   ingredientId: z.uuid(),
   ingredientName: z.string(),
-  unitId: z.uuid(),
-  unitName: z.string(),
+  unit: unitResponse,
   quantity: z.number(),
   calories: z.number(),
   protein: z.number(),
@@ -228,8 +221,7 @@ const mealHistorySummaryResponse = z.object({
 const missingIngredientResponse = z.object({
   ingredientId: z.uuid(),
   ingredientName: z.string(),
-  unitId: z.uuid(),
-  unitName: z.string(),
+  unit: unitResponse,
   requiredQuantity: z.number(),
   availableQuantity: z.number(),
   missingQuantity: z.number(),
@@ -352,7 +344,7 @@ export const openApiDocument = createDocument({
       },
       patch: {
         tags: ['Users'],
-        summary: 'Update username, password, or daily budget',
+        summary: 'Update username, password, daily budget, birthday, or sex',
         security: secured,
         requestBody: body(updateUser),
         responses: {
@@ -416,7 +408,7 @@ export const openApiDocument = createDocument({
       },
       post: {
         tags: ['Body Calibrations'],
-        summary: 'Create a body calibration record (computes Mifflin-St Jeor BMR and TDEE)',
+        summary: 'Create a body calibration record (computes Mifflin-St Jeor BMR and TDEE from user birthday and sex)',
         security: secured,
         requestBody: body(createBodyCalibration),
         responses: {

@@ -31,12 +31,11 @@ export const calculatorService = {
 
     const items = recipe.recipeIngredients.map(function computeItem(line) {
       const scaledQty = roundOne(line.quantity * portionScaling);
-      const computed = calculateLineNutrition(line.ingredient, line.unit.name, scaledQty);
+      const computed = calculateLineNutrition(line.ingredient, line.unit, scaledQty);
       return {
         ingredientId: line.ingredientId,
         ingredientName: line.ingredient.name,
-        unitId: line.unitId,
-        unitName: line.unit.name,
+        unit: line.unit,
         quantity: scaledQty,
         ...computed,
       };
@@ -52,12 +51,11 @@ export const calculatorService = {
   async calculateCustom(input: z.infer<typeof calculateCustomInput>): Promise<CalculatorResultResponse> {
     const resolved = await resolveAndValidateIngredientLines(input.items);
     const items = resolved.map(function computeItem(line) {
-      const computed = calculateLineNutrition(line.ingredient, line.unit.name, line.quantity);
+      const computed = calculateLineNutrition(line.ingredient, line.unit, line.quantity);
       return {
         ingredientId: line.ingredientId,
         ingredientName: line.ingredient.name,
-        unitId: line.unitId,
-        unitName: line.unit.name,
+        unit: line.unit,
         quantity: line.quantity,
         ...computed,
       };

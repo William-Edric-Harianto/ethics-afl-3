@@ -9,7 +9,7 @@ import com.edric.sakugizi.models.MealSlotDto
 import com.edric.sakugizi.models.RecipeDto
 import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.models.SakuNutritionUtils
-import com.edric.sakugizi.models.UnitDto
+import com.edric.sakugizi.models.SakuUnits
 import com.edric.sakugizi.repositories.CalculatorRepository
 import com.edric.sakugizi.repositories.ReferenceRepository
 import java.util.UUID
@@ -25,13 +25,13 @@ import kotlinx.coroutines.flow.update
 data class BasketIngredientLine(
     val id: String = UUID.randomUUID().toString(),
     val ingredient: IngredientDto,
-    val unit: UnitDto,
+    val unit: String,
     val quantity: Double
 )
 
 data class CalculatorUiState(
     val catalogLoaded: Boolean = false,
-    val units: List<UnitDto> = emptyList(),
+    val units: List<String> = SakuUnits.ALL,
     val mealSlots: List<MealSlotDto> = emptyList(),
     val ingredients: List<IngredientDto> = emptyList(),
     val recipes: List<RecipeDto> = emptyList(),
@@ -76,7 +76,7 @@ class CalculatorViewModel(
             _uiState.update {
                 it.copy(
                     catalogLoaded = true,
-                    units = units,
+                    units = units.ifEmpty { SakuUnits.ALL },
                     mealSlots = mealSlots,
                     ingredients = ingredients,
                     recipes = recipes
@@ -167,8 +167,8 @@ class CalculatorViewModel(
             it.name.equals(state.ingredientInput.trim(), ignoreCase = true)
         }
         val parsedQty = state.weightText.toDoubleOrNull() ?: 0.0
-        val unitDto = findUnitByShortLabel(state.units, state.selectedUnitShort)
-        if (matched == null || parsedQty <= 0.0 || parsedQty > 10000.0 || unitDto == null || !SakuNutritionUtils.isUnitCompatible(matched, unitDto.name)) {
+        val unitName = resolveUnit(state.units, state.selectedUnitShort)
+        if (matched == null || parsedQty <= 0.0 || parsedQty > 10000.0 || !SakuNutritionUtils.isUnitCompatible(matched, unitName)) {
             _uiState.update {
                 it.copy(validationError = "Pilih bahan dari daftar dan gunakan satuan yang sesuai, ya.")
             }
@@ -176,7 +176,7 @@ class CalculatorViewModel(
         }
         val line = BasketIngredientLine(
             ingredient = matched,
-            unit = unitDto,
+            unit = unitName,
             quantity = parsedQty
         )
         _uiState.update {
@@ -198,7 +198,7 @@ class CalculatorViewModel(
             it.copy(
                 ingredientInput = line.ingredient.name,
                 weightText = qtyStr,
-                selectedUnitShort = SakuNutritionUtils.unitShortLabel(line.unit.name),
+                selectedUnitShort = SakuNutritionUtils.unitShortLabel(line.unit),
                 basket = it.basket.filterNot { item -> item.id == line.id },
                 validationError = null
             )
@@ -217,7 +217,7 @@ class CalculatorViewModel(
             return
         }
         val isPortion = state.measure == "porsi"
-        val unitLabel = recipe.ingredients.firstOrNull()?.unit?.name
+        val unitLabel = recipe.ingredients.firstOrNull()?.unit
             ?.let { SakuNutritionUtils.unitShortLabel(it) } ?: "g"
         val baseTotal = recipe.ingredients.sumOf { it.quantity }.takeIf { it > 0.0 } ?: 100.0
         val amountLabel = if (isPortion) {
@@ -255,15 +255,15 @@ class CalculatorViewModel(
         val requestLines = state.basket.map {
             IngredientLineRequestDto(
                 ingredientId = it.ingredient.id,
-                unitId = it.unit.id,
+                unit = it.unit,
                 quantity = it.quantity
             )
         }
         val grams = state.basket
-            .filter { SakuNutritionUtils.unitShortLabel(it.unit.name) == "g" }
+            .filter { SakuNutritionUtils.unitShortLabel(it.unit) == "g" }
             .sumOf { it.quantity }
         val ml = state.basket
-            .filter { SakuNutritionUtils.unitShortLabel(it.unit.name) == "ml" }
+            .filter { SakuNutritionUtils.unitShortLabel(it.unit) == "ml" }
             .sumOf { it.quantity }
         val amountLabel = listOfNotNull(
             if (grams > 0.0) "${formatClean(grams)} g" else null,
@@ -308,7 +308,7 @@ class CalculatorViewModel(
             val lines = calc.items.map {
                 IngredientLineRequestDto(
                     ingredientId = it.ingredientId,
-                    unitId = it.unitId,
+                    unit = it.unit,
                     quantity = it.quantity
                 )
             }
@@ -336,14 +336,9 @@ class CalculatorViewModel(
         }
     }
 
-    fun findUnitByShortLabel(units: List<UnitDto>, shortLabel: String): UnitDto? {
-        val target = if (shortLabel.equals("ml", ignoreCase = true) || shortLabel.equals("militer", ignoreCase = true)) {
-            "militer"
-        } else {
-            "gram"
-        }
-        return units.find { it.name.equals(target, ignoreCase = true) }
-            ?: units.firstOrNull()
+    fun resolveUnit(units: List<String>, shortLabel: String): String {
+        val target = SakuUnits.fromShortLabel(shortLabel)
+        return units.find { it.equals(target, ignoreCase = true) } ?: target
     }
 
     fun findMealSlotId(slotName: String): String? {
@@ -367,7 +362,7 @@ class CalculatorViewModel(
     }
 
     private data class CatalogBundle(
-        val units: List<UnitDto>,
+        val units: List<String>,
         val mealSlots: List<MealSlotDto>,
         val ingredients: List<IngredientDto>,
         val recipes: List<RecipeDto>

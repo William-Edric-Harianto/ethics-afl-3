@@ -121,7 +121,7 @@ export const mealHistoryService = {
             create: inlineCustomMeal.ingredients.map(function toLine(item) {
               return {
                 ingredientId: item.ingredientId,
-                unitId: item.unitId,
+                unit: item.unit,
                 quantity: item.quantity,
               };
             }),

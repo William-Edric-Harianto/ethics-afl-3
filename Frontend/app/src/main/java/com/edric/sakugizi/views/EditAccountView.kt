@@ -31,13 +31,15 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.edric.sakugizi.models.SakuDateUtils
+import com.edric.sakugizi.models.SakuNutritionUtils
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 import com.edric.sakugizi.viewmodels.ProfileViewModel
 
 /**
- * S27 — Profil: Ubah Profil (Account & Nickname Editor).
+ * S27 — Profil: Ubah Profil (Account, Nickname, Birthday & Sex Editor).
  */
 @Composable
 fun EditAccountView(
@@ -62,12 +64,18 @@ fun EditAccountView(
         mutableStateOf(displayName?.takeIf { it.isNotBlank() } ?: user?.username ?: "")
     }
     var username by remember(user?.username) { mutableStateOf(user?.username ?: "") }
+    var birthday by remember(user?.birthday) { mutableStateOf(user?.birthday ?: "") }
+    var sex by remember(user?.sex) {
+        mutableStateOf(user?.sex?.let { SakuNutritionUtils.sexApiToLabel(it) } ?: "")
+    }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
 
     val usernameRegex = remember { Regex("^[a-zA-Z0-9_]{3,50}$") }
+    val birthdayValid = birthday.isBlank() || SakuDateUtils.isValidBirthday(birthday)
     val isValid = nickname.trim().isNotEmpty() &&
         usernameRegex.matches(username.trim()) &&
+        birthdayValid &&
         (password.isEmpty() || password.length >= 6) &&
         !requestState.loading
 
@@ -91,7 +99,7 @@ fun EditAccountView(
         Spacer(Modifier.height(16.dp))
         SakuPageTitle(
             title = "Biar makin akrab",
-            description = "Nama panggilanmu membuat sapaan Saku lebih hangat."
+            description = "Nama panggilan, tanggal lahir, dan profilmu membantu Saku menghitung gizi dengan tepat."
         )
 
         Spacer(Modifier.height(18.dp))
@@ -123,6 +131,27 @@ fun EditAccountView(
                 value = username,
                 onValueChange = { username = it },
                 placeholder = "cth: rani_sehat"
+            )
+
+            Spacer(Modifier.height(18.dp))
+            SakuBirthdayField(
+                value = birthday,
+                onValueChange = { birthday = it }
+            )
+
+            Spacer(Modifier.height(18.dp))
+            Text(
+                text = "Jenis Kelamin",
+                fontFamily = SakuBodyFontFamily,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                color = SakuPrimaryText
+            )
+            Spacer(Modifier.height(8.dp))
+            SakuSexSelector(
+                selected = sex,
+                onSelect = { sex = it },
+                compact = true
             )
 
             Spacer(Modifier.height(18.dp))
@@ -171,7 +200,9 @@ fun EditAccountView(
                     profileViewModel.saveAccount(
                         token = token,
                         newUsername = trimmedUser,
-                        newPassword = nextPass
+                        newPassword = nextPass,
+                        newBirthday = birthday.trim().ifEmpty { null },
+                        newSexLabel = sex.ifBlank { null }
                     ) {
                         onUpdateDisplayName(trimmedName)
                         password = ""

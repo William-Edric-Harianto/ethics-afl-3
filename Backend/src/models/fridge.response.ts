@@ -1,24 +1,18 @@
-import { Fridge, FridgeItem, Ingredient, Unit } from '@prisma/client';
+import { FridgeItem, Ingredient, Unit } from '@prisma/client';
 import { calculateLineNutrition } from '../utils/nutrition';
 import { roundTwo } from '../utils/params';
 import { IngredientResponse, toIngredientResponse } from './ingredient.response';
-import { toUnitResponse, UnitResponse } from './unit.response';
 
-export type FridgeWithRelations = Fridge & {
-  fridgeItem: FridgeItem & {
-    ingredient: Ingredient;
-    unit: Unit;
-  };
+export type FridgeItemWithRelations = FridgeItem & {
+  ingredient: Ingredient;
 };
 
 export interface FridgeEntryResponse {
   id: string;
-  fridgeItemId: string;
   userId: string;
   quantity: number;
-  unitId: string;
+  unit: Unit;
   ingredientId: string;
-  unit: UnitResponse;
   ingredient: IngredientResponse;
   estimatedPrice: number;
   createdAt: Date;
@@ -31,29 +25,26 @@ export interface FridgeListResponse {
   totalEstimatedValue: number;
 }
 
-export function toFridgeEntryResponse(fridge: FridgeWithRelations): FridgeEntryResponse {
-  const { fridgeItem } = fridge;
+export function toFridgeEntryResponse(fridgeItem: FridgeItemWithRelations): FridgeEntryResponse {
   const computed = calculateLineNutrition(
     fridgeItem.ingredient,
-    fridgeItem.unit.name,
+    fridgeItem.unit,
     fridgeItem.quantity,
   );
   return {
-    id: fridge.id,
-    fridgeItemId: fridge.fridgeItemId,
-    userId: fridge.userId,
+    id: fridgeItem.id,
+    userId: fridgeItem.userId,
     quantity: fridgeItem.quantity,
-    unitId: fridgeItem.unitId,
+    unit: fridgeItem.unit,
     ingredientId: fridgeItem.ingredientId,
-    unit: toUnitResponse(fridgeItem.unit),
     ingredient: toIngredientResponse(fridgeItem.ingredient),
     estimatedPrice: computed.estimatedPrice,
-    createdAt: fridge.createdAt,
-    updatedAt: fridge.updatedAt,
+    createdAt: fridgeItem.createdAt,
+    updatedAt: fridgeItem.updatedAt,
   };
 }
 
-export function toFridgeListResponse(entries: FridgeWithRelations[]): FridgeListResponse {
+export function toFridgeListResponse(entries: FridgeItemWithRelations[]): FridgeListResponse {
   const items = entries.map(toFridgeEntryResponse);
   const totalEstimatedValue = roundTwo(
     items.reduce(function sumPrice(acc, item) {

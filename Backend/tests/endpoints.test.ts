@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
-import { Prisma } from '@prisma/client';
+import { Sex } from '@prisma/client';
 import app from '../src/app';
+import { UNIT, UNITS } from '../src/constants/enums';
 import { HttpError } from '../src/errors/http-error';
 import { authService } from '../src/services/auth.service';
 import { bodyCalibrationService } from '../src/services/body-calibration.service';
@@ -14,18 +15,16 @@ import { mealHistoryService } from '../src/services/meal-history.service';
 import { mealPlanService } from '../src/services/meal-plan.service';
 import { mealSlotService } from '../src/services/meal-slot.service';
 import { recipeService } from '../src/services/recipe.service';
-import { unitService } from '../src/services/unit.service';
 import { userService } from '../src/services/user.service';
+import { parseDateOnlyUtc } from '../src/utils/params';
 
 process.env.JWT_SECRET = 'test-secret';
 
 const userId = '11111111-1111-4111-8111-111111111111';
-const unitGramId = '22222222-2222-4222-8222-222222222222';
 const slotSarapanId = '33333333-3333-4333-8333-333333333333';
 const ingredientId = '44444444-4444-4444-8444-444444444444';
 const recipeId = '55555555-5555-4555-8555-555555555555';
 const customMealId = '66666666-6666-4666-8666-666666666666';
-const fridgeId = '77777777-7777-4777-8777-777777777777';
 const fridgeItemId = '88888888-8888-4888-8888-888888888888';
 const calibrationId = '99999999-9999-4999-8999-999999999999';
 const planId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -36,12 +35,11 @@ const recipeIngId = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
 const now = new Date('2026-12-09T07:30:00.000Z');
 const authorization = `Bearer ${authService.token(userId)}`;
 
-const sampleUnit = { id: unitGramId, name: 'gram', createdAt: now, updatedAt: now };
 const sampleSlot = { id: slotSarapanId, name: 'Sarapan', createdAt: now, updatedAt: now };
 const sampleIngredient = {
   id: ingredientId,
   name: 'Dada ayam',
-  price: new Prisma.Decimal(5500),
+  price: 5500n,
   protein: 31,
   calorie: 165,
   fat: 4,
@@ -55,13 +53,12 @@ const sampleIngredient = {
 const sampleRecipeLine = {
   id: recipeIngId,
   quantity: 100,
-  unitId: unitGramId,
+  unit: UNIT.GRAM,
   ingredientId,
   recipeId,
   customMealId: null,
   createdAt: now,
   updatedAt: now,
-  unit: sampleUnit,
   ingredient: sampleIngredient,
 };
 const sampleRecipe = {
@@ -81,9 +78,6 @@ const sampleCustomMeal = {
 };
 
 test('public reference, ingredient, recipe, and calculator endpoints work without authentication', async function testPublicEndpoints(t) {
-  t.mock.method(unitService, 'list', async function list() {
-    return [sampleUnit];
-  });
   t.mock.method(mealSlotService, 'list', async function list() {
     return [sampleSlot];
   });
@@ -100,8 +94,7 @@ test('public reference, ingredient, recipe, and calculator endpoints work withou
       items: [{
         ingredientId,
         ingredientName: 'Dada ayam',
-        unitId: unitGramId,
-        unitName: 'gram',
+        unit: UNIT.GRAM,
         quantity: 200,
         calories: 330,
         protein: 62,
@@ -122,7 +115,7 @@ test('public reference, ingredient, recipe, and calculator endpoints work withou
 
   const unitsRes = await request(app).get('/units');
   assert.equal(unitsRes.status, 200);
-  assert.equal(unitsRes.body[0].name, 'gram');
+  assert.deepEqual(unitsRes.body, [...UNITS]);
 
   const slotsRes = await request(app).get('/meal-slots');
   assert.equal(slotsRes.status, 200);
@@ -135,25 +128,24 @@ test('public reference, ingredient, recipe, and calculator endpoints work withou
   const recRes = await request(app).get('/recipes');
   assert.equal(recRes.status, 200);
   assert.equal(recRes.body[0].nutrition.calories, 165);
+  assert.equal(recRes.body[0].ingredients[0].unit, 'gram');
 
   const calcRes = await request(app).post('/calculator/custom').send({
-    items: [{ ingredientId, unitId: unitGramId, quantity: 200 }],
+    items: [{ ingredientId, unit: 'gram', quantity: 200 }],
   });
   assert.equal(calcRes.status, 200);
   assert.equal(calcRes.body.nutrition.calories, 330);
 
   // Mutations on ingredients and recipes still require auth
   assert.equal((await request(app).post('/ingredients').send({ name: 'Test', price: 100, protein: 1, calorie: 10, fat: 0, carbs: 1, grams: 100 })).status, 401);
-  assert.equal((await request(app).post('/recipes').send({ name: 'Test', ingredients: [{ ingredientId, unitId: unitGramId, quantity: 100 }] })).status, 401);
+  assert.equal((await request(app).post('/recipes').send({ name: 'Test', ingredients: [{ ingredientId, unit: 'gram', quantity: 100 }] })).status, 401);
 });
 
 test('user profile and body calibration endpoints return computed metrics and validate inputs', async function testProfileAndCalibration(t) {
   const calibration = {
     id: calibrationId,
-    age: 21,
     height: 162,
     weight: 55,
-    sex: 'FEMALE' as const,
     activityLevel: 1.55,
     bmrEstimate: 1297,
     tdeeEstimate: 2010,
@@ -170,18 +162,25 @@ test('user profile and body calibration endpoints return computed metrics and va
       id: userId,
       username: 'nadia_sehat',
       passwordHash: 'secret-should-not-leak',
-      budget: new Prisma.Decimal(50000),
+      budget: 50000n,
+      birthday: parseDateOnlyUtc('2005-05-10'),
+      sex: 'FEMALE' as Sex,
       createdAt: now,
       updatedAt: now,
       bodyCalibrations: [calibration],
     };
   });
-  t.mock.method(userService, 'updateProfile', async function updateProfile(_uid: string, data: { username?: string; budget?: number }) {
+  t.mock.method(userService, 'updateProfile', async function updateProfile(
+    _uid: string,
+    data: { username?: string; budget?: number; birthday?: string; sex?: Sex },
+  ) {
     return {
       id: userId,
       username: data.username ?? 'nadia_sehat',
       passwordHash: 'secret-should-not-leak',
-      budget: new Prisma.Decimal(data.budget ?? 50000),
+      budget: BigInt(data.budget ?? 50000),
+      birthday: data.birthday ? parseDateOnlyUtc(data.birthday) : parseDateOnlyUtc('2005-05-10'),
+      sex: data.sex ?? ('FEMALE' as Sex),
       createdAt: now,
       updatedAt: now,
       bodyCalibrations: [calibration],
@@ -198,18 +197,24 @@ test('user profile and body calibration endpoints return computed metrics and va
   assert.equal(profileRes.status, 200);
   assert.equal(profileRes.body.username, 'nadia_sehat');
   assert.equal(profileRes.body.budget, 50000);
+  assert.equal(profileRes.body.birthday, '2005-05-10');
+  assert.equal(profileRes.body.sex, 'FEMALE');
   assert.equal(profileRes.body.passwordHash, undefined);
   assert.equal(profileRes.body.latestCalibration.suggestedGoalKcal, 1560);
 
-  const patchProfile = await request(app).patch('/users/me').set('Authorization', authorization).send({ budget: 35000 });
+  const patchProfile = await request(app).patch('/users/me').set('Authorization', authorization).send({
+    budget: 35000,
+    birthday: '2004-03-15',
+    sex: 'MALE',
+  });
   assert.equal(patchProfile.status, 200);
   assert.equal(patchProfile.body.budget, 35000);
+  assert.equal(patchProfile.body.birthday, '2004-03-15');
+  assert.equal(patchProfile.body.sex, 'MALE');
 
   const createdCal = await request(app).post('/body-calibrations').set('Authorization', authorization).send({
-    age: 21,
     height: 162,
     weight: 55,
-    sex: 'FEMALE',
     activityLevel: 1.55,
     targetGoal: 'Turun Berat Badan',
     tdeeCalibration: 50,
@@ -218,12 +223,18 @@ test('user profile and body calibration endpoints return computed metrics and va
   assert.equal(createdCal.body.bmrEstimate, 1297);
   assert.equal(createdCal.body.macroTargets.carbsGrams, 195);
 
-  // Out-of-range age rejected
+  // Out-of-range height or removed fields (age/sex) rejected
   assert.equal((await request(app).post('/body-calibrations').set('Authorization', authorization).send({
-    age: 12,
+    height: 50,
+    weight: 55,
+    activityLevel: 1.55,
+    targetGoal: 'Turun Berat Badan',
+  })).status, 400);
+  assert.equal((await request(app).post('/body-calibrations').set('Authorization', authorization).send({
+    age: 21,
+    sex: 'FEMALE',
     height: 162,
     weight: 55,
-    sex: 'FEMALE',
     activityLevel: 1.55,
     targetGoal: 'Turun Berat Badan',
   })).status, 400);
@@ -233,21 +244,14 @@ test('user profile and body calibration endpoints return computed metrics and va
 
 test('fridge endpoints calculate valuation, subtract stock, and clear fridge', async function testFridgeEndpoints(t) {
   const entry = {
-    id: fridgeId,
-    fridgeItemId,
+    id: fridgeItemId,
     userId,
+    quantity: 500,
+    unit: UNIT.GRAM,
+    ingredientId,
     createdAt: now,
     updatedAt: now,
-    fridgeItem: {
-      id: fridgeItemId,
-      quantity: 500,
-      unitId: unitGramId,
-      ingredientId,
-      createdAt: now,
-      updatedAt: now,
-      unit: sampleUnit,
-      ingredient: sampleIngredient,
-    },
+    ingredient: sampleIngredient,
   };
 
   t.mock.method(fridgeService, 'list', async function list() {
@@ -262,7 +266,7 @@ test('fridge endpoints calculate valuation, subtract stock, and clear fridge', a
     }
     return {
       ...entry,
-      fridgeItem: { ...entry.fridgeItem, quantity: 500 - amount },
+      quantity: 500 - amount,
     };
   });
   t.mock.method(fridgeService, 'clearAll', async function clearAll() {});
@@ -271,20 +275,28 @@ test('fridge endpoints calculate valuation, subtract stock, and clear fridge', a
   assert.equal(listRes.status, 200);
   assert.equal(listRes.body.totalItems, 1);
   assert.equal(listRes.body.totalEstimatedValue, 27500);
+  assert.equal(listRes.body.items[0].unit, 'gram');
 
   const addRes = await request(app).post('/fridge').set('Authorization', authorization).send({
     ingredientId,
-    unitId: unitGramId,
+    unit: 'gram',
     quantity: 500,
   });
   assert.equal(addRes.status, 201);
   assert.equal(addRes.body.estimatedPrice, 27500);
 
-  const partialSub = await request(app).post(`/fridge/${fridgeId}/subtract`).set('Authorization', authorization).send({ amount: 100 });
+  // Invalid unit rejected
+  assert.equal((await request(app).post('/fridge').set('Authorization', authorization).send({
+    ingredientId,
+    unit: 'kilogram',
+    quantity: 500,
+  })).status, 400);
+
+  const partialSub = await request(app).post(`/fridge/${fridgeItemId}/subtract`).set('Authorization', authorization).send({ amount: 100 });
   assert.equal(partialSub.status, 200);
   assert.equal(partialSub.body.quantity, 400);
 
-  const fullSub = await request(app).post(`/fridge/${fridgeId}/subtract`).set('Authorization', authorization).send({ amount: 500 });
+  const fullSub = await request(app).post(`/fridge/${fridgeItemId}/subtract`).set('Authorization', authorization).send({ amount: 500 });
   assert.equal(fullSub.status, 204);
 
   assert.equal((await request(app).delete('/fridge').set('Authorization', authorization)).status, 204);
@@ -334,7 +346,7 @@ test('custom meals, meal history, and meal plan eat flow validate input and enfo
     return historyEntry;
   });
   t.mock.method(fridgeService, 'getAvailabilityMap', async function getMap() {
-    return new Map([[`${ingredientId}:${unitGramId}`, 500]]);
+    return new Map([[`${ingredientId}:${UNIT.GRAM}`, 500]]);
   });
   t.mock.method(mealPlanService, 'generate', async function generate() {
     return mealPlan;
@@ -351,7 +363,7 @@ test('custom meals, meal history, and meal plan eat flow validate input and enfo
 
   const cmRes = await request(app).post('/custom-meals').set('Authorization', authorization).send({
     name: 'Omelet Ayam',
-    ingredients: [{ ingredientId, unitId: unitGramId, quantity: 100 }],
+    ingredients: [{ ingredientId, unit: 'gram', quantity: 100 }],
   });
   assert.equal(cmRes.status, 201);
   assert.equal(cmRes.body.nutrition.calories, 165);
@@ -361,7 +373,7 @@ test('custom meals, meal history, and meal plan eat flow validate input and enfo
     mealSlotId: slotSarapanId,
     customMeal: {
       name: 'Omelet Ayam',
-      ingredients: [{ ingredientId, unitId: unitGramId, quantity: 100 }],
+      ingredients: [{ ingredientId, unit: 'gram', quantity: 100 }],
     },
   });
   assert.equal(logRes.status, 201);

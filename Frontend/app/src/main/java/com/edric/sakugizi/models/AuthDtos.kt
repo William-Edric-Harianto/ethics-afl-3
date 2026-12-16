@@ -8,7 +8,9 @@ data class CredentialsDto(
 data class RegisterRequestDto(
     val username: String,
     val password: String,
-    val budget: Double? = null
+    val birthday: String,
+    val sex: String,
+    val budget: Long? = null
 )
 
 data class AuthResponseDto(

@@ -440,7 +440,7 @@ fun HomeTrackerView(
                         }
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = if (dailyBudget > 0.0) {
+                            text = if (dailyBudget > 0L) {
                                 SakuFormatters.formatRupiah(dailyBudget - daySpent)
                             } else {
                                 "Belum diatur"
@@ -651,8 +651,8 @@ private fun MealHistoryEntryRow(
     val timeLabel = SakuDateUtils.extractTimeHHmm(entry.eatenAt)
     val totalAmountLabel = remember(entry) {
         val ingredients = entry.recipe?.ingredients ?: entry.customMeal?.ingredients.orEmpty()
-        val grams = ingredients.filter { SakuNutritionUtils.unitShortLabel(it.unit.name) == "g" }.sumOf { it.quantity }
-        val ml = ingredients.filter { SakuNutritionUtils.unitShortLabel(it.unit.name) == "ml" }.sumOf { it.quantity }
+        val grams = ingredients.filter { SakuNutritionUtils.unitShortLabel(it.unit) == "g" }.sumOf { it.quantity }
+        val ml = ingredients.filter { SakuNutritionUtils.unitShortLabel(it.unit) == "ml" }.sumOf { it.quantity }
         val parts = listOfNotNull(
             if (grams > 0.0) "${SakuFormatters.formatDoubleClean(grams)} g" else null,
             if (ml > 0.0) "${SakuFormatters.formatDoubleClean(ml)} ml" else null

@@ -1,17 +1,8 @@
-import { Unit } from '@prisma/client';
+import { UnitValue } from '../constants/enums';
 
-export interface UnitResponse {
-  id: string;
-  name: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+export { UNIT, UNITS } from '../constants/enums';
+export type UnitResponse = UnitValue;
 
-export function toUnitResponse(unit: Unit): UnitResponse {
-  return {
-    id: unit.id,
-    name: unit.name,
-    createdAt: unit.createdAt,
-    updatedAt: unit.updatedAt,
-  };
+export function toUnitResponse(unit: UnitValue): UnitResponse {
+  return unit;
 }

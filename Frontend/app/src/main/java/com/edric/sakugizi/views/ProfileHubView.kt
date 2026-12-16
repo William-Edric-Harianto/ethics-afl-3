@@ -112,7 +112,7 @@ fun ProfileHubView(
     val nutritionRows = listOf(
         ProfileMenuRowData(
             title = "Anggaran Makan",
-            desc = if (state.dailyBudget > 0.0) {
+            desc = if (state.dailyBudget > 0L) {
                 "${SakuFormatters.formatRupiah(state.dailyBudget)} / hari"
             } else {
                 "Belum diatur · Boleh diisi nanti"
@@ -125,7 +125,8 @@ fun ProfileHubView(
         ProfileMenuRowData(
             title = "Data Tubuh & BMR",
             desc = calibration?.let {
-                "${SakuFormatters.formatDoubleClean(it.weight)} kg · ${SakuFormatters.formatDoubleClean(it.height)} cm · ${it.age} thn"
+                val agePart = user?.age?.takeIf { age -> age > 0 }?.let { age -> " · $age thn" } ?: ""
+                "${SakuFormatters.formatDoubleClean(it.weight)} kg · ${SakuFormatters.formatDoubleClean(it.height)} cm$agePart"
             } ?: "Kenali kebutuhan energi dasarmu",
             icon = "heart",
             bg = SakuCaloriePeachBg,

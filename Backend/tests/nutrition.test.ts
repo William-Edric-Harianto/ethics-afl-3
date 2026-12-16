@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { UNIT } from '../src/constants/enums';
 import {
   calculateBmr,
   calculateGoalKcal,
@@ -11,8 +12,13 @@ import {
   computeMealPlanFactor,
   summarizeLines,
 } from '../src/utils/nutrition';
+import { calculateAge, parseDateOnlyUtc } from '../src/utils/params';
 
-test('BMR, TDEE, Goal Kcal, and Macro Targets match SakuGizi UI documentation formulas', function testMetabolicFormulas() {
+test('BMR, TDEE, Goal Kcal, Age, and Macro Targets match SakuGizi UI documentation formulas', function testMetabolicFormulas() {
+  // Age calculation handles birthdays before and after reference date
+  assert.equal(calculateAge(parseDateOnlyUtc('2005-05-10'), parseDateOnlyUtc('2026-12-16')), 21);
+  assert.equal(calculateAge(parseDateOnlyUtc('2005-12-20'), parseDateOnlyUtc('2026-12-16')), 20);
+
   // Matches S24-S26 screenshots: Female, 21y, 55 kg, 162 cm -> BMR 1297
   const bmr = calculateBmr({ sex: 'FEMALE', age: 21, weight: 55, height: 162 });
   assert.equal(bmr, 1297);
@@ -47,19 +53,19 @@ test('macro energy share and recipe line scaling compute accurately', function t
   const share = calculateMacroEnergyShare(15, 27, 13);
   assert.deepEqual(share, { carbsPercent: 21, proteinPercent: 38, fatPercent: 41 });
 
-  const rice = { price: 1600, calorie: 360, carbs: 79, protein: 7, fat: 1, grams: 100, milliliters: 0 };
-  const chicken = { price: 5500, calorie: 165, carbs: 0, protein: 31, fat: 4, grams: 100, milliliters: 0 };
-  const spinach = { price: 1500, calorie: 23, carbs: 4, protein: 3, fat: 0.4, grams: 100, milliliters: 0 };
+  const rice = { price: 1600n, calorie: 360, carbs: 79, protein: 7, fat: 1, grams: 100, milliliters: 0 };
+  const chicken = { price: 5500n, calorie: 165, carbs: 0, protein: 31, fat: 4, grams: 100, milliliters: 0 };
+  const spinach = { price: 1500n, calorie: 23, carbs: 4, protein: 3, fat: 0.4, grams: 100, milliliters: 0 };
 
-  const line = calculateLineNutrition(chicken, 'gram', 120);
+  const line = calculateLineNutrition(chicken, UNIT.GRAM, 120);
   assert.equal(line.calories, 198);
   assert.equal(line.protein, 37.2);
   assert.equal(line.estimatedPrice, 6600);
 
   const summary = summarizeLines([
-    { ingredient: rice, unit: { name: 'gram' }, quantity: 100 },
-    { ingredient: chicken, unit: { name: 'gram' }, quantity: 120 },
-    { ingredient: spinach, unit: { name: 'gram' }, quantity: 100 },
+    { ingredient: rice, unit: UNIT.GRAM, quantity: 100 },
+    { ingredient: chicken, unit: UNIT.GRAM, quantity: 120 },
+    { ingredient: spinach, unit: UNIT.GRAM, quantity: 100 },
   ]);
   assert.equal(summary.calories, 581);
   assert.equal(summary.estimatedPrice, 9700);

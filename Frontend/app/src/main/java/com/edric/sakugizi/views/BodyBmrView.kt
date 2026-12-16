@@ -1,6 +1,5 @@
 package com.edric.sakugizi.views
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,18 +36,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.models.SakuNutritionUtils
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuDestructiveText
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
-import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 import com.edric.sakugizi.ui.theme.SakuSageCardBg
 import com.edric.sakugizi.ui.theme.SakuSageSubText
 import com.edric.sakugizi.ui.theme.SakuSecondaryText
-import com.edric.sakugizi.ui.theme.SakuSelectedBorder
 import com.edric.sakugizi.ui.theme.SakuWarningBg
 import com.edric.sakugizi.ui.theme.SakuWarningText
 import com.edric.sakugizi.viewmodels.ProfileViewModel
@@ -67,7 +64,8 @@ fun BodyBmrView(
 ) {
     val state by profileViewModel.uiState.collectAsStateWithLifecycle()
     val requestState by profileViewModel.requestState.collectAsStateWithLifecycle()
-    val calibration = state.user?.latestCalibration
+    val user = state.user
+    val calibration = user?.latestCalibration
 
     LaunchedEffect(token, sessionVersion) {
         profileViewModel.clearError()
@@ -75,11 +73,11 @@ fun BodyBmrView(
         profileViewModel.load(token, sessionVersion)
     }
 
-    var sex by remember(calibration?.id, calibration?.sex) {
-        mutableStateOf(calibration?.sex?.let { SakuNutritionUtils.sexApiToLabel(it) } ?: "")
+    var sex by remember(user?.id, user?.sex) {
+        mutableStateOf(user?.sex?.let { SakuNutritionUtils.sexApiToLabel(it) } ?: "")
     }
-    var ageText by remember(calibration?.id, calibration?.age) {
-        mutableStateOf(calibration?.age?.takeIf { it > 0 }?.toString() ?: "")
+    var birthday by remember(user?.id, user?.birthday) {
+        mutableStateOf(user?.birthday ?: "")
     }
     var weightText by remember(calibration?.id, calibration?.weight) {
         mutableStateOf(calibration?.weight?.takeIf { it > 0.0 }?.let { SakuFormatters.formatDoubleClean(it) } ?: "")
@@ -89,16 +87,16 @@ fun BodyBmrView(
     }
     var showDeleteConfirm by remember { mutableStateOf(false) }
 
-    val ageVal = ageText.toIntOrNull() ?: 0
+    val ageVal = SakuDateUtils.calculateAge(birthday) ?: 0
     val weightVal = weightText.toDoubleOrNull() ?: 0.0
     val heightVal = heightText.toDoubleOrNull() ?: 0.0
     val liveBmr = SakuNutritionUtils.calculateBmr(sex, ageVal, weightVal, heightVal)
 
-    val anyFilled = sex.isNotEmpty() || ageText.isNotEmpty() || weightText.isNotEmpty() || heightText.isNotEmpty()
+    val anyFilled = sex.isNotEmpty() || birthday.isNotEmpty() || weightText.isNotEmpty() || heightText.isNotEmpty()
     val warning = when {
         !anyFilled || liveBmr > 0 -> ""
         sex.isBlank() -> "Pilih jenis kelamin terlebih dahulu, ya."
-        ageVal < 18 || ageVal > 100 -> "Usia perlu di antara 18–100 tahun untuk rumus BMR ini."
+        !SakuDateUtils.isValidBirthday(birthday) -> "Pilih tanggal lahir yang valid (usia 1–120 tahun)."
         weightVal < 25.0 || weightVal > 350.0 -> "Berat badan perlu di antara 25–350 kg."
         heightVal < 100.0 || heightVal > 240.0 -> "Tinggi badan perlu di antara 100–240 cm."
         else -> ""
@@ -199,52 +197,16 @@ fun BodyBmrView(
                 color = SakuPrimaryText
             )
             Spacer(Modifier.height(10.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                listOf("Perempuan", "Laki-laki").forEach { option ->
-                    val selected = sex == option
-                    Surface(
-                        onClick = { sex = option },
-                        shape = RoundedCornerShape(16.dp),
-                        color = if (selected) SakuMintTint else SakuCanvasBg,
-                        border = BorderStroke(1.dp, if (selected) SakuSelectedBorder else Color(0xFFE7E5DD)),
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 80.dp)
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
-                            modifier = Modifier.padding(12.dp)
-                        ) {
-                            SakuIcon(
-                                name = "Profil",
-                                tint = if (selected) SakuActivePillText else SakuSecondaryText,
-                                modifier = Modifier.size(22.dp)
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                text = option,
-                                fontFamily = SakuBodyFontFamily,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.sp,
-                                color = if (selected) SakuActivePillText else SakuSecondaryText
-                            )
-                        }
-                    }
-                }
-            }
+            SakuSexSelector(
+                selected = sex,
+                onSelect = { sex = it }
+            )
 
             Spacer(Modifier.height(18.dp))
-            SuffixedNumberField(
-                label = "Usia",
-                value = ageText,
-                onValueChange = { input -> ageText = input.filter { it.isDigit() } },
-                placeholder = "18–100",
-                suffix = "tahun",
-                keyboardType = KeyboardType.Number
+            SakuBirthdayField(
+                value = birthday,
+                onValueChange = { birthday = it },
+                containerColor = SakuCanvasBg
             )
 
             Spacer(Modifier.height(16.dp))
@@ -291,7 +253,7 @@ fun BodyBmrView(
                 text = "Simpan Data BMR",
                 enabled = liveBmr > 0 && !requestState.loading,
                 onClick = {
-                    profileViewModel.saveBodyBmr(token, sex, ageVal, weightVal, heightVal)
+                    profileViewModel.saveBodyBmr(token, sex, birthday, weightVal, heightVal)
                 },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -317,7 +279,7 @@ fun BodyBmrView(
 
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Estimasi Mifflin–St Jeor untuk dewasa 18–100 tahun. Simpan perubahan sebelum melanjutkan.",
+            text = "Estimasi Mifflin–St Jeor dihitung otomatis dari tanggal lahir, jenis kelamin, berat, dan tinggi badanmu.",
             fontFamily = SakuBodyFontFamily,
             fontSize = 12.sp,
             lineHeight = 19.sp,
@@ -334,8 +296,6 @@ fun BodyBmrView(
             onConfirm = {
                 showDeleteConfirm = false
                 profileViewModel.deleteBodyData(token) {
-                    sex = ""
-                    ageText = ""
                     weightText = ""
                     heightText = ""
                 }

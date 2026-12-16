@@ -14,8 +14,8 @@ class FridgeRepository(private val api: FridgeService) {
     suspend fun get(token: String, id: String) =
         api.getFridgeItem("Bearer $token", id)
 
-    suspend fun add(token: String, ingredientId: String, unitId: String, quantity: Double) =
-        api.add("Bearer $token", AddFridgeItemRequestDto(ingredientId, unitId, quantity))
+    suspend fun add(token: String, ingredientId: String, unit: String, quantity: Double) =
+        api.add("Bearer $token", AddFridgeItemRequestDto(ingredientId, unit, quantity))
 
     suspend fun update(token: String, id: String, request: UpdateFridgeItemRequestDto) =
         api.update("Bearer $token", id, request)

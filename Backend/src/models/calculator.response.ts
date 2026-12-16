@@ -1,10 +1,10 @@
+import { Unit } from '@prisma/client';
 import { NutritionSummary } from '../utils/nutrition';
 
 export interface CalculatorItemResponse {
   ingredientId: string;
   ingredientName: string;
-  unitId: string;
-  unitName: string;
+  unit: Unit;
   quantity: number;
   calories: number;
   protein: number;

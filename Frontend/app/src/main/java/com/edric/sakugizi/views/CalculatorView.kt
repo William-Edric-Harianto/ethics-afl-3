@@ -204,7 +204,7 @@ fun CalculatorView(
                 items(filteredRecipes, key = { it.id }) { recipe ->
                     val isSelected = selectedRecipe?.id == recipe.id
                     val baseQty = recipe.ingredients.sumOf { it.quantity }.takeIf { it > 0.0 } ?: 100.0
-                    val unitLabel = recipe.ingredients.firstOrNull()?.unit?.name
+                    val unitLabel = recipe.ingredients.firstOrNull()?.unit
                         ?.let { SakuNutritionUtils.unitShortLabel(it) } ?: "g"
                     val artKind = SakuNutritionUtils.imagePathToArtKind(recipe.imagePath)
 
@@ -287,7 +287,7 @@ fun CalculatorView(
             selectedRecipe?.let { selected ->
                 item {
                     val baseQty = selected.ingredients.sumOf { it.quantity }.takeIf { it > 0.0 } ?: 100.0
-                    val unitLabel = selected.ingredients.firstOrNull()?.unit?.name
+                    val unitLabel = selected.ingredients.firstOrNull()?.unit
                         ?.let { SakuNutritionUtils.unitShortLabel(it) } ?: "g"
                     val qtyVal = state.quantityText.toDoubleOrNull() ?: 0.0
                     val minVal = if (state.measure == "porsi") 0.5 else 1.0
@@ -499,7 +499,7 @@ fun CalculatorView(
             } else {
                 items(state.basket, key = { it.id }) { line ->
                     val artKind = SakuNutritionUtils.imagePathToArtKind(line.ingredient.imagePath)
-                    val unitShort = SakuNutritionUtils.unitShortLabel(line.unit.name)
+                    val unitShort = SakuNutritionUtils.unitShortLabel(line.unit)
                     SakuCard(contentPadding = PaddingValues(12.dp)) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -587,7 +587,7 @@ fun CalculatorView(
 private fun matchesRecipeCategory(recipe: RecipeDto, filter: String): Boolean {
     if (filter == "Populer") return true
     val lower = recipe.name.lowercase()
-    val usesMl = recipe.ingredients.any { SakuNutritionUtils.unitShortLabel(it.unit.name) == "ml" }
+    val usesMl = recipe.ingredients.any { SakuNutritionUtils.unitShortLabel(it.unit) == "ml" }
     return when (filter) {
         "Minuman" -> usesMl || lower.contains("susu") || lower.contains("teh") || lower.contains("jus")
         "Sarapan" -> lower.contains("telur") || lower.contains("nasi goreng") || lower.contains("omelet") || lower.contains("pisang")

@@ -1,5 +1,7 @@
 package com.edric.sakugizi.viewmodels
 
+import com.edric.sakugizi.models.SakuDateUtils
+import com.edric.sakugizi.models.SakuNutritionUtils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -7,6 +9,8 @@ import kotlinx.coroutines.flow.update
 data class AuthUiState(
     val nickname: String = "",
     val username: String = "",
+    val birthday: String = "",
+    val sex: String = "",
     val password: String = "",
     val loginMessage: String? = null
 )
@@ -25,12 +29,28 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
         _uiState.update { it.copy(username = value) }
     }
 
+    fun setBirthday(value: String) {
+        _uiState.update { it.copy(birthday = value) }
+    }
+
+    fun setSex(value: String) {
+        _uiState.update { it.copy(sex = value) }
+    }
+
     fun setPassword(value: String) {
         _uiState.update { it.copy(password = value) }
     }
 
     fun clearFields() {
-        _uiState.update { it.copy(nickname = "", username = "", password = "") }
+        _uiState.update {
+            it.copy(
+                nickname = "",
+                username = "",
+                birthday = "",
+                sex = "",
+                password = ""
+            )
+        }
     }
 
     fun clearLoginMessage() {
@@ -77,6 +97,7 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
         val state = _uiState.value
         val trimmedNick = state.nickname.trim()
         val trimmedUser = state.username.trim()
+        val trimmedBirthday = state.birthday.trim()
         if (trimmedNick.isEmpty()) {
             showError("Masukkan nama panggilan kamu.")
             return
@@ -85,12 +106,26 @@ class AuthViewModel(private val app: AppViewModel) : RequestViewModel() {
             showError("Username minimal 3 karakter (huruf, angka, atau garis bawah).")
             return
         }
+        if (!SakuDateUtils.isValidBirthday(trimmedBirthday)) {
+            showError("Pilih tanggal lahir yang valid (format YYYY-MM-DD, usia 1–120 tahun).")
+            return
+        }
+        if (state.sex.isBlank()) {
+            showError("Pilih jenis kelamin kamu terlebih dahulu.")
+            return
+        }
         if (state.password.length < 6) {
             showError("Kata sandi pendaftaran minimal 6 karakter.")
             return
         }
+        val apiSex = SakuNutritionUtils.sexLabelToApi(state.sex)
         request {
-            val token = app.authRepository.register(trimmedUser, state.password).accessToken
+            val token = app.authRepository.register(
+                username = trimmedUser,
+                password = state.password,
+                birthday = trimmedBirthday,
+                sex = apiSex
+            ).accessToken
             app.setSession(token, displayName = trimmedNick)
             clearFields()
             onSuccess()

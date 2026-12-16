@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
 import type { z } from 'zod';
 import { HttpError } from '../errors/http-error';
-import { findMissingIngredients } from '../models/meal-plan.response';
+import { findMissingIngredients, fridgeStockKey } from '../models/meal-plan.response';
 import { prisma } from '../prisma';
 import {
   calculateGoalKcal,
@@ -10,7 +10,7 @@ import {
 } from '../utils/nutrition';
 import {
   addUtcDays,
-  decimalToNumber,
+  bigIntToNumber,
   formatDateOnlyUtc,
   parseDateOnlyUtc,
   roundOne,
@@ -124,7 +124,7 @@ export const mealPlanService = {
       ?? (latestCalibration
         ? calculateGoalKcal(latestCalibration.tdeeActual, latestCalibration.targetGoal)
         : 1800);
-    const dailyBudget = decimalToNumber(user.budget);
+    const dailyBudget = bigIntToNumber(user.budget);
     const useBudget = input.useBudget ?? true;
     const prioritizeFridge = input.prioritizeFridge ?? true;
 
@@ -301,38 +301,34 @@ export const mealPlanService = {
       }
 
       if (deductFridge) {
-        const userFridges = await tx.fridge.findMany({
+        const userFridgeItems = await tx.fridgeItem.findMany({
           where: { userId },
-          include: {
-            fridgeItem: {
-              include: { ingredient: true, unit: true },
-            },
-          },
+          include: { ingredient: true },
           orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
         });
 
-        const requiredByKey = new Map<string, { ingredientName: string; unitName: string; required: number }>();
+        const requiredByKey = new Map<string, { ingredientName: string; unit: string; required: number }>();
         for (const line of plannedMeal.recipe.recipeIngredients) {
-          const key = `${line.ingredientId}:${line.unitId}`;
+          const key = fridgeStockKey(line.ingredientId, line.unit);
           const prev = requiredByKey.get(key);
           const scaledQty = roundOne(line.quantity * plannedMeal.portionScaling);
           requiredByKey.set(key, {
             ingredientName: line.ingredient.name,
-            unitName: line.unit.name,
+            unit: line.unit,
             required: roundOne((prev?.required ?? 0) + scaledQty),
           });
         }
 
         const missingLabels: string[] = [];
         for (const [key, req] of requiredByKey.entries()) {
-          const matching = userFridges.filter(function matchesEntry(entry) {
-            return `${entry.fridgeItem.ingredientId}:${entry.fridgeItem.unitId}` === key;
+          const matching = userFridgeItems.filter(function matchesEntry(entry) {
+            return fridgeStockKey(entry.ingredientId, entry.unit) === key;
           });
           const totalAvailable = matching.reduce(function sumQty(acc, entry) {
-            return acc + entry.fridgeItem.quantity;
+            return acc + entry.quantity;
           }, 0);
           if (totalAvailable < req.required) {
-            missingLabels.push(`${req.ingredientName} (butuh ${req.required} ${req.unitName}, tersedia ${roundOne(totalAvailable)} ${req.unitName})`);
+            missingLabels.push(`${req.ingredientName} (butuh ${req.required} ${req.unit}, tersedia ${roundOne(totalAvailable)} ${req.unit})`);
           }
         }
 
@@ -343,26 +339,22 @@ export const mealPlanService = {
         // FIFO deduction across matching fridge stock entries
         for (const [key, req] of requiredByKey.entries()) {
           let remainingToDeduct = req.required;
-          const matching = userFridges.filter(function matchesEntry(entry) {
-            return `${entry.fridgeItem.ingredientId}:${entry.fridgeItem.unitId}` === key;
+          const matching = userFridgeItems.filter(function matchesEntry(entry) {
+            return fridgeStockKey(entry.ingredientId, entry.unit) === key;
           });
           for (const entry of matching) {
             if (remainingToDeduct <= 0) {
               break;
             }
-            const used = Math.min(entry.fridgeItem.quantity, remainingToDeduct);
-            const nextQty = roundOne(entry.fridgeItem.quantity - used);
+            const used = Math.min(entry.quantity, remainingToDeduct);
+            const nextQty = roundOne(entry.quantity - used);
             remainingToDeduct = roundOne(remainingToDeduct - used);
 
             if (nextQty <= 0) {
-              await tx.fridge.delete({ where: { id: entry.id } });
-              const otherLinks = await tx.fridge.count({ where: { fridgeItemId: entry.fridgeItemId } });
-              if (otherLinks === 0) {
-                await tx.fridgeItem.delete({ where: { id: entry.fridgeItemId } });
-              }
+              await tx.fridgeItem.delete({ where: { id: entry.id } });
             } else {
               await tx.fridgeItem.update({
-                where: { id: entry.fridgeItemId },
+                where: { id: entry.id },
                 data: { quantity: nextQty },
               });
             }

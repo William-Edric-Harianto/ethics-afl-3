@@ -3,8 +3,7 @@ package com.edric.sakugizi.models
 data class MissingIngredientDto(
     val ingredientId: String,
     val ingredientName: String,
-    val unitId: String,
-    val unitName: String,
+    val unit: String,
     val requiredQuantity: Double,
     val availableQuantity: Double,
     val missingQuantity: Double

@@ -23,8 +23,8 @@ data class ProfileUiState(
     val periodSpent: Double = 0.0,
     val notice: String? = null
 ) {
-    val dailyBudget: Double
-        get() = user?.budget ?: 50000.0
+    val dailyBudget: Long
+        get() = user?.budget ?: 50000L
 
     val bmr: Int
         get() = user?.latestCalibration?.bmrEstimate?.roundToInt() ?: 0
@@ -92,9 +92,12 @@ class ProfileViewModel(
         }
     }
 
-    fun saveBudget(token: String, dailyBudget: Double, period: String, onSuccess: () -> Unit = {}) {
+    fun saveBudget(token: String, dailyBudget: Long, period: String, onSuccess: () -> Unit = {}) {
         request {
-            val updated = profileRepository.updateMe(token, UpdateUserRequestDto(budget = dailyBudget))
+            val updated = profileRepository.updateMe(
+                token,
+                UpdateUserRequestDto(budget = dailyBudget.coerceAtLeast(0L))
+            )
             currentCoroutineContext().ensureActive()
             _uiState.update {
                 it.copy(
@@ -109,7 +112,7 @@ class ProfileViewModel(
 
     fun deleteBudget(token: String, onSuccess: () -> Unit = {}) {
         request {
-            val updated = profileRepository.updateMe(token, UpdateUserRequestDto(budget = 0.0))
+            val updated = profileRepository.updateMe(token, UpdateUserRequestDto(budget = 0L))
             currentCoroutineContext().ensureActive()
             _uiState.update {
                 it.copy(
@@ -126,23 +129,34 @@ class ProfileViewModel(
         token: String,
         newUsername: String?,
         newPassword: String?,
+        newBirthday: String? = null,
+        newSexLabel: String? = null,
         onSuccess: (UserProfileDto?) -> Unit
     ) {
-        val currentUsername = _uiState.value.user?.username
+        val currentUser = _uiState.value.user
         val trimmedUser = newUsername?.trim()?.lowercase()?.ifEmpty { null }
-        val usernameToSend = trimmedUser?.takeUnless { it == currentUsername }
+        val usernameToSend = trimmedUser?.takeUnless { it == currentUser?.username }
         val passwordToSend = newPassword?.takeIf { it.isNotEmpty() }
+        val trimmedBirthday = newBirthday?.trim()?.ifEmpty { null }
+        val birthdayToSend = trimmedBirthday?.takeUnless { it == currentUser?.birthday }
+        val apiSex = newSexLabel?.takeIf { it.isNotBlank() }?.let { SakuNutritionUtils.sexLabelToApi(it) }
+        val sexToSend = apiSex?.takeUnless { it == currentUser?.sex }
 
-        if (usernameToSend == null && passwordToSend == null) {
+        if (usernameToSend == null && passwordToSend == null && birthdayToSend == null && sexToSend == null) {
             _uiState.update { it.copy(notice = "Profilmu sudah diperbarui.") }
-            onSuccess(_uiState.value.user)
+            onSuccess(currentUser)
             return
         }
 
         request {
             val updated = profileRepository.updateMe(
                 token,
-                UpdateUserRequestDto(username = usernameToSend, password = passwordToSend)
+                UpdateUserRequestDto(
+                    username = usernameToSend,
+                    password = passwordToSend,
+                    birthday = birthdayToSend,
+                    sex = sexToSend
+                )
             )
             currentCoroutineContext().ensureActive()
             _uiState.update {
@@ -162,33 +176,44 @@ class ProfileViewModel(
     fun saveBodyBmr(
         token: String,
         sexLabel: String,
-        age: Int,
+        birthdayKey: String,
         weightKg: Double,
         heightCm: Double,
         onSuccess: () -> Unit = {}
     ) {
+        val trimmedBirthday = birthdayKey.trim()
         val apiSex = SakuNutritionUtils.sexLabelToApi(sexLabel)
-        val existing = _uiState.value.user?.latestCalibration
+        val currentUser = _uiState.value.user
+        val existing = currentUser?.latestCalibration
+        val birthdayChanged = trimmedBirthday.isNotEmpty() && trimmedBirthday != currentUser?.birthday
+        val sexChanged = sexLabel.isNotBlank() && apiSex != currentUser?.sex
+
         request {
+            var latestUser = currentUser
+            if (birthdayChanged || sexChanged) {
+                latestUser = profileRepository.updateMe(
+                    token = token,
+                    request = UpdateUserRequestDto(
+                        birthday = if (birthdayChanged) trimmedBirthday else null,
+                        sex = if (sexChanged) apiSex else null
+                    )
+                )
+            }
             val saved = if (existing != null) {
                 profileRepository.updateBodyCalibration(
                     token = token,
                     id = existing.id,
                     request = UpdateBodyCalibrationRequestDto(
-                        age = age,
                         height = heightCm,
-                        weight = weightKg,
-                        sex = apiSex
+                        weight = weightKg
                     )
                 )
             } else {
                 profileRepository.createBodyCalibration(
                     token = token,
                     request = CreateBodyCalibrationRequestDto(
-                        age = age,
                         height = heightCm,
                         weight = weightKg,
-                        sex = apiSex,
                         activityLevel = 1.55,
                         targetGoal = "Pertahankan Berat Badan",
                         tdeeCalibration = 0
@@ -197,8 +222,9 @@ class ProfileViewModel(
             }
             currentCoroutineContext().ensureActive()
             _uiState.update { state ->
+                val baseUser = latestUser ?: state.user
                 state.copy(
-                    user = state.user?.copy(latestCalibration = saved),
+                    user = baseUser?.copy(latestCalibration = saved),
                     manualGoalKcal = null,
                     notice = "Data BMR berhasil disimpan. Kamu bisa mengubahnya kapan saja."
                 )

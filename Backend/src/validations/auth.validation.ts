@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { bigIntAmount, birthdaySchema, sexSchema } from './common.validation';
 
 export const usernameSchema = z
   .string()
@@ -15,5 +16,7 @@ export const credentials = z.object({
 
 export const registration = credentials.extend({
   password: z.string().min(6),
-  budget: z.number().min(0).max(99999999.99).optional(),
+  birthday: birthdaySchema,
+  sex: sexSchema,
+  budget: bigIntAmount.optional(),
 }).strict();

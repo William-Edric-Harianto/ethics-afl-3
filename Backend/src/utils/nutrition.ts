@@ -1,5 +1,6 @@
-import { Sex } from '@prisma/client';
-import { decimalToNumber, roundOne, roundTwo } from './params';
+import { Sex, Unit } from '@prisma/client';
+import { UNIT } from '../constants/enums';
+import { bigIntToNumber, roundOne, roundTwo } from './params';
 
 export interface MacroTargets {
   goalKcal: number;
@@ -24,7 +25,7 @@ export interface NutritionSummary {
 }
 
 export interface IngredientNutritionLike {
-  price: { toString(): string } | number;
+  price: bigint | number;
   protein: number;
   calorie: number;
   fat: number;
@@ -35,7 +36,7 @@ export interface IngredientNutritionLike {
 
 export interface IngredientLineLike {
   quantity: number;
-  unit: { name: string };
+  unit: Unit;
   ingredient: IngredientNutritionLike;
 }
 
@@ -88,9 +89,8 @@ export function calculateMacroEnergyShare(carbs: number, protein: number, fat: n
   };
 }
 
-export function getIngredientBaseAmount(ingredient: IngredientNutritionLike, unitName: string): number {
-  const normalized = unitName.trim().toLowerCase();
-  if (normalized === 'militer' || normalized === 'ml') {
+export function getIngredientBaseAmount(ingredient: IngredientNutritionLike, unit: Unit): number {
+  if (unit === UNIT.MILITER) {
     if (ingredient.milliliters > 0) {
       return ingredient.milliliters;
     }
@@ -102,12 +102,11 @@ export function getIngredientBaseAmount(ingredient: IngredientNutritionLike, uni
   return ingredient.milliliters > 0 ? ingredient.milliliters : 100;
 }
 
-export function isUnitCompatibleWithIngredient(ingredient: IngredientNutritionLike, unitName: string): boolean {
-  const normalized = unitName.trim().toLowerCase();
-  if (normalized === 'militer' || normalized === 'ml') {
+export function isUnitCompatibleWithIngredient(ingredient: IngredientNutritionLike, unit: Unit): boolean {
+  if (unit === UNIT.MILITER) {
     return ingredient.milliliters > 0;
   }
-  if (normalized === 'gram' || normalized === 'g') {
+  if (unit === UNIT.GRAM) {
     return ingredient.grams > 0;
   }
   return true;
@@ -115,12 +114,12 @@ export function isUnitCompatibleWithIngredient(ingredient: IngredientNutritionLi
 
 export function calculateLineNutrition(
   ingredient: IngredientNutritionLike,
-  unitName: string,
+  unit: Unit,
   quantity: number,
 ): { calories: number; protein: number; carbs: number; fat: number; estimatedPrice: number } {
-  const baseAmount = getIngredientBaseAmount(ingredient, unitName);
+  const baseAmount = getIngredientBaseAmount(ingredient, unit);
   const factor = quantity / baseAmount;
-  const basePrice = decimalToNumber(ingredient.price);
+  const basePrice = bigIntToNumber(ingredient.price);
   return {
     calories: roundOne(ingredient.calorie * factor),
     protein: roundOne(ingredient.protein * factor),
@@ -139,7 +138,7 @@ export function summarizeLines(lines: IngredientLineLike[], portionScaling = 1):
 
   for (const line of lines) {
     const scaledQty = line.quantity * portionScaling;
-    const item = calculateLineNutrition(line.ingredient, line.unit.name, scaledQty);
+    const item = calculateLineNutrition(line.ingredient, line.unit, scaledQty);
     calories += item.calories;
     protein += item.protein;
     carbs += item.carbs;

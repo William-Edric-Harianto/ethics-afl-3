@@ -1,7 +1,7 @@
-import { prisma } from '../prisma';
+import { UNITS, UnitValue } from '../constants/enums';
 
 export const unitService = {
-  list() {
-    return prisma.unit.findMany({ orderBy: [{ name: 'asc' }, { id: 'asc' }] });
+  list(): UnitValue[] {
+    return [...UNITS];
   },
 };

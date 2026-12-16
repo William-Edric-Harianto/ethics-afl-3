@@ -17,8 +17,8 @@ export function roundTwo(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-export function decimalToNumber(value: { toString(): string } | number): number {
-  return Number(value.toString());
+export function bigIntToNumber(value: bigint | number): number {
+  return Number(value);
 }
 
 export function parseDateOnlyUtc(dateStr: string): Date {
@@ -33,4 +33,13 @@ export function addUtcDays(date: Date, days: number): Date {
   const result = new Date(date.getTime());
   result.setUTCDate(result.getUTCDate() + days);
   return result;
+}
+
+export function calculateAge(birthday: Date, referenceDate: Date = new Date()): number {
+  let age = referenceDate.getUTCFullYear() - birthday.getUTCFullYear();
+  const monthDiff = referenceDate.getUTCMonth() - birthday.getUTCMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && referenceDate.getUTCDate() < birthday.getUTCDate())) {
+    age -= 1;
+  }
+  return age;
 }

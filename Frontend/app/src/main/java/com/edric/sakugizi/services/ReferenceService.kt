@@ -3,14 +3,13 @@ package com.edric.sakugizi.services
 import com.edric.sakugizi.models.IngredientDto
 import com.edric.sakugizi.models.MealSlotDto
 import com.edric.sakugizi.models.RecipeDto
-import com.edric.sakugizi.models.UnitDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ReferenceService {
     @GET("units")
-    suspend fun units(): List<UnitDto>
+    suspend fun units(): List<String>
 
     @GET("meal-slots")
     suspend fun mealSlots(): List<MealSlotDto>

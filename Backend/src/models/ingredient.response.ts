@@ -1,5 +1,5 @@
 import { Ingredient } from '@prisma/client';
-import { decimalToNumber } from '../utils/params';
+import { bigIntToNumber } from '../utils/params';
 
 export interface IngredientResponse {
   id: string;
@@ -20,7 +20,7 @@ export function toIngredientResponse(ingredient: Ingredient): IngredientResponse
   return {
     id: ingredient.id,
     name: ingredient.name,
-    price: decimalToNumber(ingredient.price),
+    price: bigIntToNumber(ingredient.price),
     protein: ingredient.protein,
     calorie: ingredient.calorie,
     fat: ingredient.fat,

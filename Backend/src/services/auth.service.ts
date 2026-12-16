@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
+import { Sex } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../prisma';
+import { parseDateOnlyUtc } from '../utils/params';
 
 const hashPrefix = 'sha256:';
 
@@ -13,14 +15,24 @@ export async function hashPassword(password: string) {
   return hashPrefix + await bcrypt.hash(digest(password), 10);
 }
 
+export interface RegisterInput {
+  username: string;
+  password: string;
+  birthday: string;
+  sex: Sex;
+  budget?: number;
+}
+
 export const authService = {
-  async register(username: string, password: string, budget?: number) {
-    const passwordHash = await hashPassword(password);
+  async register(input: RegisterInput) {
+    const passwordHash = await hashPassword(input.password);
     return prisma.user.create({
       data: {
-        username,
+        username: input.username,
         passwordHash,
-        ...(budget !== undefined ? { budget } : {}),
+        birthday: parseDateOnlyUtc(input.birthday),
+        sex: input.sex,
+        ...(input.budget !== undefined ? { budget: BigInt(input.budget) } : {}),
       },
     });
   },

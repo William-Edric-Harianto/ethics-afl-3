@@ -14,8 +14,7 @@ data class CalculateCustomRequestDto(
 data class CalculatorItemDto(
     val ingredientId: String,
     val ingredientName: String,
-    val unitId: String,
-    val unitName: String,
+    val unit: String,
     val quantity: Double,
     val calories: Double,
     val protein: Double,

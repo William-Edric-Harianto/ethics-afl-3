@@ -2,12 +2,10 @@ package com.edric.sakugizi.models
 
 data class FridgeEntryDto(
     val id: String,
-    val fridgeItemId: String,
     val userId: String,
     val quantity: Double,
-    val unitId: String,
+    val unit: String,
     val ingredientId: String,
-    val unit: UnitDto,
     val ingredient: IngredientDto,
     val estimatedPrice: Double = 0.0,
     val createdAt: String = "",
@@ -22,13 +20,13 @@ data class FridgeListDto(
 
 data class AddFridgeItemRequestDto(
     val ingredientId: String,
-    val unitId: String,
+    val unit: String,
     val quantity: Double
 )
 
 data class UpdateFridgeItemRequestDto(
     val quantity: Double? = null,
-    val unitId: String? = null
+    val unit: String? = null
 )
 
 data class SubtractFridgeItemRequestDto(

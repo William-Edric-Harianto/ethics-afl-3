@@ -1,8 +1,9 @@
 import { z } from 'zod';
+import { bigIntAmount } from './common.validation';
 
 const ingredientBase = z.object({
   name: z.string().trim().min(1).max(150),
-  price: z.number().min(0).max(99999999.99),
+  price: bigIntAmount,
   protein: z.number().min(0).max(10000),
   calorie: z.number().min(0).max(100000),
   fat: z.number().min(0).max(10000),

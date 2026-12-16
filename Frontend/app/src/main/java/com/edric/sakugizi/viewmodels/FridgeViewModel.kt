@@ -54,12 +54,12 @@ class FridgeViewModel(
     fun addItem(
         token: String,
         ingredientId: String,
-        unitId: String,
+        unit: String,
         quantity: Double,
         onSuccess: (FridgeEntryDto) -> Unit
     ) {
         request {
-            val saved = repository.add(token, ingredientId, unitId, quantity)
+            val saved = repository.add(token, ingredientId, unit, quantity)
             currentCoroutineContext().ensureActive()
             _uiState.update { state ->
                 val exists = state.items.any { it.id == saved.id }

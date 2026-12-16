@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.edric.sakugizi.models.SakuDateUtils
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCardBorder
@@ -184,8 +185,15 @@ fun AuthView(
     val usernameRegex = remember { Regex("^[a-zA-Z0-9_]{3,50}$") }
     val isNameValid = !isRegister || authState.nickname.trim().isNotEmpty()
     val isUsernameValid = usernameRegex.matches(authState.username.trim())
+    val isBirthdayValid = !isRegister || SakuDateUtils.isValidBirthday(authState.birthday)
+    val isSexValid = !isRegister || authState.sex.isNotBlank()
     val isPasswordValid = if (isRegister) authState.password.length >= 6 else authState.password.isNotEmpty()
-    val isFormValid = isNameValid && isUsernameValid && isPasswordValid && !requestState.loading
+    val isFormValid = isNameValid &&
+        isUsernameValid &&
+        isBirthdayValid &&
+        isSexValid &&
+        isPasswordValid &&
+        !requestState.loading
 
     Column(
         modifier = Modifier
@@ -213,7 +221,7 @@ fun AuthView(
         SakuPageTitle(
             title = if (isRegister) "Buat Akun SakuGizi" else "Selamat Datang Kembali!",
             description = if (isRegister) {
-                "Cukup 3 data singkat, data kesehatan bisa diisi nanti."
+                "Lengkapi data singkat untuk membuat akun SakuGizi."
             } else {
                 "Masuk untuk lanjut pantau gizi dan kantongmu."
             }
@@ -276,6 +284,31 @@ fun AuthView(
                 fontSize = 12.sp,
                 color = SakuSecondaryText
             )
+
+            AnimatedVisibility(visible = isRegister) {
+                Column {
+                    Spacer(Modifier.height(18.dp))
+                    SakuBirthdayField(
+                        value = authState.birthday,
+                        onValueChange = { authViewModel.setBirthday(it) }
+                    )
+
+                    Spacer(Modifier.height(18.dp))
+                    Text(
+                        text = "Jenis Kelamin",
+                        fontFamily = SakuBodyFontFamily,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        color = SakuPrimaryText
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    SakuSexSelector(
+                        selected = authState.sex,
+                        onSelect = { authViewModel.setSex(it) },
+                        compact = true
+                    )
+                }
+            }
 
             Spacer(Modifier.height(18.dp))
 

@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import type { z } from 'zod';
 import { HttpError } from '../errors/http-error';
 import { prisma } from '../prisma';
@@ -18,7 +19,7 @@ export const ingredientService = {
     return prisma.ingredient.create({
       data: {
         name: data.name,
-        price: data.price,
+        price: BigInt(data.price),
         protein: data.protein,
         calorie: data.calorie,
         fat: data.fat,
@@ -39,9 +40,20 @@ export const ingredientService = {
     if (nextGrams <= 0 && nextMl <= 0) {
       throw new HttpError(400, 'Either grams or milliliters must be greater than 0');
     }
+    const updateData: Prisma.IngredientUpdateInput = {
+      ...(data.name !== undefined ? { name: data.name } : {}),
+      ...(data.price !== undefined ? { price: BigInt(data.price) } : {}),
+      ...(data.protein !== undefined ? { protein: data.protein } : {}),
+      ...(data.calorie !== undefined ? { calorie: data.calorie } : {}),
+      ...(data.fat !== undefined ? { fat: data.fat } : {}),
+      ...(data.carbs !== undefined ? { carbs: data.carbs } : {}),
+      ...(data.grams !== undefined ? { grams: data.grams } : {}),
+      ...(data.milliliters !== undefined ? { milliliters: data.milliliters } : {}),
+      ...(data.imagePath !== undefined ? { imagePath: data.imagePath } : {}),
+    };
     return prisma.ingredient.update({
       where: { id },
-      data,
+      data: updateData,
     });
   },
   remove(id: string) {

@@ -251,7 +251,7 @@ fun FridgeView(
                 }
             } else {
                 items(shown, key = { it.id }) { entry ->
-                    val unitShort = SakuNutritionUtils.unitShortLabel(entry.unit.name)
+                    val unitShort = SakuNutritionUtils.unitShortLabel(entry.unit)
                     val artKind = SakuNutritionUtils.imagePathToArtKind(entry.ingredient.imagePath)
 
                     SakuCard(contentPadding = PaddingValues(16.dp)) {
@@ -370,13 +370,13 @@ fun FridgeView(
     }
 
     subtractItem?.let { entry ->
-        val unitShort = SakuNutritionUtils.unitShortLabel(entry.unit.name)
+        val unitShort = SakuNutritionUtils.unitShortLabel(entry.unit)
         val usedVal = usedText.toDoubleOrNull() ?: 0.0
         val isValid = usedVal > 0.0 && usedVal <= entry.quantity && !requestState.loading
         val remainingQty = max(0.0, entry.quantity - usedVal)
         val remainingPrice = SakuNutritionUtils.estimateIngredientPrice(
             ingredient = entry.ingredient,
-            unitName = entry.unit.name,
+            unitName = entry.unit,
             quantity = remainingQty
         )
 

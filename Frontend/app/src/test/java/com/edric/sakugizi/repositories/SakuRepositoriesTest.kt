@@ -5,6 +5,7 @@ import com.edric.sakugizi.models.CreateCustomMealRequestDto
 import com.edric.sakugizi.models.CreateMealHistoryRequestDto
 import com.edric.sakugizi.models.GenerateMealPlanRequestDto
 import com.edric.sakugizi.models.IngredientLineRequestDto
+import com.edric.sakugizi.models.SakuUnits
 import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
 import com.edric.sakugizi.models.UpdatePlannedMealRequestDto
 import com.edric.sakugizi.models.UpdateUserRequestDto
@@ -40,14 +41,13 @@ class SakuRepositoriesTest {
     private lateinit var mealRepository: MealRepository
     private lateinit var plannerRepository: PlannerRepository
 
-    private val unitJson = """{"id":"u1","name":"gram","createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
     private val slotJson = """{"id":"s1","name":"Sarapan","createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
     private val ingredientJson = """{"id":"i1","name":"Beras putih","price":1645,"protein":7,"calorie":360,"fat":1,"carbs":79,"grams":100,"milliliters":0,"imagePath":"/images/ingredient/rice.png","createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
     private val nutritionJson = """{"calories":360,"protein":7,"carbs":79,"fat":1,"estimatedPrice":1645,"macroEnergyShare":{"carbsPercent":90,"proteinPercent":8,"fatPercent":2}}"""
     private val recipeJson = """{"id":"r1","name":"Nasi Putih","imagePath":"/images/recipe/rice.png","ingredients":[],"nutrition":$nutritionJson,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
-    private val fridgeEntryJson = """{"id":"f1","fridgeItemId":"fi1","userId":"usr1","quantity":500,"unitId":"u1","ingredientId":"i1","unit":$unitJson,"ingredient":$ingredientJson,"estimatedPrice":8225,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
-    private val calibrationJson = """{"id":"bc1","age":22,"height":160,"weight":55,"sex":"FEMALE","activityLevel":1.55,"tdeeEstimate":2139,"tdeeActual":2139,"bmrEstimate":1380,"targetGoal":"Pertahankan Berat Badan","suggestedGoalKcal":2139,"macroTargets":{"goalKcal":2139,"carbsGrams":267,"proteinGrams":134,"fatGrams":59},"lastUpdated":"2026-01-01T00:00:00Z","userId":"usr1","createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
-    private val userJson = """{"id":"usr1","username":"rani_sehat","budget":50000,"latestCalibration":$calibrationJson,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
+    private val fridgeEntryJson = """{"id":"fi1","userId":"usr1","quantity":500,"unit":"gram","ingredientId":"i1","ingredient":$ingredientJson,"estimatedPrice":8225,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
+    private val calibrationJson = """{"id":"bc1","height":160,"weight":55,"activityLevel":1.55,"tdeeEstimate":2139,"tdeeActual":2139,"bmrEstimate":1380,"targetGoal":"Pertahankan Berat Badan","suggestedGoalKcal":2139,"macroTargets":{"goalKcal":2139,"carbsGrams":267,"proteinGrams":134,"fatGrams":59},"lastUpdated":"2026-01-01T00:00:00Z","userId":"usr1","createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
+    private val userJson = """{"id":"usr1","username":"rani_sehat","budget":50000,"birthday":"2004-05-10","sex":"FEMALE","age":22,"latestCalibration":$calibrationJson,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
     private val mealHistoryJson = """{"id":"mh1","userId":"usr1","eatenAt":"2026-12-13T07:30:00.000Z","mealSlotId":"s1","mealSlot":$slotJson,"recipeId":"r1","customMealId":null,"recipe":$recipeJson,"customMeal":null,"nutrition":$nutritionJson,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
     private val plannedMealJson = """{"id":"pm1","mealPlanId":"mp1","recipeId":"r1","mealSlotId":"s1","date":"2026-12-13","portionScaling":1.0,"isEaten":false,"mealSlot":$slotJson,"recipe":$recipeJson,"nutrition":$nutritionJson,"missingIngredients":[],"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
     private val mealPlanJson = """{"id":"mp1","userId":"usr1","plannedMeals":[$plannedMealJson],"totalCalories":360,"totalEstimatedPrice":1645,"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}"""
@@ -70,14 +70,19 @@ class SakuRepositoriesTest {
     fun tearDown() = server.shutdown()
 
     @Test
-    fun `authentication trims and lowercases username and omits null optional fields`() = runBlocking {
+    fun `authentication trims and lowercases username sends birthday and sex and omits null optional fields`() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(201).setBody("""{"accessToken":"reg-token"}"""))
-        assertEquals("reg-token", authRepository.register(" Rani_Sehat ", "secret123").accessToken)
+        assertEquals(
+            "reg-token",
+            authRepository.register(" Rani_Sehat ", "secret123", "2004-05-10", "female").accessToken
+        )
         val regReq = server.takeRequest()
         assertEquals("POST", regReq.method)
         assertEquals("/auth/register", regReq.path)
         val regBody = JsonParser.parseString(regReq.body.readUtf8()).asJsonObject
         assertEquals("rani_sehat", regBody["username"].asString)
+        assertEquals("2004-05-10", regBody["birthday"].asString)
+        assertEquals("FEMALE", regBody["sex"].asString)
         assertFalse(regBody.has("budget"))
 
         server.enqueue(MockResponse().setBody("""{"accessToken":"login-token"}"""))
@@ -89,8 +94,8 @@ class SakuRepositoriesTest {
 
     @Test
     fun `public reference and calculator endpoints work without authorization and omit null fields`() = runBlocking {
-        server.enqueue(MockResponse().setBody("[$unitJson]"))
-        assertEquals("gram", referenceRepository.units().single().name)
+        server.enqueue(MockResponse().setBody("""["gram","militer"]"""))
+        assertEquals(SakuUnits.ALL, referenceRepository.units())
         assertEquals("/units", server.takeRequest().path)
 
         server.enqueue(MockResponse().setBody("[$slotJson]"))
@@ -98,7 +103,9 @@ class SakuRepositoriesTest {
         assertEquals("/meal-slots", server.takeRequest().path)
 
         server.enqueue(MockResponse().setBody("[$ingredientJson]"))
-        assertEquals("Beras putih", referenceRepository.ingredients("beras").single().name)
+        val ing = referenceRepository.ingredients("beras").single()
+        assertEquals("Beras putih", ing.name)
+        assertEquals(1645L, ing.price)
         assertEquals("/ingredients?search=beras", server.takeRequest().path)
 
         server.enqueue(MockResponse().setBody("[$recipeJson]"))
@@ -118,34 +125,50 @@ class SakuRepositoriesTest {
         server.enqueue(MockResponse().setBody(calcRes))
         calculatorRepository.calculateCustom(
             name = "Racikan",
-            items = listOf(IngredientLineRequestDto("i1", "u1", 100.0))
+            items = listOf(IngredientLineRequestDto("i1", SakuUnits.GRAM, 100.0))
         )
-        assertEquals("/calculator/custom", server.takeRequest().path)
+        val customReq = server.takeRequest()
+        assertEquals("/calculator/custom", customReq.path)
+        val customBody = JsonParser.parseString(customReq.body.readUtf8()).asJsonObject
+        val firstItem = customBody["items"].asJsonArray[0].asJsonObject
+        assertEquals("gram", firstItem["unit"].asString)
+        assertFalse(firstItem.has("unitId"))
     }
 
     @Test
     fun `profile and body calibration operations send bearer tokens and omit null patch fields`() = runBlocking {
         server.enqueue(MockResponse().setBody(userJson))
-        assertEquals("rani_sehat", profileRepository.me("tok").username)
+        val me = profileRepository.me("tok")
+        assertEquals("rani_sehat", me.username)
+        assertEquals(50000L, me.budget)
+        assertEquals("2004-05-10", me.birthday)
+        assertEquals("FEMALE", me.sex)
+        assertEquals(22, me.age)
         val meReq = server.takeRequest()
         assertEquals("Bearer tok", meReq.getHeader("Authorization"))
         assertEquals("/users/me", meReq.path)
 
         server.enqueue(MockResponse().setBody(userJson))
-        profileRepository.updateMe("tok", UpdateUserRequestDto(budget = 40000.0))
+        profileRepository.updateMe("tok", UpdateUserRequestDto(budget = 40000L))
         val patchUser = server.takeRequest()
         assertEquals("PATCH", patchUser.method)
         val patchBody = JsonParser.parseString(patchUser.body.readUtf8()).asJsonObject
-        assertEquals(40000.0, patchBody["budget"].asDouble, 0.01)
+        assertEquals(40000L, patchBody["budget"].asLong)
         assertFalse(patchBody.has("username"))
         assertFalse(patchBody.has("password"))
+        assertFalse(patchBody.has("birthday"))
+        assertFalse(patchBody.has("sex"))
 
         server.enqueue(MockResponse().setResponseCode(201).setBody(calibrationJson))
         profileRepository.createBodyCalibration(
             "tok",
-            CreateBodyCalibrationRequestDto(22, 160.0, 55.0, "FEMALE", 1.55, "Pertahankan Berat Badan", 0)
+            CreateBodyCalibrationRequestDto(160.0, 55.0, 1.55, "Pertahankan Berat Badan", 0)
         )
-        assertEquals("/body-calibrations", server.takeRequest().path)
+        val createCalReq = server.takeRequest()
+        assertEquals("/body-calibrations", createCalReq.path)
+        val createCalBody = JsonParser.parseString(createCalReq.body.readUtf8()).asJsonObject
+        assertFalse(createCalBody.has("age"))
+        assertFalse(createCalBody.has("sex"))
 
         server.enqueue(MockResponse().setBody(calibrationJson))
         profileRepository.updateBodyCalibration("tok", "bc1", UpdateBodyCalibrationRequestDto(tdeeCalibration = 100))
@@ -154,6 +177,7 @@ class SakuRepositoriesTest {
         val calBody = JsonParser.parseString(patchCal.body.readUtf8()).asJsonObject
         assertEquals(100, calBody["tdeeCalibration"].asInt)
         assertFalse(calBody.has("age"))
+        assertFalse(calBody.has("sex"))
 
         server.enqueue(MockResponse().setResponseCode(204))
         profileRepository.clearBodyCalibrations("tok")
@@ -165,22 +189,28 @@ class SakuRepositoriesTest {
     @Test
     fun `fridge subtract handles both 200 remaining entry and 204 depleted entry`() = runBlocking {
         server.enqueue(MockResponse().setBody("""{"items":[$fridgeEntryJson],"totalItems":1,"totalEstimatedValue":8225}"""))
-        assertEquals(1, fridgeRepository.list("tok").totalItems)
+        val listRes = fridgeRepository.list("tok")
+        assertEquals(1, listRes.totalItems)
+        assertEquals("gram", listRes.items.single().unit)
         assertEquals("/fridge", server.takeRequest().path)
 
         server.enqueue(MockResponse().setResponseCode(201).setBody(fridgeEntryJson))
-        fridgeRepository.add("tok", "i1", "u1", 500.0)
-        assertEquals("POST", server.takeRequest().method)
+        fridgeRepository.add("tok", "i1", SakuUnits.GRAM, 500.0)
+        val addReq = server.takeRequest()
+        assertEquals("POST", addReq.method)
+        val addBody = JsonParser.parseString(addReq.body.readUtf8()).asJsonObject
+        assertEquals("gram", addBody["unit"].asString)
+        assertFalse(addBody.has("unitId"))
 
         server.enqueue(MockResponse().setResponseCode(200).setBody(fridgeEntryJson))
-        val remaining = fridgeRepository.subtract("tok", "f1", 100.0)
+        val remaining = fridgeRepository.subtract("tok", "fi1", 100.0)
         assertNotNull(remaining)
-        assertEquals("/fridge/f1/subtract", server.takeRequest().path)
+        assertEquals("/fridge/fi1/subtract", server.takeRequest().path)
 
         server.enqueue(MockResponse().setResponseCode(204))
-        val depleted = fridgeRepository.subtract("tok", "f1", 500.0)
+        val depleted = fridgeRepository.subtract("tok", "fi1", 500.0)
         assertNull(depleted)
-        assertEquals("/fridge/f1/subtract", server.takeRequest().path)
+        assertEquals("/fridge/fi1/subtract", server.takeRequest().path)
 
         server.enqueue(MockResponse().setResponseCode(204))
         fridgeRepository.clearAll("tok")
@@ -205,7 +235,7 @@ class SakuRepositoriesTest {
             "tok",
             CreateMealHistoryRequestDto(
                 mealSlotId = "s1",
-                customMeal = CreateCustomMealRequestDto("Omelet", listOf(IngredientLineRequestDto("i1", "u1", 100.0)))
+                customMeal = CreateCustomMealRequestDto("Omelet", listOf(IngredientLineRequestDto("i1", SakuUnits.GRAM, 100.0)))
             )
         )
         val createMeal = server.takeRequest()

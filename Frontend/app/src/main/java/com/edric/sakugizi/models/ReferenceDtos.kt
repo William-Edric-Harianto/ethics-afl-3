@@ -1,11 +1,17 @@
 package com.edric.sakugizi.models
 
-data class UnitDto(
-    val id: String,
-    val name: String,
-    val createdAt: String = "",
-    val updatedAt: String = ""
-)
+object SakuUnits {
+    const val GRAM = "gram"
+    const val MILITER = "militer"
+    val ALL: List<String> = listOf(GRAM, MILITER)
+
+    fun fromShortLabel(shortLabel: String): String =
+        if (shortLabel.equals("ml", ignoreCase = true) || shortLabel.equals(MILITER, ignoreCase = true)) {
+            MILITER
+        } else {
+            GRAM
+        }
+}
 
 data class MealSlotDto(
     val id: String,
@@ -32,7 +38,7 @@ data class NutritionSummaryDto(
 data class IngredientDto(
     val id: String,
     val name: String,
-    val price: Double,
+    val price: Long,
     val protein: Double,
     val calorie: Double,
     val fat: Double,
@@ -46,16 +52,15 @@ data class IngredientDto(
 
 data class IngredientLineRequestDto(
     val ingredientId: String,
-    val unitId: String,
+    val unit: String,
     val quantity: Double
 )
 
 data class RecipeIngredientDto(
     val id: String,
     val quantity: Double,
-    val unitId: String,
+    val unit: String,
     val ingredientId: String,
-    val unit: UnitDto,
     val ingredient: IngredientDto,
     val calories: Double = 0.0,
     val protein: Double = 0.0,

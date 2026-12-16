@@ -84,11 +84,10 @@ fun AddFridgeItemView(
         }
     }
     val matchedItem = catalogForCategory.find { it.name.equals(nameInput.trim(), ignoreCase = true) }
-    val matchedUnitDto = calculatorViewModel.findUnitByShortLabel(catalogState.units, unitShort)
+    val selectedUnit = calculatorViewModel.resolveUnit(catalogState.units, unitShort)
     val qtyVal = qtyText.toDoubleOrNull() ?: 0.0
-    val unitCompatible = matchedItem != null && SakuNutritionUtils.isUnitCompatible(matchedItem, unitShort)
+    val unitCompatible = matchedItem != null && SakuNutritionUtils.isUnitCompatible(matchedItem, selectedUnit)
     val isValid = matchedItem != null &&
-        matchedUnitDto != null &&
         qtyVal > 0.0 &&
         qtyVal <= 100000.0 &&
         unitCompatible &&
@@ -261,8 +260,7 @@ fun AddFridgeItemView(
                 enabled = isValid,
                 onClick = {
                     val item = matchedItem ?: return@SakuPrimaryButton
-                    val unit = matchedUnitDto ?: return@SakuPrimaryButton
-                    fridgeViewModel.addItem(token, item.id, unit.id, qtyVal) {
+                    fridgeViewModel.addItem(token, item.id, selectedUnit, qtyVal) {
                         onSaved()
                     }
                 },

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import app from '../src/app';
+import { UNIT, UNITS } from '../src/constants/enums';
 import { prisma } from '../src/prisma';
 
 process.env.JWT_SECRET = 'test-secret';
@@ -10,28 +11,46 @@ process.env.JWT_SECRET = 'test-secret';
 test('PostgreSQL enforces ownership across profile, calibration, fridge, custom meals, history, and meal plans', { skip: process.env.RUN_DB_TESTS !== '1' }, async function enforceDbOwnership() {
   const suffix = randomUUID().replace(/-/g, '').slice(0, 12);
   const usernames = [`u1_${suffix}`, `u2_${suffix}`];
-  let createdUnitId: string | undefined;
   let createdSlotId: string | undefined;
   let createdIngredientId: string | undefined;
   let createdRecipeId: string | undefined;
+  let createdCustomMealId: string | undefined;
+
+  const today = new Date();
+  const birthdayYear = today.getUTCFullYear() - 21;
+  const birthday21 = `${birthdayYear}-01-01`;
 
   try {
-    const first = await request(app).post('/auth/register').send({ username: usernames[0], password: 'password123', budget: 50000 });
-    const second = await request(app).post('/auth/register').send({ username: usernames[1], password: 'password123', budget: 40000 });
+    const unitsRes = await request(app).get('/units');
+    assert.equal(unitsRes.status, 200);
+    assert.deepEqual(unitsRes.body, [...UNITS]);
+
+    const first = await request(app).post('/auth/register').send({
+      username: usernames[0],
+      password: 'password123',
+      birthday: birthday21,
+      sex: 'FEMALE',
+      budget: 50000,
+    });
+    const second = await request(app).post('/auth/register').send({
+      username: usernames[1],
+      password: 'password123',
+      birthday: birthday21,
+      sex: 'MALE',
+      budget: 40000,
+    });
     assert.equal(first.status, 201);
     assert.equal(second.status, 201);
     const owner = `Bearer ${first.body.accessToken}`;
     const other = `Bearer ${second.body.accessToken}`;
 
-    const unit = await prisma.unit.upsert({ where: { name: 'gram' }, update: {}, create: { name: 'gram' } });
-    createdUnitId = unit.id;
     const slot = await prisma.mealSlot.upsert({ where: { name: 'Sarapan' }, update: {}, create: { name: 'Sarapan' } });
     createdSlotId = slot.id;
 
     const ingredient = await prisma.ingredient.create({
       data: {
         name: `Test Chicken ${suffix}`,
-        price: 5500,
+        price: 5500n,
         calorie: 165,
         protein: 31,
         carbs: 0,
@@ -46,18 +65,24 @@ test('PostgreSQL enforces ownership across profile, calibration, fridge, custom 
       data: {
         name: `Test Dish ${suffix}`,
         recipeIngredients: {
-          create: [{ ingredientId: ingredient.id, unitId: unit.id, quantity: 100 }],
+          create: [{ ingredientId: ingredient.id, unit: UNIT.GRAM, quantity: 100 }],
         },
       },
     });
     createdRecipeId = recipe.id;
 
-    // Body calibration
+    // Profile check
+    const me = await request(app).get('/users/me').set('Authorization', owner);
+    assert.equal(me.status, 200);
+    assert.equal(me.body.budget, 50000);
+    assert.equal(me.body.birthday, birthday21);
+    assert.equal(me.body.sex, 'FEMALE');
+    assert.equal(me.body.age, 21);
+
+    // Body calibration (computes BMR from user.birthday + user.sex)
     const cal = await request(app).post('/body-calibrations').set('Authorization', owner).send({
-      age: 21,
       height: 162,
       weight: 55,
-      sex: 'FEMALE',
       activityLevel: 1.55,
       targetGoal: 'Turun Berat Badan',
       tdeeCalibration: 50,
@@ -66,19 +91,21 @@ test('PostgreSQL enforces ownership across profile, calibration, fridge, custom 
     assert.equal(cal.body.bmrEstimate, 1297);
     assert.equal((await request(app).get(`/body-calibrations/${cal.body.id}`).set('Authorization', other)).status, 404);
 
-    // Fridge add, merge, subtract
+    // Fridge add, merge, subtract (direct user -> fridge_item, unit enum)
     const added = await request(app).post('/fridge').set('Authorization', owner).send({
       ingredientId: ingredient.id,
-      unitId: unit.id,
+      unit: UNIT.GRAM,
       quantity: 200,
     });
     assert.equal(added.status, 201);
+    assert.equal(added.body.unit, 'gram');
     const merged = await request(app).post('/fridge').set('Authorization', owner).send({
       ingredientId: ingredient.id,
-      unitId: unit.id,
+      unit: UNIT.GRAM,
       quantity: 100,
     });
     assert.equal(merged.status, 201);
+    assert.equal(merged.body.id, added.body.id);
     assert.equal(merged.body.quantity, 300);
     assert.equal((await request(app).get(`/fridge/${added.body.id}`).set('Authorization', other)).status, 404);
 
@@ -87,11 +114,12 @@ test('PostgreSQL enforces ownership across profile, calibration, fridge, custom 
       mealSlotId: slot.id,
       customMeal: {
         name: `My Mix ${suffix}`,
-        ingredients: [{ ingredientId: ingredient.id, unitId: unit.id, quantity: 100 }],
+        ingredients: [{ ingredientId: ingredient.id, unit: UNIT.GRAM, quantity: 100 }],
       },
     });
     assert.equal(history.status, 201);
     assert.ok(history.body.customMealId);
+    createdCustomMealId = history.body.customMealId;
     assert.equal((await request(app).get(`/meal-history/${history.body.id}`).set('Authorization', other)).status, 404);
 
     // Meal plan create + eat with FIFO fridge deduction
@@ -116,13 +144,15 @@ test('PostgreSQL enforces ownership across profile, calibration, fridge, custom 
     assert.equal(fridgeAfter.body.items[0].quantity, 200);
   } finally {
     await prisma.user.deleteMany({ where: { username: { in: usernames } } });
+    if (createdCustomMealId) {
+      await prisma.customMeal.deleteMany({ where: { id: createdCustomMealId } });
+    }
     if (createdRecipeId) {
       await prisma.recipe.deleteMany({ where: { id: createdRecipeId } });
     }
     if (createdIngredientId) {
       await prisma.ingredient.deleteMany({ where: { id: createdIngredientId } });
     }
-    void createdUnitId;
     void createdSlotId;
     await prisma.$disconnect();
   }

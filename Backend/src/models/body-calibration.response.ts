@@ -1,12 +1,10 @@
-import { BodyCalibration, Sex } from '@prisma/client';
+import { BodyCalibration } from '@prisma/client';
 import { calculateGoalKcal, calculateMacroTargets, MacroTargets } from '../utils/nutrition';
 
 export interface BodyCalibrationResponse {
   id: string;
-  age: number;
   height: number;
   weight: number;
-  sex: Sex;
   activityLevel: number;
   tdeeEstimate: number;
   tdeeActual: number;
@@ -24,10 +22,8 @@ export function toBodyCalibrationResponse(calibration: BodyCalibration): BodyCal
   const suggestedGoalKcal = calculateGoalKcal(calibration.tdeeActual, calibration.targetGoal);
   return {
     id: calibration.id,
-    age: calibration.age,
     height: calibration.height,
     weight: calibration.weight,
-    sex: calibration.sex,
     activityLevel: calibration.activityLevel,
     tdeeEstimate: calibration.tdeeEstimate,
     tdeeActual: calibration.tdeeActual,

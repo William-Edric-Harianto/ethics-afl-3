@@ -1,4 +1,4 @@
-import { MealPlan, MealSlot, PlannedMeal } from '@prisma/client';
+import { MealPlan, MealSlot, PlannedMeal, Unit } from '@prisma/client';
 import { NutritionSummary, summarizeLines } from '../utils/nutrition';
 import { formatDateOnlyUtc, roundOne, roundTwo } from '../utils/params';
 import { MealSlotResponse, toMealSlotResponse } from './meal-slot.response';
@@ -16,8 +16,7 @@ export type MealPlanWithRelations = MealPlan & {
 export interface MissingIngredientResponse {
   ingredientId: string;
   ingredientName: string;
-  unitId: string;
-  unitName: string;
+  unit: Unit;
   requiredQuantity: number;
   availableQuantity: number;
   missingQuantity: number;
@@ -51,8 +50,8 @@ export interface MealPlanResponse {
 
 export type FridgeAvailabilityMap = Map<string, number>;
 
-export function fridgeStockKey(ingredientId: string, unitId: string): string {
-  return `${ingredientId}:${unitId}`;
+export function fridgeStockKey(ingredientId: string, unit: Unit): string {
+  return `${ingredientId}:${unit}`;
 }
 
 export function findMissingIngredients(
@@ -63,13 +62,12 @@ export function findMissingIngredients(
   const missing: MissingIngredientResponse[] = [];
   for (const line of recipe.recipeIngredients) {
     const required = roundOne(line.quantity * portionScaling);
-    const available = roundOne(availability.get(fridgeStockKey(line.ingredientId, line.unitId)) ?? 0);
+    const available = roundOne(availability.get(fridgeStockKey(line.ingredientId, line.unit)) ?? 0);
     if (available < required) {
       missing.push({
         ingredientId: line.ingredientId,
         ingredientName: line.ingredient.name,
-        unitId: line.unitId,
-        unitName: line.unit.name,
+        unit: line.unit,
         requiredQuantity: required,
         availableQuantity: available,
         missingQuantity: roundOne(required - available),

@@ -2,11 +2,9 @@ import { Ingredient, Recipe, RecipeIngredient, Unit } from '@prisma/client';
 import { calculateLineNutrition, NutritionSummary, summarizeLines } from '../utils/nutrition';
 import { roundOne } from '../utils/params';
 import { IngredientResponse, toIngredientResponse } from './ingredient.response';
-import { toUnitResponse, UnitResponse } from './unit.response';
 
 export type RecipeIngredientWithRelations = RecipeIngredient & {
   ingredient: Ingredient;
-  unit: Unit;
 };
 
 export type RecipeWithRelations = Recipe & {
@@ -16,9 +14,8 @@ export type RecipeWithRelations = Recipe & {
 export interface RecipeIngredientResponse {
   id: string;
   quantity: number;
-  unitId: string;
+  unit: Unit;
   ingredientId: string;
-  unit: UnitResponse;
   ingredient: IngredientResponse;
   calories: number;
   protein: number;
@@ -42,13 +39,12 @@ export function toRecipeIngredientResponse(
   portionScaling = 1,
 ): RecipeIngredientResponse {
   const scaledQty = roundOne(line.quantity * portionScaling);
-  const computed = calculateLineNutrition(line.ingredient, line.unit.name, scaledQty);
+  const computed = calculateLineNutrition(line.ingredient, line.unit, scaledQty);
   return {
     id: line.id,
     quantity: scaledQty,
-    unitId: line.unitId,
+    unit: line.unit,
     ingredientId: line.ingredientId,
-    unit: toUnitResponse(line.unit),
     ingredient: toIngredientResponse(line.ingredient),
     calories: computed.calories,
     protein: computed.protein,

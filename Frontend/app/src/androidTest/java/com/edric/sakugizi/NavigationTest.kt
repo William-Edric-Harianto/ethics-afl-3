@@ -41,8 +41,8 @@ import com.edric.sakugizi.models.NutritionSummaryDto
 import com.edric.sakugizi.models.PlannedMealDto
 import com.edric.sakugizi.models.RecipeDto
 import com.edric.sakugizi.models.RegisterRequestDto
+import com.edric.sakugizi.models.SakuUnits
 import com.edric.sakugizi.models.SubtractFridgeItemRequestDto
-import com.edric.sakugizi.models.UnitDto
 import com.edric.sakugizi.models.UpdateBodyCalibrationRequestDto
 import com.edric.sakugizi.models.UpdateFridgeItemRequestDto
 import com.edric.sakugizi.models.UpdateMealHistoryRequestDto
@@ -154,11 +154,10 @@ class NavigationTest {
         ProfileService, FridgeService, MealService, PlannerService {
 
         var expired = false
-        private val unit = UnitDto("u1", "gram")
         private val slot = MealSlotDto("s1", "Sarapan")
-        private val ingredient = IngredientDto("i1", "Beras putih", 1645.0, 7.0, 360.0, 1.0, 79.0, 100.0, 0.0)
+        private val ingredient = IngredientDto("i1", "Beras putih", 1645L, 7.0, 360.0, 1.0, 79.0, 100.0, 0.0)
         private val recipe = RecipeDto("r1", "Ayam Bakar Madu", "/images/recipe/chicken.png", emptyList(), NutritionSummaryDto(285, 27.0, 15.0, 13.0, 18000.0))
-        private val user = UserProfileDto("usr1", "rani_sehat", 50000.0, null)
+        private val user = UserProfileDto("usr1", "rani_sehat", 50000L, "2004-05-10", "FEMALE", 22, null)
 
         private fun check() {
             if (expired) throw HttpException(Response.error<Any>(401, ResponseBody.create(null, "")))
@@ -166,7 +165,7 @@ class NavigationTest {
 
         override suspend fun login(credentials: CredentialsDto) = AuthResponseDto("token")
         override suspend fun register(request: RegisterRequestDto) = AuthResponseDto("token")
-        override suspend fun units() = listOf(unit)
+        override suspend fun units() = SakuUnits.ALL
         override suspend fun mealSlots() = listOf(slot)
         override suspend fun ingredients(search: String?) = listOf(ingredient)
         override suspend fun ingredient(id: String) = ingredient

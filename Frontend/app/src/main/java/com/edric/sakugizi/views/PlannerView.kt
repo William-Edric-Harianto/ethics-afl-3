@@ -107,7 +107,7 @@ fun PlannerView(
     val totalCost = visibleMeals.sumOf { it.nutrition.estimatedPrice }
     val divisor = if (state.activeHorizon == "1 Kali Makan") 3.0 else 1.0
     val targetKcalBound = (profileState.goalKcal / divisor).roundToInt()
-    val targetBudgetBound = ((if (profileState.dailyBudget > 0.0) profileState.dailyBudget else 40000.0) / divisor)
+    val targetBudgetBound = ((if (profileState.dailyBudget > 0L) profileState.dailyBudget else 40000L) / divisor)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -278,7 +278,7 @@ fun PlannerView(
                 val artKind = SakuNutritionUtils.imagePathToArtKind(meal.recipe.imagePath)
                 val missing = meal.missingIngredients
                 val ingredientsText = meal.recipe.ingredients.joinToString(" · ") { line ->
-                    val shortUnit = SakuNutritionUtils.unitShortLabel(line.unit.name)
+                    val shortUnit = SakuNutritionUtils.unitShortLabel(line.unit)
                     "${line.ingredient.name} ${SakuFormatters.formatDoubleClean(line.quantity)} $shortUnit"
                 }
 
@@ -390,7 +390,7 @@ fun PlannerView(
                                     meal = meal,
                                     allRecipes = catalogState.recipes,
                                     dailyGoalKcal = profileState.goalKcal,
-                                    dailyBudget = profileState.dailyBudget
+                                    dailyBudget = profileState.dailyBudget.toDouble()
                                 )
                             },
                             modifier = Modifier.weight(1f)

@@ -9,10 +9,8 @@ data class MacroTargetsDto(
 
 data class BodyCalibrationDto(
     val id: String,
-    val age: Int,
     val height: Double,
     val weight: Double,
-    val sex: String,
     val activityLevel: Double,
     val tdeeEstimate: Double,
     val tdeeActual: Double,
@@ -27,10 +25,8 @@ data class BodyCalibrationDto(
 )
 
 data class CreateBodyCalibrationRequestDto(
-    val age: Int,
     val height: Double,
     val weight: Double,
-    val sex: String,
     val activityLevel: Double,
     val targetGoal: String,
     val tdeeCalibration: Int? = null,
@@ -38,10 +34,8 @@ data class CreateBodyCalibrationRequestDto(
 )
 
 data class UpdateBodyCalibrationRequestDto(
-    val age: Int? = null,
     val height: Double? = null,
     val weight: Double? = null,
-    val sex: String? = null,
     val activityLevel: Double? = null,
     val targetGoal: String? = null,
     val tdeeCalibration: Int? = null,
@@ -51,7 +45,10 @@ data class UpdateBodyCalibrationRequestDto(
 data class UserProfileDto(
     val id: String,
     val username: String,
-    val budget: Double = 50000.0,
+    val budget: Long = 50000L,
+    val birthday: String = "",
+    val sex: String = "MALE",
+    val age: Int = 0,
     val latestCalibration: BodyCalibrationDto? = null,
     val createdAt: String = "",
     val updatedAt: String = ""
@@ -60,5 +57,7 @@ data class UserProfileDto(
 data class UpdateUserRequestDto(
     val username: String? = null,
     val password: String? = null,
-    val budget: Double? = null
+    val budget: Long? = null,
+    val birthday: String? = null,
+    val sex: String? = null
 )

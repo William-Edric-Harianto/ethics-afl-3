@@ -73,7 +73,7 @@ fun BudgetSettingsView(
     var period by remember(state.budgetPeriod) { mutableStateOf(state.budgetPeriod) }
     val initialDays = SakuFormatters.periodDays[state.budgetPeriod] ?: 1
     var nominalText by remember(state.user?.budget, state.budgetPeriod) {
-        val v = (state.dailyBudget * initialDays).roundToLong()
+        val v = state.dailyBudget * initialDays
         mutableStateOf(if (v > 0L) v.toString() else "")
     }
     var showDeleteConfirm by remember { mutableStateOf(false) }
@@ -209,7 +209,7 @@ fun BudgetSettingsView(
                 text = "Simpan Anggaran",
                 enabled = nominalVal in 1L..99_999_999L && !requestState.loading,
                 onClick = {
-                    val roundedDaily = ((dailyBudget * 100.0).roundToLong()) / 100.0
+                    val roundedDaily = dailyBudget.roundToLong()
                     profileViewModel.saveBudget(token, roundedDaily, period)
                 },
                 modifier = Modifier.fillMaxWidth()
