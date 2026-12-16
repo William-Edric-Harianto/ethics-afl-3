@@ -78,28 +78,31 @@ fun SakuTextField(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (leading != null) leading()
-        Box(
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            keyboardOptions = keyboardOptions,
+            visualTransformation = visualTransformation,
+            textStyle = textStyle.copy(textAlign = textAlign),
+            cursorBrush = SolidColor(SakuBrandGreen),
             modifier = Modifier.weight(1f),
-            contentAlignment = if (textAlign == TextAlign.Center) Alignment.Center else Alignment.CenterStart
-        ) {
-            if (value.isEmpty()) {
-                Text(
-                    text = placeholder,
-                    style = textStyle.copy(color = Color(0xFF6D786F), textAlign = textAlign),
-                    modifier = Modifier.fillMaxWidth()
-                )
+            decorationBox = { innerTextField ->
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = if (textAlign == TextAlign.Center) Alignment.Center else Alignment.CenterStart
+                ) {
+                    if (value.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            style = textStyle.copy(color = Color(0xFF6D786F), textAlign = textAlign),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    innerTextField()
+                }
             }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                keyboardOptions = keyboardOptions,
-                visualTransformation = visualTransformation,
-                textStyle = textStyle.copy(textAlign = textAlign),
-                cursorBrush = SolidColor(SakuBrandGreen),
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
+        )
         if (trailing != null) trailing()
     }
 }
@@ -134,7 +137,7 @@ fun SakuFilterChipRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(items) { item ->
+        items(items, key = { it }) { item ->
             val isSelected = item == selected
             Surface(
                 onClick = { onSelect(item) },

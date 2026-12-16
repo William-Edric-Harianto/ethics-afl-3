@@ -82,9 +82,11 @@ fun AddFridgeItemScreen(
         }
     }
     val filteredSuggestions = remember(catalogForCategory, nameInput) {
-        catalogForCategory.filter {
-            nameInput.isBlank() || it.name.contains(nameInput.trim(), ignoreCase = true)
-        }
+        val query = nameInput.trim()
+        catalogForCategory.asSequence()
+            .filter { query.isEmpty() || it.name.contains(query, ignoreCase = true) }
+            .take(30)
+            .toList()
     }
     val matchedItem = catalogForCategory.find { it.name.equals(nameInput.trim(), ignoreCase = true) }
     val selectedUnit = calculatorViewModel.resolveUnit(catalogState.units, unitShort)
@@ -235,9 +237,9 @@ fun AddFridgeItemScreen(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = if (matchedItem != null) {
-                        val baseAmt = SakuNutritionUtils.baseAmountForUnit(matchedItem, unitShort)
-                        val expectedUnit = SakuNutritionUtils.defaultUnitShort(matchedItem)
-                        "${SakuFormatters.formatRupiah(matchedItem.price)} per ${SakuFormatters.formatDoubleClean(baseAmt)} $expectedUnit"
+                        val effectiveUnit = if (unitCompatible) unitShort else SakuNutritionUtils.defaultUnitShort(matchedItem)
+                        val baseAmt = SakuNutritionUtils.baseAmountForUnit(matchedItem, effectiveUnit)
+                        "${SakuFormatters.formatRupiah(matchedItem.price)} per ${SakuFormatters.formatDoubleClean(baseAmt)} $effectiveUnit"
                     } else {
                         "Pilih nama dari daftar untuk menghitung harga."
                     },

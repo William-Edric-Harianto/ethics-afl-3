@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
@@ -48,7 +49,7 @@ import com.edric.sakugizi.ui.theme.SakuSplashDot
 import kotlinx.coroutines.delay
 
 /**
- * S01 â€” Splash Screen.
+ * S01 — Splash Screen.
  */
 @Composable
 fun SplashScreen(
@@ -134,7 +135,7 @@ fun SplashScreen(
                     )
                     Box(
                         modifier = Modifier
-                            .offset(y = offsetY.dp)
+                            .offset { IntOffset(0, offsetY.dp.roundToPx()) }
                             .size(8.dp)
                             .clip(CircleShape)
                             .background(SakuSplashDot)
@@ -145,7 +146,7 @@ fun SplashScreen(
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true, name = "S01 â€” Splash")
+@Preview(showBackground = true, showSystemUi = true, name = "S01 — Splash")
 @Composable
 private fun SplashScreenPreview() {
     SakuGiziTheme {

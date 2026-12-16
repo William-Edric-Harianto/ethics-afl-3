@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,16 +43,10 @@ import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachText
-import com.edric.sakugizi.ui.theme.SakuCarbsBar
-import com.edric.sakugizi.ui.theme.SakuCarbsBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
-import com.edric.sakugizi.ui.theme.SakuFatBar
-import com.edric.sakugizi.ui.theme.SakuFatBg
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPillNeutralBg
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
-import com.edric.sakugizi.ui.theme.SakuProteinBar
-import com.edric.sakugizi.ui.theme.SakuProteinBg
 import com.edric.sakugizi.ui.theme.SakuSecondaryBg
 import com.edric.sakugizi.ui.theme.SakuSecondaryBorder
 import com.edric.sakugizi.ui.theme.SakuSecondaryText

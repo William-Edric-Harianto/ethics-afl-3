@@ -185,20 +185,23 @@ fun SakuBirthdayField(
 
     if (showDatePicker) {
         val currentYear = remember { Calendar.getInstance(TimeZone.getTimeZone("UTC")).get(Calendar.YEAR) }
-        val initialMillis = remember(trimmed) {
-            SakuDateUtils.utcMillisFromDateKey(trimmed)
-                ?: SakuDateUtils.utcMillisFromDateKey("2000-01-01")
+        val yearRange = (currentYear - 120)..(currentYear - 1)
+        val initialMillis = remember(trimmed, currentYear) {
+            val parsed = SakuDateUtils.parseDateKeyUtc(trimmed)
+            val parsedInRange = parsed?.takeIf { it.get(Calendar.YEAR) in yearRange }?.timeInMillis
+            val fallbackYear = 2000.coerceIn(yearRange.first, yearRange.last)
+            parsedInRange ?: SakuDateUtils.utcMillisFromDateKey("$fallbackYear-01-01")
         }
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = initialMillis,
-            yearRange = (currentYear - 120)..(currentYear - 1),
+            yearRange = yearRange,
             selectableDates = object : SelectableDates {
                 override fun isSelectableDate(utcTimeMillis: Long): Boolean {
                     return SakuDateUtils.isValidBirthday(SakuDateUtils.dateKeyFromUtcMillis(utcTimeMillis))
                 }
 
                 override fun isSelectableYear(year: Int): Boolean {
-                    return year in (currentYear - 120)..(currentYear - 1)
+                    return year in yearRange
                 }
             }
         )

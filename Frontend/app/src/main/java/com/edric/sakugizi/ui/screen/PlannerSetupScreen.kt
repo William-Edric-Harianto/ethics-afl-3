@@ -73,6 +73,7 @@ fun PlannerSetupScreen(
     val requestState by plannerViewModel.requestState.collectAsStateWithLifecycle()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val fridgeState by fridgeViewModel.uiState.collectAsStateWithLifecycle()
+    val catalogState by calculatorViewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(token, sessionVersion) {
         plannerViewModel.clearError()
@@ -336,9 +337,10 @@ fun PlannerSetupScreen(
         )
 
         Spacer(Modifier.height(16.dp))
+        val singleMealReady = horizon != "1 Kali Makan" || catalogState.mealSlots.isNotEmpty()
         SakuPrimaryButton(
             text = "Susun Rencana Makan ✨",
-            enabled = !requestState.loading,
+            enabled = !requestState.loading && singleMealReady,
             onClick = {
                 val slotId = if (horizon == "1 Kali Makan") {
                     calculatorViewModel.findMealSlotId(singleSlot)

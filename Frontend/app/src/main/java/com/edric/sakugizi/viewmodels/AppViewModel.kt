@@ -2,6 +2,7 @@ package com.edric.sakugizi.viewmodels
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewmodel.initializer
@@ -56,7 +57,7 @@ class AppViewModel(
     fun setSession(accessToken: String, displayName: String? = null) {
         val version = _uiState.value.sessionVersion + 1
         val cleanName = displayName?.trim()?.ifEmpty { null }
-        preferences.edit().apply {
+        preferences.edit {
             putString(KEY_ACCESS_TOKEN, accessToken)
             putInt(KEY_SESSION_VERSION, version)
             if (cleanName != null) {
@@ -64,7 +65,7 @@ class AppViewModel(
             } else {
                 remove(KEY_DISPLAY_NAME)
             }
-        }.apply()
+        }
         _uiState.update {
             it.copy(
                 token = accessToken,
@@ -76,26 +77,26 @@ class AppViewModel(
 
     fun updateDisplayName(name: String?) {
         val cleanName = name?.trim()?.ifEmpty { null }
-        preferences.edit().apply {
+        preferences.edit {
             if (cleanName != null) {
                 putString(KEY_DISPLAY_NAME, cleanName)
             } else {
                 remove(KEY_DISPLAY_NAME)
             }
-        }.apply()
+        }
         _uiState.update { it.copy(displayName = cleanName) }
     }
 
     fun markIntroDone() {
-        preferences.edit().putBoolean(KEY_INTRO_DONE, true).apply()
+        preferences.edit { putBoolean(KEY_INTRO_DONE, true) }
         _uiState.update { it.copy(introDone = true) }
     }
 
     fun clearSession() {
-        preferences.edit()
-            .remove(KEY_ACCESS_TOKEN)
-            .remove(KEY_DISPLAY_NAME)
-            .apply()
+        preferences.edit {
+            remove(KEY_ACCESS_TOKEN)
+            remove(KEY_DISPLAY_NAME)
+        }
         _uiState.update { it.copy(token = null, displayName = null) }
     }
 
