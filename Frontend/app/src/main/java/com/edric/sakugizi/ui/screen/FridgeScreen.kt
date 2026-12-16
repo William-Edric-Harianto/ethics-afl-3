@@ -6,7 +6,6 @@ import com.edric.sakugizi.ui.widget.general.*
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -67,11 +65,6 @@ import com.edric.sakugizi.ui.theme.SakuSageWeightBg
 import com.edric.sakugizi.ui.theme.SakuSageWeightText
 import com.edric.sakugizi.ui.theme.SakuSecondaryText
 import com.edric.sakugizi.ui.theme.SakuTealBg
-import com.edric.sakugizi.ui.theme.SakuTealDarkText
-import com.edric.sakugizi.ui.theme.SakuTealHeroBorder
-import com.edric.sakugizi.ui.theme.SakuTealHeroEnd
-import com.edric.sakugizi.ui.theme.SakuTealHeroStart
-import com.edric.sakugizi.ui.theme.SakuTealSubText
 import com.edric.sakugizi.ui.theme.SakuTealText
 import com.edric.sakugizi.viewmodels.CalculatorViewModel
 import com.edric.sakugizi.viewmodels.FridgeViewModel
@@ -354,6 +347,8 @@ fun FridgeScreen(
             title = "Kurangi Stok",
             onDismiss = { subtractItem = null }
         ) {
+            RequestStatus(model = fridgeViewModel)
+            Spacer(Modifier.height(6.dp))
             Text(
                 text = entry.ingredient.name,
                 fontFamily = SakuHeadingFontFamily,

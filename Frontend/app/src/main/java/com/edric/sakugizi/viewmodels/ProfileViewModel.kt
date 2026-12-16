@@ -9,6 +9,8 @@ import com.edric.sakugizi.models.UserProfileUpdate
 import com.edric.sakugizi.repositories.MealRepository
 import com.edric.sakugizi.repositories.ProfileRepository
 import kotlin.math.roundToInt
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -73,6 +75,36 @@ class ProfileViewModel(
             val profile = profileRepository.me(token)
             currentCoroutineContext().ensureActive()
             _uiState.update { it.copy(user = profile) }
+        }
+    }
+
+    fun loadBudgetSettings(token: String, sessionVersion: Int, period: String) {
+        if (_uiState.value.loadedSession != sessionVersion) clearSession()
+        val days = when (period) {
+            "Mingguan" -> 7
+            "Bulanan" -> 30
+            else -> 1
+        }
+        val endDate = SakuDateUtils.todayDateKey()
+        val startDate = SakuDateUtils.dateKeyOffset(-(days - 1))
+        _uiState.update { it.copy(loadedSession = sessionVersion) }
+        request(cancelPrevious = true) {
+            val (profile, entries) = coroutineScope {
+                val profileDeferred = async { profileRepository.me(token) }
+                val entriesDeferred = async {
+                    mealRepository.listHistory(token, startDate = startDate, endDate = endDate)
+                }
+                profileDeferred.await() to entriesDeferred.await()
+            }
+            currentCoroutineContext().ensureActive()
+            val spent = entries.sumOf { it.nutrition.estimatedPrice }
+            _uiState.update {
+                it.copy(
+                    user = profile,
+                    budgetPeriod = period,
+                    periodSpent = spent
+                )
+            }
         }
     }
 
@@ -149,7 +181,7 @@ class ProfileViewModel(
         }
 
         request {
-            val updated = profileRepository.updateMe(
+            var updated = profileRepository.updateMe(
                 token,
                 UserProfileUpdate(
                     username = usernameToSend,
@@ -158,6 +190,15 @@ class ProfileViewModel(
                     sex = sexToSend
                 )
             )
+            val existingCalibration = updated.latestCalibration
+            if ((birthdayToSend != null || sexToSend != null) && existingCalibration != null) {
+                val recalculated = profileRepository.updateBodyCalibration(
+                    token = token,
+                    id = existingCalibration.id,
+                    update = BodyCalibrationUpdate(height = existingCalibration.height)
+                )
+                updated = updated.copy(latestCalibration = recalculated)
+            }
             currentCoroutineContext().ensureActive()
             _uiState.update {
                 it.copy(

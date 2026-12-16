@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -53,9 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.edric.sakugizi.models.MealHistory
 import com.edric.sakugizi.models.SakuDateUtils
-import com.edric.sakugizi.models.SakuNutritionUtils
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuBrandGreen
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
@@ -65,7 +62,6 @@ import com.edric.sakugizi.ui.theme.SakuCarbsBarDaily
 import com.edric.sakugizi.ui.theme.SakuCarbsBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
-import com.edric.sakugizi.ui.theme.SakuDestructiveText
 import com.edric.sakugizi.ui.theme.SakuDivider
 import com.edric.sakugizi.ui.theme.SakuFatBar
 import com.edric.sakugizi.ui.theme.SakuFatBg

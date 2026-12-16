@@ -111,7 +111,7 @@ fun SakuIcon(
 }
 
 /**
- * Splash Screen hero logo (PocketLogo) â€” smiling mint wallet with green sprout and rice bowl.
+ * Splash Screen hero logo (PocketLogo) — smiling mint wallet with green sprout and rice bowl.
  */
 @Composable
 fun PocketLogo(modifier: Modifier = Modifier.size(144.dp)) {
@@ -315,7 +315,7 @@ fun SakuMascot(
 }
 
 /**
- * FoodArt illustration â€” 6 kinds: meal, rice, chicken, veg, egg, banana.
+ * FoodArt illustration — 6 kinds: meal, rice, chicken, veg, egg, banana.
  */
 @Composable
 fun FoodArt(

@@ -211,12 +211,13 @@ class CalculatorViewModel(
 
     fun calculateSelectedRecipe(recipe: Recipe, onSuccess: () -> Unit) {
         val state = _uiState.value
+        val isPortion = state.measure == "porsi"
+        val maxQty = if (isPortion) 100.0 else 10000.0
         val qtyVal = state.quantityText.toDoubleOrNull() ?: 0.0
-        if (qtyVal <= 0.0 || qtyVal > 10000.0) {
-            showError("Masukkan takaran yang valid.")
+        if (qtyVal <= 0.0 || qtyVal > maxQty) {
+            showError(if (isPortion) "Jumlah porsi harus antara 0,1 hingga 100." else "Masukkan takaran yang valid.")
             return
         }
-        val isPortion = state.measure == "porsi"
         val unitLabel = recipe.ingredients.firstOrNull()?.unit
             ?.let { SakuNutritionUtils.unitShortLabel(it) } ?: "g"
         val baseTotal = recipe.ingredients.sumOf { it.quantity }.takeIf { it > 0.0 } ?: 100.0
@@ -305,19 +306,23 @@ class CalculatorViewModel(
                 recipeId = recipeId
             )
         } else {
-            val lines = calc.items.map {
-                IngredientLine(
-                    ingredientId = it.ingredientId,
-                    unit = it.unit,
-                    quantity = it.quantity
-                )
-            }
-            if (lines.isEmpty() && recipeId != null) {
-                MealHistoryInput(
-                    mealSlotId = slot.id,
-                    eatenAt = eatenAt,
-                    recipeId = recipeId
-                )
+            val lines = calc.items
+                .filter { it.quantity > 0.0 }
+                .map {
+                    IngredientLine(
+                        ingredientId = it.ingredientId,
+                        unit = it.unit,
+                        quantity = it.quantity
+                    )
+                }
+            if (lines.isEmpty()) {
+                recipeId?.let { id ->
+                    MealHistoryInput(
+                        mealSlotId = slot.id,
+                        eatenAt = eatenAt,
+                        recipeId = id
+                    )
+                }
             } else {
                 val customName = if (recipeId != null && state.resultAmountLabel.isNotBlank()) {
                     "${calc.name} (${state.resultAmountLabel})".take(150)
