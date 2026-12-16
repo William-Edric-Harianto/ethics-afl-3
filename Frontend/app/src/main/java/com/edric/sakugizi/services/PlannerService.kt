@@ -1,12 +1,12 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.data.dtos.CreateMealPlanRequestDto
-import com.edric.sakugizi.data.dtos.EatPlannedMealRequestDto
-import com.edric.sakugizi.data.dtos.EatPlannedMealResponseDto
-import com.edric.sakugizi.data.dtos.GenerateMealPlanRequestDto
-import com.edric.sakugizi.data.dtos.MealPlanDto
-import com.edric.sakugizi.data.dtos.PlannedMealDto
-import com.edric.sakugizi.data.dtos.UpdatePlannedMealRequestDto
+import com.edric.sakugizi.data.dtos.mealplan.CreateMealPlanRequestDto
+import com.edric.sakugizi.data.dtos.mealplan.EatPlannedMealRequestDto
+import com.edric.sakugizi.data.dtos.mealplan.EatPlannedMealResponseDto
+import com.edric.sakugizi.data.dtos.mealplan.GenerateMealPlanRequestDto
+import com.edric.sakugizi.data.dtos.mealplan.MealPlanDto
+import com.edric.sakugizi.data.dtos.mealplan.PlannedMealDto
+import com.edric.sakugizi.data.dtos.mealplan.UpdatePlannedMealRequestDto
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET

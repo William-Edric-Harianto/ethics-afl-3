@@ -1,12 +1,12 @@
 package com.edric.sakugizi.data.repositories
 
-import com.edric.sakugizi.data.dtos.AddFridgeItemRequestDto
-import com.edric.sakugizi.data.dtos.SubtractFridgeItemRequestDto
+import com.edric.sakugizi.data.dtos.fridge.AddFridgeItemRequestDto
+import com.edric.sakugizi.data.dtos.fridge.SubtractFridgeItemRequestDto
 import com.edric.sakugizi.data.remote.toDto
 import com.edric.sakugizi.data.remote.toModel
-import com.edric.sakugizi.data.models.FridgeEntry
-import com.edric.sakugizi.data.models.FridgeEntryUpdate
-import com.edric.sakugizi.data.models.FridgeList
+import com.edric.sakugizi.data.models.fridge.FridgeEntry
+import com.edric.sakugizi.data.models.fridge.FridgeEntryUpdate
+import com.edric.sakugizi.data.models.fridge.FridgeList
 import com.edric.sakugizi.services.FridgeService
 import retrofit2.HttpException
 

@@ -1,11 +1,11 @@
 package com.edric.sakugizi.data.repositories
 
-import com.edric.sakugizi.data.dtos.CalculateCustomRequestDto
-import com.edric.sakugizi.data.dtos.CalculateRecipeRequestDto
+import com.edric.sakugizi.data.dtos.calculator.CalculateCustomRequestDto
+import com.edric.sakugizi.data.dtos.calculator.CalculateRecipeRequestDto
 import com.edric.sakugizi.data.remote.toDto
 import com.edric.sakugizi.data.remote.toModel
-import com.edric.sakugizi.data.models.CalculatorResult
-import com.edric.sakugizi.data.models.IngredientLine
+import com.edric.sakugizi.data.models.calculator.CalculatorResult
+import com.edric.sakugizi.data.models.reference.IngredientLine
 import com.edric.sakugizi.services.CalculatorService
 
 class CalculatorRepository(private val api: CalculatorService) {

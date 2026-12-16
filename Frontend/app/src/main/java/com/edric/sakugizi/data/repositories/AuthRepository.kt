@@ -1,9 +1,9 @@
 package com.edric.sakugizi.data.repositories
 
-import com.edric.sakugizi.data.dtos.CredentialsDto
-import com.edric.sakugizi.data.dtos.RegisterRequestDto
+import com.edric.sakugizi.data.dtos.auth.CredentialsDto
+import com.edric.sakugizi.data.dtos.auth.RegisterRequestDto
 import com.edric.sakugizi.data.remote.toModel
-import com.edric.sakugizi.data.models.AuthSession
+import com.edric.sakugizi.data.models.auth.AuthSession
 import com.edric.sakugizi.services.AuthService
 
 class AuthRepository(private val api: AuthService) {

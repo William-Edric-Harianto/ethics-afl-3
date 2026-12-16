@@ -1,7 +1,7 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.data.models.SakuDateUtils
-import com.edric.sakugizi.data.models.SakuNutritionUtils
+import com.edric.sakugizi.data.models.helpers.SakuDateUtils
+import com.edric.sakugizi.data.models.helpers.SakuNutritionUtils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

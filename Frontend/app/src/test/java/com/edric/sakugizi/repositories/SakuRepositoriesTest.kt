@@ -1,14 +1,14 @@
 package com.edric.sakugizi.repositories
 
-import com.edric.sakugizi.data.models.BodyCalibrationInput
-import com.edric.sakugizi.data.models.BodyCalibrationUpdate
-import com.edric.sakugizi.data.models.CustomMealInput
-import com.edric.sakugizi.data.models.GenerateMealPlanOptions
-import com.edric.sakugizi.data.models.IngredientLine
-import com.edric.sakugizi.data.models.MealHistoryInput
-import com.edric.sakugizi.data.models.PlannedMealUpdate
-import com.edric.sakugizi.data.models.SakuUnits
-import com.edric.sakugizi.data.models.UserProfileUpdate
+import com.edric.sakugizi.data.models.user.BodyCalibrationInput
+import com.edric.sakugizi.data.models.user.BodyCalibrationUpdate
+import com.edric.sakugizi.data.models.mealhistory.CustomMealInput
+import com.edric.sakugizi.data.models.mealplan.GenerateMealPlanOptions
+import com.edric.sakugizi.data.models.reference.IngredientLine
+import com.edric.sakugizi.data.models.mealhistory.MealHistoryInput
+import com.edric.sakugizi.data.models.mealplan.PlannedMealUpdate
+import com.edric.sakugizi.data.models.reference.SakuUnits
+import com.edric.sakugizi.data.models.user.UserProfileUpdate
 import com.edric.sakugizi.data.repositories.AuthRepository
 import com.edric.sakugizi.data.repositories.CalculatorRepository
 import com.edric.sakugizi.data.repositories.FridgeRepository

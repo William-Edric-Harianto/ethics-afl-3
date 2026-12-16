@@ -1,9 +1,9 @@
 package com.edric.sakugizi.data.repositories
 
 import com.edric.sakugizi.data.remote.toModel
-import com.edric.sakugizi.data.models.Ingredient
-import com.edric.sakugizi.data.models.MealSlot
-import com.edric.sakugizi.data.models.Recipe
+import com.edric.sakugizi.data.models.reference.Ingredient
+import com.edric.sakugizi.data.models.reference.MealSlot
+import com.edric.sakugizi.data.models.reference.Recipe
 import com.edric.sakugizi.services.ReferenceService
 
 class ReferenceRepository(private val api: ReferenceService) {

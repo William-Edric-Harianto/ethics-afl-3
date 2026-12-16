@@ -1,15 +1,15 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.data.models.CalculatorResult
-import com.edric.sakugizi.data.models.CustomMealInput
-import com.edric.sakugizi.data.models.Ingredient
-import com.edric.sakugizi.data.models.IngredientLine
-import com.edric.sakugizi.data.models.MealHistoryInput
-import com.edric.sakugizi.data.models.MealSlot
-import com.edric.sakugizi.data.models.Recipe
-import com.edric.sakugizi.data.models.SakuDateUtils
-import com.edric.sakugizi.data.models.SakuNutritionUtils
-import com.edric.sakugizi.data.models.SakuUnits
+import com.edric.sakugizi.data.models.calculator.CalculatorResult
+import com.edric.sakugizi.data.models.mealhistory.CustomMealInput
+import com.edric.sakugizi.data.models.reference.Ingredient
+import com.edric.sakugizi.data.models.reference.IngredientLine
+import com.edric.sakugizi.data.models.mealhistory.MealHistoryInput
+import com.edric.sakugizi.data.models.reference.MealSlot
+import com.edric.sakugizi.data.models.reference.Recipe
+import com.edric.sakugizi.data.models.helpers.SakuDateUtils
+import com.edric.sakugizi.data.models.helpers.SakuNutritionUtils
+import com.edric.sakugizi.data.models.reference.SakuUnits
 import com.edric.sakugizi.data.repositories.CalculatorRepository
 import com.edric.sakugizi.data.repositories.ReferenceRepository
 import java.util.UUID

@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.edric.sakugizi.data.models.NutritionSummary
+import com.edric.sakugizi.data.models.reference.NutritionSummary
 import com.edric.sakugizi.ui.SakuFormatters
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCarbsBar

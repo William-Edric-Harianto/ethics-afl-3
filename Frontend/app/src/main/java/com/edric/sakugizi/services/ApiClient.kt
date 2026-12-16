@@ -1,6 +1,6 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.data.dtos.ErrorDto
+import com.edric.sakugizi.data.dtos.auth.ErrorDto
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import retrofit2.Retrofit

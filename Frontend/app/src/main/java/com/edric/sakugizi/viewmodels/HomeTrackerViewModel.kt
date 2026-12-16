@@ -1,9 +1,9 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.data.models.MealHistory
-import com.edric.sakugizi.data.models.MealHistoryInput
-import com.edric.sakugizi.data.models.MealHistorySummary
-import com.edric.sakugizi.data.models.SakuDateUtils
+import com.edric.sakugizi.data.models.mealhistory.MealHistory
+import com.edric.sakugizi.data.models.mealhistory.MealHistoryInput
+import com.edric.sakugizi.data.models.mealhistory.MealHistorySummary
+import com.edric.sakugizi.data.models.helpers.SakuDateUtils
 import com.edric.sakugizi.data.repositories.MealRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope

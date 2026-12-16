@@ -1,10 +1,10 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.data.dtos.BodyCalibrationDto
-import com.edric.sakugizi.data.dtos.CreateBodyCalibrationRequestDto
-import com.edric.sakugizi.data.dtos.UpdateBodyCalibrationRequestDto
-import com.edric.sakugizi.data.dtos.UpdateUserRequestDto
-import com.edric.sakugizi.data.dtos.UserProfileDto
+import com.edric.sakugizi.data.dtos.user.BodyCalibrationDto
+import com.edric.sakugizi.data.dtos.user.CreateBodyCalibrationRequestDto
+import com.edric.sakugizi.data.dtos.user.UpdateBodyCalibrationRequestDto
+import com.edric.sakugizi.data.dtos.user.UpdateUserRequestDto
+import com.edric.sakugizi.data.dtos.user.UserProfileDto
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET

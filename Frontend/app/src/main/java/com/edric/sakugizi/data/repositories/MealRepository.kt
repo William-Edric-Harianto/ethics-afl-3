@@ -2,12 +2,12 @@ package com.edric.sakugizi.data.repositories
 
 import com.edric.sakugizi.data.remote.toDto
 import com.edric.sakugizi.data.remote.toModel
-import com.edric.sakugizi.data.models.CustomMeal
-import com.edric.sakugizi.data.models.CustomMealInput
-import com.edric.sakugizi.data.models.MealHistory
-import com.edric.sakugizi.data.models.MealHistoryInput
-import com.edric.sakugizi.data.models.MealHistorySummary
-import com.edric.sakugizi.data.models.MealHistoryUpdate
+import com.edric.sakugizi.data.models.mealhistory.CustomMeal
+import com.edric.sakugizi.data.models.mealhistory.CustomMealInput
+import com.edric.sakugizi.data.models.mealhistory.MealHistory
+import com.edric.sakugizi.data.models.mealhistory.MealHistoryInput
+import com.edric.sakugizi.data.models.mealhistory.MealHistorySummary
+import com.edric.sakugizi.data.models.mealhistory.MealHistoryUpdate
 import com.edric.sakugizi.services.MealService
 
 class MealRepository(private val api: MealService) {

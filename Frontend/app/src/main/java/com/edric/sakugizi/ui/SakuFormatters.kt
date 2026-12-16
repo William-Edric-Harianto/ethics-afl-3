@@ -1,8 +1,8 @@
 package com.edric.sakugizi.ui
 
 import androidx.compose.ui.graphics.Color
-import com.edric.sakugizi.data.models.MealHistoryInput
-import com.edric.sakugizi.data.models.SakuDateUtils
+import com.edric.sakugizi.data.models.mealhistory.MealHistoryInput
+import com.edric.sakugizi.data.models.helpers.SakuDateUtils
 import com.edric.sakugizi.ui.theme.SakuBrandGreen
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCarbsBadgeBg

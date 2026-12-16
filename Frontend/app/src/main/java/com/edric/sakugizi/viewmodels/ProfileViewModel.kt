@@ -1,11 +1,11 @@
 package com.edric.sakugizi.viewmodels
 
-import com.edric.sakugizi.data.models.BodyCalibrationInput
-import com.edric.sakugizi.data.models.BodyCalibrationUpdate
-import com.edric.sakugizi.data.models.SakuDateUtils
-import com.edric.sakugizi.data.models.SakuNutritionUtils
-import com.edric.sakugizi.data.models.UserProfile
-import com.edric.sakugizi.data.models.UserProfileUpdate
+import com.edric.sakugizi.data.models.user.BodyCalibrationInput
+import com.edric.sakugizi.data.models.user.BodyCalibrationUpdate
+import com.edric.sakugizi.data.models.helpers.SakuDateUtils
+import com.edric.sakugizi.data.models.helpers.SakuNutritionUtils
+import com.edric.sakugizi.data.models.user.UserProfile
+import com.edric.sakugizi.data.models.user.UserProfileUpdate
 import com.edric.sakugizi.data.repositories.MealRepository
 import com.edric.sakugizi.data.repositories.ProfileRepository
 import kotlin.math.roundToInt

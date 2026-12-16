@@ -1,11 +1,11 @@
 package com.edric.sakugizi.services
 
-import com.edric.sakugizi.data.dtos.CreateCustomMealRequestDto
-import com.edric.sakugizi.data.dtos.CreateMealHistoryRequestDto
-import com.edric.sakugizi.data.dtos.CustomMealDto
-import com.edric.sakugizi.data.dtos.MealHistoryDto
-import com.edric.sakugizi.data.dtos.MealHistorySummaryDto
-import com.edric.sakugizi.data.dtos.UpdateMealHistoryRequestDto
+import com.edric.sakugizi.data.dtos.mealhistory.CreateCustomMealRequestDto
+import com.edric.sakugizi.data.dtos.mealhistory.CreateMealHistoryRequestDto
+import com.edric.sakugizi.data.dtos.mealhistory.CustomMealDto
+import com.edric.sakugizi.data.dtos.mealhistory.MealHistoryDto
+import com.edric.sakugizi.data.dtos.mealhistory.MealHistorySummaryDto
+import com.edric.sakugizi.data.dtos.mealhistory.UpdateMealHistoryRequestDto
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
